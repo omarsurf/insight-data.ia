@@ -2,19 +2,20 @@
  * page.tsx — Page « Diagnostic gratuit ».
  * Sur ordinateur, deux colonnes : le texte à gauche, le formulaire à droite,
  * qui reste à l'écran pendant le défilement. Sur mobile : l'introduction,
- * le formulaire, puis le détail (PRD, section 6.3). Le formulaire lui-même
- * arrive en phase 4.
+ * le formulaire, puis le détail (PRD, sections 6.3 et 8).
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ConditionNote } from '@/components/blocks';
-import { FormPlaceholder } from '@/components/form-placeholder';
+import { AssessmentForm } from '@/components/forms/assessment-form';
+import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
 import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
-import { getAssessmentContent } from '@/content';
+import { getAssessmentContent, getFormsContent, getIndustriesContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/metadata';
 import type { PageRoute } from '@/lib/routes';
+import { solutions } from '@/lib/solutions';
 
 const route: PageRoute = { path: '/assessment' };
 
@@ -24,11 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const content = getAssessmentContent((await getLocale()) as Locale);
+  const locale = (await getLocale()) as Locale;
+  const content = getAssessmentContent(locale);
+  const forms = getFormsContent(locale);
+  const industries = getIndustriesContent(locale);
   const t = await getTranslations('pages');
+  const solutionName = await getTranslations('solutions');
 
   // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
+  if (!content || !forms || !industries) {
     return (
       <PageShell route={route}>
         <PagePlaceholder title={t('assessment')} />
@@ -37,6 +42,11 @@ export default async function Page() {
   }
 
   const { intro, receive, process, scope } = content;
+  const sectors = [
+    ...industries.items.map((item, index) => ({ value: String(index + 1), label: item.title })),
+    { value: 'other', label: forms.assessment.otherSector },
+  ];
+  const domains = solutions.map(({ id }) => ({ value: id, label: solutionName(id) }));
 
   return (
     <PageShell route={route}>
@@ -53,9 +63,20 @@ export default async function Page() {
             ))}
           </div>
 
-          {/* Formulaire : fixé sous l'en-tête sur ordinateur, tant qu'il tient dans la fenêtre */}
-          <div id="demande" className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:sticky lg:top-[calc(var(--header-height)+24px)]">
-            <FormPlaceholder title={t('formDiagnostic')} />
+          {/* Formulaire : fixé sous l'en-tête sur ordinateur ; plus haut que la fenêtre, il défile dans son panneau */}
+          <div id="demande" className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:sticky lg:top-[calc(var(--header-height)+24px)] lg:max-h-[calc(100dvh-var(--header-height)-48px)] lg:overflow-y-auto lg:p-px">
+            <FormPanel title={t('formDiagnostic')} noScript={forms.common.noScript}>
+              <AssessmentForm
+                locale={locale}
+                common={forms.common}
+                text={forms.assessment}
+                sectors={sectors}
+                domains={domains}
+                phases={process.steps}
+                privacyLink={<PrivacyLink label={forms.common.privacyLink} />}
+                contactLine={<ContactLine />}
+              />
+            </FormPanel>
           </div>
 
           <div className="grid content-start gap-12">

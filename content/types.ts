@@ -3,6 +3,7 @@
  * Chaque langue fournit un objet de ces types : une traduction incomplète
  * fait échouer la compilation (PRD, section 9.2).
  */
+import type { FormErrorCode, SizeId, ToolId } from '@/lib/forms/schema';
 import type { SolutionId } from '@/lib/solutions';
 
 /** En-tête d'une section : étiquette mono, titre, paragraphes d'introduction. */
@@ -167,4 +168,71 @@ export interface ContactContent {
   label: string;
   title: string;
   paragraphs: string[];
+}
+
+/** Libellés d'un champ : son intitulé et, parfois, une aide affichée dessous. */
+export interface FieldText {
+  label: string;
+  hint?: string;
+}
+
+/** E-mail de confirmation envoyé au visiteur ; il ne reprend aucune saisie. */
+export interface ConfirmationEmail {
+  subject: string;
+  lines: string[];
+}
+
+/** Textes communs aux deux formulaires. */
+export interface FormCommonContent {
+  /** Mention qui suit le libellé d'un champ facultatif. */
+  optional: string;
+  /** Première option, vide, d'une liste déroulante. */
+  choose: string;
+  /** Suit le nombre de caractères restants d'un texte long. */
+  remaining: string;
+  consent: string;
+  privacyLink: string;
+  sending: string;
+  /** Message d'échec d'envoi, suivi de l'adresse de contact. */
+  failure: string;
+  /** Message affiché à la place du formulaire sans JavaScript. */
+  noScript: string;
+  /** Un message par code d'erreur du schéma de validation. */
+  errors: Record<FormErrorCode, string>;
+}
+
+/** Textes du formulaire de diagnostic et de son écran de confirmation. */
+export interface AssessmentFormContent {
+  /** Nom accessible de l'indicateur de progression. */
+  progress: string;
+  /** Noms des trois étapes de saisie. */
+  steps: [string, string, string];
+  fields: Record<
+    'name' | 'email' | 'phone' | 'company' | 'role' | 'sector' | 'sectorOther' | 'size' | 'tools' | 'domains' | 'challenges',
+    FieldText
+  >;
+  /** Option « Autre » de la liste des secteurs. */
+  otherSector: string;
+  sizes: Record<SizeId, string>;
+  tools: Record<ToolId, string>;
+  back: string;
+  next: string;
+  submit: string;
+  confirmation: { title: string; text: string };
+  email: ConfirmationEmail;
+}
+
+/** Textes du formulaire de contact et de son accusé de réception. */
+export interface ContactFormContent {
+  fields: Record<'name' | 'email' | 'message', FieldText>;
+  submit: string;
+  confirmation: string;
+  email: ConfirmationEmail;
+}
+
+/** Textes des formulaires de diagnostic et de contact. */
+export interface FormsContent {
+  common: FormCommonContent;
+  assessment: AssessmentFormContent;
+  contact: ContactFormContent;
 }

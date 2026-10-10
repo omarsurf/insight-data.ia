@@ -44,8 +44,7 @@
     "backHome": "Retour à l'accueil",
     "pending": "Le contenu de cette page arrive en phase 2.",
     "formDiagnostic": "Demande de diagnostic",
-    "formContact": "Votre message",
-    "formPending": "Le formulaire arrive en phase 4."
+    "formContact": "Votre message"
   },
   "footer": {
     "label": "Pied de page",

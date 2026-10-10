@@ -1,16 +1,16 @@
 /**
  * page.tsx — Page « Contact ».
  * Texte de la section 11 du texte source, coordonnées et formulaire court
- * (PRD, section 6.3). Les coordonnées attendent le fondateur ; le
- * formulaire arrive en phase 4.
+ * (PRD, sections 6.3 et 8). Les coordonnées attendent le fondateur.
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { FormPlaceholder } from '@/components/form-placeholder';
+import { ContactForm } from '@/components/forms/contact-form';
+import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
 import { PageBody } from '@/components/page-header';
 import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
-import { getContactContent } from '@/content';
+import { getContactContent, getFormsContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/metadata';
 import type { PageRoute } from '@/lib/routes';
@@ -23,11 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const content = getContactContent((await getLocale()) as Locale);
+  const locale = (await getLocale()) as Locale;
+  const content = getContactContent(locale);
+  const forms = getFormsContent(locale);
   const t = await getTranslations('pages');
 
   // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
+  if (!content || !forms) {
     return (
       <PageShell route={route}>
         <PagePlaceholder title={t('contact')} />
@@ -44,7 +46,15 @@ export default async function Page() {
               <p key={paragraph} className={index === 0 ? 't-lead' : 'text-ink-muted'}>{paragraph}</p>
             ))}
           </div>
-          <FormPlaceholder title={t('formContact')} />
+          <FormPanel title={t('formContact')} noScript={forms.common.noScript}>
+            <ContactForm
+              locale={locale}
+              common={forms.common}
+              text={forms.contact}
+              privacyLink={<PrivacyLink label={forms.common.privacyLink} />}
+              contactLine={<ContactLine />}
+            />
+          </FormPanel>
         </div>
       </PageBody>
     </PageShell>

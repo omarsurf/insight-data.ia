@@ -9,6 +9,7 @@ import { assessment as assessmentFr } from './fr/assessment';
 import { collaboration as collaborationFr } from './fr/collaboration';
 import { ctaBanner as ctaBannerFr } from './fr/common';
 import { contact as contactFr } from './fr/contact';
+import { forms as formsFr } from './fr/forms';
 import { home as homeFr } from './fr/home';
 import { industries as industriesFr } from './fr/industries';
 import { methodology as methodologyFr } from './fr/methodology';
@@ -19,6 +20,7 @@ import type {
   CollaborationContent,
   ContactContent,
   CtaContent,
+  FormsContent,
   HomeContent,
   IndustriesContent,
   MethodologyContent,
@@ -82,4 +84,11 @@ export function getAssessmentContent(locale: Locale): AssessmentContent | undefi
 /** Contenu de la page Contact, s'il existe déjà. */
 export function getContactContent(locale: Locale): ContactContent | undefined {
   return contactByLocale[locale];
+}
+
+const formsByLocale: Partial<Record<Locale, FormsContent>> = { fr: formsFr };
+
+/** Textes des formulaires, s'ils existent déjà dans cette langue. */
+export function getFormsContent(locale: Locale): FormsContent | undefined {
+  return formsByLocale[locale];
 }

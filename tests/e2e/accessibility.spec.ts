@@ -26,6 +26,8 @@ const templates = [
 
 for (const url of templates) {
   test(`aucune violation d'accessibilité sur ${url}`, async ({ page }) => {
+    // Sans mouvement : axe mesure l'état final, pas un texte en cours d'apparition.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

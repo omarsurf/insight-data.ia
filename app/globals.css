@@ -258,6 +258,71 @@
   .timeline-return { display: none; color: var(--color-control); }
   @media (min-width: 1024px) { .timeline-return { display: block; width: 100%; height: 40px; margin-top: 24px; } }
 
+  /* Formulaire : panneau à repères d'angle, champs, cases et indicateur d'étapes */
+  .form { display: grid; gap: 24px; padding: 24px; border-radius: var(--radius-base); background: var(--color-surface); }
+  @media (min-width: 1024px) { .form { padding: 32px; } }
+  .field { display: grid; gap: 8px; min-width: 0; border: 0; }
+  .field label, .field legend { font-size: var(--text-small); font-weight: 500; }
+  .field legend { margin-bottom: 8px; }
+  .field .opt, .field-hint { color: var(--color-ink-muted); font-weight: 400; }
+  .field-hint { font-size: var(--text-small); }
+  .field input:not([type="checkbox"]), .field select, .field textarea {
+    width: 100%; min-height: 48px; padding: 0 16px;
+    background: var(--color-surface); color: var(--color-ink);
+    border: 1px solid var(--color-control); border-radius: var(--radius-base);
+    font: inherit;
+  }
+  .field textarea { min-height: 120px; padding-block: 12px; resize: vertical; }
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-muted) 50%), linear-gradient(135deg, var(--color-ink-muted) 50%, transparent 50%);
+    background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
+  }
+  /* Focus d'un champ : la bordure passe à 2 px en accent, sans contour */
+  .field input:not([type="checkbox"]):focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: none; border: 2px solid var(--color-accent); padding-inline: 15px;
+  }
+  .field [aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--color-error); }
+  .field-error { display: flex; gap: 8px; align-items: flex-start; color: var(--color-error); font-size: var(--text-small); }
+  .field-error svg { flex: none; margin-top: 3px; }
+
+  .check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding-block: 10px; font-size: var(--text-small); font-weight: 400; cursor: pointer; }
+  .check input {
+    appearance: none; flex: none; width: 20px; height: 20px; margin: 2px 0 0;
+    border: 1px solid var(--color-control); border-radius: var(--radius-small);
+    background: transparent; cursor: pointer;
+  }
+  .check input[aria-invalid="true"] { border-color: var(--color-error); }
+  .check input:checked { background: var(--color-accent); border-color: var(--color-accent); }
+  .check input:checked::after {
+    content: ""; display: block; width: 5px; height: 10px; margin: 1px 0 0 6px;
+    border: solid var(--color-canvas); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+
+  /* Lien de texte dans un formulaire : zone cliquable de 44 px */
+  .form-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .form-link:hover { color: var(--color-accent-hover); }
+
+  /* Indicateur d'étapes de saisie : fait en plein, courant avec nœud, à venir en tireté */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .steps li { display: grid; gap: 8px; padding-top: 16px; position: relative; font-size: var(--text-small); color: var(--color-ink-muted); border-top: 1.5px dashed var(--color-control); transition: color var(--duration-fast), border-color var(--duration-fast); }
+  .steps li.is-done { border-top-style: solid; border-top-color: var(--color-ink); }
+  .steps li.is-current { color: var(--color-ink); border-top-style: solid; border-top-color: var(--color-accent); }
+  .steps li.is-current::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent); }
+
+  /* Échec d'envoi : bandeau au-dessus du bouton */
+  .form-alert { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--color-error); border-radius: var(--radius-base); font-size: var(--text-small); }
+  .form-alert svg { flex: none; margin-top: 2px; color: var(--color-error); }
+  .btn:disabled { background: var(--color-control); color: var(--color-canvas); cursor: progress; }
+
+  /* Confirmation du diagnostic : la première phase en trait plein, les suivantes en tireté */
+  .phases li { display: grid; gap: 4px; padding: 0 0 20px 20px; border-left: 1.5px dashed var(--color-control); }
+  .phases li:first-child { border-left: 1.5px solid var(--color-accent); }
+  .phases li:last-child { padding-bottom: 0; }
+
+  /* Message affiché sans JavaScript à la place du formulaire */
+  .no-script { display: none; }
+
   /* Menu mobile : boîte de dialogue native, en plein écran */
   .mobile-menu {
     width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
@@ -399,4 +464,11 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .planes-tilt { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Sans JavaScript, un message remplace le formulaire (règle A4). Hors des
+   couches, pour l'emporter sur les classes utilitaires du formulaire. */
+@media (scripting: none) {
+  .no-script { display: grid; gap: 8px; }
+  .needs-script { display: none; }
 }

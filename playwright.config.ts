@@ -17,6 +17,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,
     url: `http://localhost:${port}/fr`,
+    // Mode d'essai des formulaires : l'envoi réussit sans rien transmettre.
+    env: { FORMS_DRY_RUN: '1' },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

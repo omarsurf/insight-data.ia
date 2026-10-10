@@ -1,19 +1,19 @@
 /**
  * solutions.ts — Contenu français de la page Solutions et des six domaines.
- * Le texte courant est repris tel quel de la section 03 de SOURCE.md
- * (règle E1). Les titres et les lignes de liste rédigés en anglais dans la
- * source sont les traductions du lot 2, validées par le fondateur ; trois
- * termes y restent en anglais à sa demande : Data Pipelines, Data
- * Warehousing et Predictive Insights.
+ * Titres, questions d'accroche et textes de présentation viennent de la
+ * passe éditoriale validée par le fondateur. Les listes de capacités, les
+ * exemples et les phrases de réserve sont repris tels quels de la section
+ * 03 de SOURCE.md (règle E1) ; Data Pipelines et Data Warehousing y restent
+ * en anglais à sa demande.
  */
 import type { SolutionsContent } from '../types';
 
 export const solutions: SolutionsContent = {
   intro: {
     label: 'Nos solutions',
-    title: 'Six façons de révéler le potentiel de vos données',
+    title: 'Six besoins, six réponses',
     paragraphs: [
-      'Nous organisons notre offre autour de six domaines complémentaires. Chaque domaine répond à des besoins précis et peut être mobilisé indépendamment ou intégré dans une solution plus complète.',
+      'Chaque domaine répond à un besoin précis. Vous pouvez commencer par un seul, ou en combiner plusieurs.',
     ],
   },
 
@@ -29,11 +29,10 @@ export const solutions: SolutionsContent = {
   items: [
     {
       id: '01',
-      title: 'Bâtir un socle de données fiable',
+      title: 'Une base commune, au lieu de fichiers dispersés',
       hook: 'Vos données sont dispersées entre plusieurs fichiers et systèmes ?',
       paragraphs: [
-        'Avant d’analyser les performances ou de développer des solutions prédictives, il est souvent nécessaire de structurer les données et de faciliter leur exploitation.',
-        'Nous aidons les entreprises à organiser leurs informations, connecter leurs sources de données et mettre en place une infrastructure adaptée à leurs besoins.',
+        'Nous connectons votre ERP, vos fichiers Excel et vos logiciels métier, puis réunissons leurs données dans une base commune, nettoyée et historisée.',
       ],
       capabilityGroups: [
         {
@@ -61,11 +60,10 @@ export const solutions: SolutionsContent = {
 
     {
       id: '02',
-      title: 'Transformer les données en visibilité opérationnelle',
-      hook: 'Vous souhaitez mieux comprendre les performances de votre entreprise ?',
+      title: 'Vos indicateurs dans un seul tableau de bord',
+      hook: 'Vous attendez la fin du mois pour connaître vos chiffres ?',
       paragraphs: [
-        'Une fois les données structurées, nous les transformons en indicateurs de performance, tableaux de bord et rapports permettant de suivre les activités.',
-        'Nous concevons des outils adaptés aux besoins des dirigeants, des responsables opérationnels et des équipes métier.',
+        'Nous transformons vos données en indicateurs, tableaux de bord et rapports automatisés : chiffre d’affaires, coûts, stocks, rendements, pertes.',
       ],
       capabilityGroups: [
         {
@@ -94,11 +92,10 @@ export const solutions: SolutionsContent = {
 
     {
       id: '03',
-      title: 'Découvrir ce qui détermine la performance',
+      title: 'Savoir pourquoi un résultat change',
       hook: 'Vous constatez des variations de performance sans en comprendre les facteurs ?',
       paragraphs: [
-        'Les tableaux de bord montrent ce qui se passe. L’analyse statistique aide à approfondir la compréhension des phénomènes observés.',
-        'Nous exploitons les données pour identifier les tendances, étudier les relations entre les variables, comparer des situations et évaluer certaines décisions.',
+        'Les tableaux de bord montrent ce qui se passe. L’analyse statistique aide à comprendre pourquoi : tendances, relations entre variables, comparaison de périodes ou de groupes.',
       ],
       capabilityGroups: [
         {
@@ -123,12 +120,12 @@ export const solutions: SolutionsContent = {
         'Lorsqu’il s’agit de déterminer si une action précise est réellement responsable d’une amélioration, nous étudions les possibilités d’expérimentation ou d’inférence causale adaptées au contexte.',
         'Une attention particulière est accordée à la distinction entre une association statistique et un effet causal identifiable.',
       ],
-      goal: 'Notre objectif : aller au-delà de la simple observation des indicateurs pour mieux comprendre les phénomènes qui influencent les résultats.',
+      goal: 'Notre objectif : comprendre ce qui influence vos résultats, au-delà de la simple lecture des indicateurs.',
     },
 
     {
       id: '04',
-      title: 'Transformer les données historiques en Predictive Insights',
+      title: 'Prévoir à partir de votre historique',
       hook: 'Vous souhaitez anticiper la demande, améliorer vos prévisions ou détecter certains risques ?',
       paragraphs: [
         'Lorsque les données disponibles sont adaptées au problème, nous pouvons étudier et développer des modèles statistiques et de Machine Learning destinés à produire des estimations ou à anticiper certains événements.',
@@ -177,10 +174,10 @@ export const solutions: SolutionsContent = {
 
     {
       id: '05',
-      title: 'Réduire le travail manuel. Améliorer l’efficacité.',
+      title: 'Moins de ressaisie, moins d’oublis',
       hook: 'Vos équipes consacrent trop de temps à des tâches répétitives ?',
       paragraphs: [
-        'Nous concevons des solutions permettant d’automatiser certains traitements, de connecter les applications existantes et d’améliorer la circulation des informations.',
+        'Nous automatisons la collecte des fichiers, les contrôles, la mise à jour des indicateurs, l’envoi des rapports et les alertes, en reliant vos applications existantes.',
       ],
       capabilityGroups: [
         {
@@ -205,16 +202,15 @@ export const solutions: SolutionsContent = {
         'Si des informations sont manquantes, le système peut envoyer une notification au responsable concerné.',
         'Selon le processus, une automatisation fondée sur des règles peut suffire. Un agent IA peut être étudié lorsque le traitement nécessite davantage d’interprétation ou d’adaptation.',
       ],
-      goal: 'Notre objectif : réduire les interventions manuelles, améliorer la traçabilité et rendre les processus plus fluides.',
+      goal: 'Notre objectif : réduire les interventions manuelles et améliorer la traçabilité.',
     },
 
     {
       id: '06',
-      title: 'Ouvrir de nouvelles possibilités grâce à l’IA',
-      hook: 'Vous souhaitez exploiter de nouvelles possibilités grâce à la vision par ordinateur ou à l’intelligence artificielle générative ?',
+      title: 'L’IA, quand elle répond à un usage précis',
+      hook: 'Vous voulez contrôler des pièces par l’image ou interroger vos documents internes ?',
       paragraphs: [
-        'Nous étudions et développons des solutions avancées adaptées aux besoins de l’entreprise, à ses données et à ses contraintes opérationnelles.',
-        'Ce domaine couvre notamment la vision par ordinateur, les assistants intelligents, les systèmes de recherche documentaire et les applications fondées sur des modèles de langage.',
+        'Deux usages : la vision par ordinateur, pour compter, inspecter et détecter des défauts ; l’IA générative, pour rechercher et extraire l’information dans vos documents.',
       ],
       capabilityGroups: [
         {

@@ -1,7 +1,7 @@
 /**
  * stations.tsx — Les six stations du parcours.
  * Liste ordonnée de six liens, toujours visibles, vers les pages solution.
- * Mise en page empilée par défaut (page À propos, mobile, repli) ; placée
+ * Mise en page empilée par défaut (mobile, repli) ; placée
  * dans la scène de l'accueil, la même liste passe en mise en page épinglée
  * par le seul CSS (voir scene.tsx et globals.css).
  */

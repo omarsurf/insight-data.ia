@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
 
 test('la page Diagnostic détaille les volets, la synthèse, les phases et le périmètre', async ({ page }) => {
   await page.goto('/fr/diagnostic');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Découvrez le potentiel numérique de votre entreprise');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Un premier état des lieux, gratuit et sans engagement');
   await expect(page.getByRole('region', { name: 'Que comprend le diagnostic ?' }).getByRole('listitem')).toHaveCount(5);
   await expect(page.getByRole('region', { name: 'Que recevrez-vous ?' }).getByRole('listitem')).toHaveCount(7);
   await expect(page.getByRole('region', { name: 'Comment cela se passe-t-il ?' }).getByRole('listitem')).toHaveCount(4);

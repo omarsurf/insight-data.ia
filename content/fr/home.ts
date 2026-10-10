@@ -1,29 +1,49 @@
 /**
  * home.ts — Contenu français de la page d'accueil.
- * Le texte courant est repris tel quel de SOURCE.md (règle E1), par
- * sélection de phrases entières ; seule la typographie est normalisée.
- * Les titres sont les traductions du lot 1, validées par le fondateur.
+ * Textes de la passe éditoriale validée par le fondateur : problème du
+ * client, résultat, parcours, méthode, preuve, contact. Limites du PRD
+ * (section 4) : titre du hero de 6 à 9 mots, une phrase de 20 à 25 mots,
+ * une phrase par carte. Les situations sont typiques, jamais des cas réels.
  */
 import type { HomeContent } from '../types';
-import { assessmentIntro, ctaBanner, readiness, vision, whyItems } from './common';
+import { ctaBanner, refusals, vision } from './common';
 
 export const home: HomeContent = {
   hero: {
-    sloganLines: ['Révélez les', 'informations cachées', 'dans vos données.'],
-    subtitle: 'Votre partenaire en transformation digitale, Data Science et Intelligence Artificielle.',
-    intro:
-      'Nous accompagnons les entreprises dans l’organisation de leurs données, l’amélioration de leurs performances et le développement de solutions intelligentes adaptées à leurs besoins.',
+    titleLines: ['Votre entreprise produit des données.', 'Utilisez-les pour décider.'],
+    text: 'Nous connectons votre ERP, vos fichiers Excel et vos outils métier pour fiabiliser vos indicateurs, automatiser vos rapports et évaluer ce que l’IA peut apporter.',
     primaryCta: 'Demander un diagnostic gratuit',
-    secondaryCta: 'Découvrir nos solutions',
+    secondaryCta: 'Voir les solutions',
   },
 
   problem: {
-    label: 'Qui sommes-nous ?',
-    title: 'Des données à l’intelligence. De l’intelligence à la performance.',
-    paragraphs: [
-      'Aujourd’hui, les entreprises produisent et utilisent des informations provenant de nombreuses sources : ERP, fichiers Excel, bases de données, logiciels métier, documents et systèmes opérationnels.',
-      'Pourtant, ces données ne sont pas toujours organisées, connectées ou exploitées efficacement.',
+    label: 'Situations typiques',
+    title: 'Ce que disent les directeurs',
+    quotes: [
+      '« J’ai mes chiffres à la fin du mois, quand il est trop tard pour agir. »',
+      '« Chaque service a son fichier Excel, et aucun ne donne le même total. »',
+      '« Mon rendement baisse et personne ne sait dire pourquoi. »',
+    ],
+    closing:
       'Nous ne commençons pas par imposer une technologie. Nous commençons par comprendre comment les données peuvent aider l’entreprise à mieux fonctionner.',
+  },
+
+  outcomes: {
+    label: 'Le résultat',
+    title: 'Ce que vous obtenez',
+    items: [
+      {
+        title: 'Des indicateurs fiables',
+        text: 'Vos ventes, coûts, stocks et rendements réunis dans un tableau de bord actualisé automatiquement.',
+      },
+      {
+        title: 'Des rapports sans ressaisie',
+        text: 'Les rapports et les alertes répétitifs sont produits à partir de vos systèmes.',
+      },
+      {
+        title: 'Un avis de faisabilité',
+        text: 'Avant tout développement avancé, vous savez ce que vos données permettent et ce qu’elles ne permettent pas encore.',
+      },
     ],
   },
 
@@ -32,41 +52,33 @@ export const home: HomeContent = {
   method: {
     label: 'Notre méthodologie',
     title: 'Partir du problème, pas de la technologie.',
-    paragraphs: ['Notre approche repose sur cinq étapes.'],
     stepLabel: 'Étape',
     steps: [
-      {
-        name: 'Découvrir',
-        text: 'Nous échangeons avec les équipes pour comprendre l’activité, les processus, les difficultés opérationnelles et les résultats recherchés.',
-      },
-      {
-        name: 'Évaluer',
-        text: 'Nous évaluons les systèmes existants, la disponibilité des données, leur qualité et les contraintes techniques et opérationnelles.',
-      },
-      {
-        name: 'Concevoir',
-        text: 'Nous définissons l’approche appropriée, les indicateurs de réussite, les ressources nécessaires et une feuille de route adaptée.',
-      },
-      { name: 'Réaliser', text: 'Nous développons, intégrons et testons les solutions retenues.' },
-      {
-        name: 'Améliorer',
-        text: 'Nous suivons les résultats, identifions les améliorations nécessaires et faisons évoluer les solutions selon les besoins.',
-      },
+      { name: 'Découvrir', text: 'Comprendre l’activité, les difficultés et les résultats recherchés.' },
+      { name: 'Évaluer', text: 'Examiner les systèmes, la disponibilité et la qualité des données.' },
+      { name: 'Concevoir', text: 'Définir l’approche, les indicateurs de réussite et la feuille de route.' },
+      { name: 'Réaliser', text: 'Développer, intégrer et tester la solution retenue.' },
+      { name: 'Améliorer', text: 'Suivre les résultats et faire évoluer la solution.' },
     ],
     link: 'Voir la méthodologie',
   },
 
-  readiness,
-
-  why: {
-    label: 'Pourquoi Insight Data & AI ?',
-    title: 'La technologie au service d’un objectif clair',
-    items: whyItems.map((item) => item.title),
-    link: 'En savoir plus sur nous',
+  proof: {
+    label: 'Nos limites',
+    title: 'Ce que nous ne promettons pas',
+    refusals,
+    caseLabel: 'Situation typique',
+    cases: [
+      {
+        title: 'Deux sources, un seul tableau de bord',
+        text: 'Une usine suit sa production dans un ERP et ses arrêts machine dans des fichiers Excel. Nous relions les deux sources. Le directeur consulte un seul tableau de bord, mis à jour sans ressaisie.',
+      },
+      {
+        title: 'Prévoir, mais pas tout de suite',
+        text: 'Un directeur veut prévoir ses pannes, mais l’historique des arrêts est incomplet. Nous proposons d’abord d’améliorer la collecte, puis de réévaluer la prévision quand les données le permettent.',
+      },
+    ],
   },
-
-  assessment: { ...assessmentIntro, cta: ctaBanner.cta },
-
 
   closing: ctaBanner,
 };

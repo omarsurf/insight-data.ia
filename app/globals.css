@@ -30,9 +30,9 @@
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
 
-  --text-display: clamp(2.25rem, 1.3rem + 4.4vw, 4.5rem);
-  --text-h1: clamp(2rem, 1.5rem + 2.6vw, 3.5rem);
-  --text-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-display: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  --text-h1: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --text-h3: 1.375rem;
   --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   --text-body: 1.0625rem;
@@ -88,7 +88,7 @@
   @media (min-width: 1024px) { .wrap { padding-inline: 40px; } }
 
   /* Les trois voix typographiques */
-  .t-display { font-size: var(--text-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; }
+  .t-display { font-size: var(--text-display); font-weight: 800; line-height: 1.08; text-wrap: balance; letter-spacing: -0.02em; }
   .t-h1 { font-size: var(--text-h1); line-height: 1.06; letter-spacing: -0.015em; }
   .t-h2 { font-size: var(--text-h2); line-height: 1.12; letter-spacing: -0.01em; }
   .t-h3 { font-size: var(--text-h3); line-height: 1.25; }

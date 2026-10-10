@@ -16,7 +16,7 @@ interface SceneProps extends Pick<VisionContent, 'stations' | 'note'> {
 
 export function Scene({ stations, note, labelledBy }: SceneProps) {
   return (
-    <div className="scene wrap pb-24 lg:pb-40" role="group" aria-labelledby={labelledBy}>
+    <div className="scene wrap pb-16 lg:pb-24" role="group" aria-labelledby={labelledBy}>
       <div className="scene-sticky">
         {/* Panneau décoratif : la liste à côté porte tout le contenu. */}
         <div className="scene-panel corners" aria-hidden="true">

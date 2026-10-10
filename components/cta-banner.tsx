@@ -13,7 +13,7 @@ interface CtaBannerProps {
 
 export function CtaBanner({ title, paragraphs, cta }: CtaBannerProps) {
   return (
-    <section className="wrap py-24 lg:py-40" aria-labelledby="cta-title">
+    <section className="wrap py-16 lg:py-24" aria-labelledby="cta-title">
       <div className="corners relative overflow-hidden rounded-base border border-line px-6 py-12 lg:p-16">
         <div className="dots absolute inset-0 [mask-image:linear-gradient(90deg,transparent,#000_60%)]" aria-hidden="true" />
         <div className="relative grid justify-items-start gap-4">

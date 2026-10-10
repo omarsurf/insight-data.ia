@@ -1,21 +1,20 @@
 /**
  * common.ts — Contenu français commun à plusieurs pages.
- * Texte repris tel quel des sections 02, 05, 08, 09 et 11 de SOURCE.md ; les
- * titres sont les traductions validées au lot 1.
+ * La maturité des données et le diagnostic reprennent le texte de
+ * SOURCE.md. Le bandeau, le parcours et les refus viennent de la passe éditoriale
+ * validée par le fondateur ; les phrases de réserve y sont intactes.
  */
-import type { AssessmentIntro, CtaContent, ReadinessContent, TitledText, VisionContent } from '../types';
+import type { AssessmentIntro, CtaContent, ReadinessContent, VisionContent } from '../types';
 
 export const ctaBanner: CtaContent = {
-  title: 'Prêt à révéler le potentiel de vos données ?',
+  title: 'Commencez par un diagnostic gratuit',
   paragraphs: [
-    'Vous souhaitez structurer vos données, améliorer la visibilité sur vos performances, mieux comprendre vos résultats, anticiper certains événements ou automatiser vos processus ?',
-    'Commençons par comprendre votre situation et identifier les opportunités les plus pertinentes pour votre entreprise.',
-    'Découvrez comment vos données peuvent devenir un véritable levier de performance.',
+    'Nous examinons votre situation et vos données, puis vous remettons une synthèse : constats, solutions envisageables et première appréciation de faisabilité.',
   ],
   cta: 'Demander un diagnostic gratuit',
 };
 
-/** Maturité des données : résumée sur l'accueil, détaillée sur la page Méthodologie. */
+/** Maturité des données : sur la page Méthodologie. */
 export const readiness: ReadinessContent = {
   label: 'Maturité des données et faisabilité',
   title: 'La bonne solution commence par de bonnes fondations',
@@ -42,93 +41,64 @@ export const readiness: ReadinessContent = {
   ],
 };
 
-/** La vision : résumée par la scène de l'accueil, reprise en entier sur la page À propos. */
+/** Le parcours en six stations de l'accueil : une phrase par station. */
 export const vision: VisionContent = {
-  label: 'Notre vision',
-  title: 'Des données dispersées à l’intelligence opérationnelle',
-  paragraphs: [
-    'Chaque entreprise dispose d’informations qui peuvent contribuer à améliorer ses performances : ventes, achats, production, coûts, stocks, qualité, maintenance, logistique ou relation client.',
-    'Notre vision consiste à rendre ces informations plus utiles grâce à une démarche progressive.',
-  ],
+  label: 'Le parcours',
+  title: 'Six étapes, de la donnée brute à la décision',
   stations: [
     {
       id: '01',
       name: 'Connecter',
       title: 'Organiser et connecter les données',
-      text: 'Rassembler les informations pertinentes issues des systèmes existants et construire une base fiable pour leur exploitation.',
+      text: 'Rassembler les données de vos systèmes dans une base fiable.',
     },
     {
       id: '02',
       name: 'Visualiser',
       title: 'Rendre les performances visibles',
-      text: 'Transformer les données en indicateurs, tableaux de bord et rapports compréhensibles.',
+      text: 'Transformer ces données en indicateurs, tableaux de bord et rapports.',
     },
     {
       id: '03',
       name: 'Comprendre',
       title: 'Comprendre les résultats',
-      text: 'Analyser les performances, identifier les tendances et étudier les facteurs susceptibles d’influencer les résultats.',
+      text: 'Analyser les résultats et les facteurs qui les influencent.',
     },
     {
       id: '04',
       name: 'Prévoir',
       title: 'Anticiper certains événements',
-      text: 'Développer des méthodes statistiques et des modèles prédictifs lorsque les données permettent d’obtenir des résultats suffisamment fiables.',
+      text: 'Construire des modèles prédictifs lorsque les données permettent d’obtenir des résultats suffisamment fiables.',
     },
     {
       id: '05',
       name: 'Automatiser',
       title: 'Simplifier les opérations',
-      text: 'Automatiser les tâches répétitives, les rapports, les alertes et certains processus métier.',
+      text: 'Automatiser les tâches répétitives, les rapports et les alertes.',
     },
     {
       id: '06',
       name: 'Innover',
       title: 'Développer de nouvelles capacités',
-      text: 'Étudier et intégrer des solutions avancées de Machine Learning, de vision par ordinateur et d’intelligence artificielle générative lorsque leur utilisation est pertinente.',
+      text: 'Étudier le Machine Learning, la vision par ordinateur et l’IA générative lorsque leur utilisation est pertinente.',
     },
   ],
-  note: 'Cette progression représente une démarche de développement, et non un parcours obligatoire. Une entreprise peut commencer par n’importe quelle étape si ses données, son infrastructure et ses besoins le permettent.',
+  note: 'Ce n’est pas un parcours obligatoire. Une entreprise peut commencer par n’importe quelle étape si ses données et ses besoins le permettent.',
 };
 
-/** Les sept arguments : titres seuls sur l'accueil, titres et textes sur la page À propos. */
-export const whyItems: TitledText[] = [
-  {
-    title: 'Une approche orientée métier',
-    text: 'Nous commençons par comprendre les besoins opérationnels avant de choisir les technologies.',
-  },
-  {
-    title: 'Des compétences de bout en bout',
-    text: 'Nous pouvons intervenir de la collecte et de l’organisation des données jusqu’à l’analyse, à l’automatisation et au développement d’applications intelligentes.',
-  },
-  {
-    title: 'Des décisions fondées sur les données',
-    text: 'Nous combinons Business Intelligence, statistiques, analyse causale et Machine Learning lorsque ces méthodes sont adaptées à la problématique.',
-  },
-  {
-    title: 'Une infrastructure flexible',
-    text: 'Nous étudions les architectures locales, cloud ou hybrides selon les besoins et les contraintes de chaque entreprise.',
-  },
-  {
-    title: 'La faisabilité avant la complexité',
-    text: 'Nous évaluons les prérequis et les possibilités de réalisation avant d’engager un développement avancé.',
-  },
-  {
-    title: 'Des solutions évolutives',
-    text: 'Nous privilégions des approches progressives qui évoluent avec les besoins et les ressources de chaque entreprise.',
-  },
-  {
-    title: 'Sécurité et confidentialité',
-    text: 'Nous prenons en compte la confidentialité, la gestion des accès et les exigences de sécurité dans la conception des projets.',
-  },
+/** Ce que la société refuse de promettre : sur l'accueil et sur la page À propos. */
+export const refusals: string[] = [
+  'Pas de résultat garanti avant d’avoir vu les données.',
+  'Pas d’IA là où un tableau de bord suffit.',
+  'Pas de projet lancé sans historique exploitable.',
 ];
 
-/** Le diagnostic gratuit : résumé sur l'accueil, détaillé sur la page Diagnostic. */
+/** Le diagnostic gratuit : introduction de la page Diagnostic. */
 export const assessmentIntro: AssessmentIntro = {
   label: 'Diagnostic gratuit',
-  title: 'Découvrez le potentiel numérique de votre entreprise',
+  title: 'Un premier état des lieux, gratuit et sans engagement',
   paragraphs: [
-    'Vous souhaitez mieux exploiter vos données, améliorer vos performances ou explorer les possibilités de l’intelligence artificielle, mais vous ne savez pas par où commencer ?',
+    'Vous voulez mieux utiliser vos données, mais vous ne savez pas par où commencer ?',
     'Nous proposons un premier diagnostic gratuit et sans engagement pour identifier les opportunités et les premières pistes d’amélioration.',
   ],
   includesTitle: 'Que comprend le diagnostic ?',

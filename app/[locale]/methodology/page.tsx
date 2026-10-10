@@ -58,7 +58,6 @@ export default async function Page() {
 
       <Section intro={{ label: commitment.label, title: commitment.title }} id="commitment-title">
         <div className="grid gap-8">
-          <p className="t-lead max-w-[68ch]">{commitment.opening}</p>
           <ConditionNote label={commitment.conditionLabel} text={commitment.condition} />
           <p className="max-w-[68ch]">{commitment.closing}</p>
         </div>

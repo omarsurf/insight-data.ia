@@ -89,7 +89,7 @@ test('sans JavaScript, tout le contenu de l\'accueil est lisible', async ({ brow
   await expect(page.locator('.reveal-pending, .draw-pending')).toHaveCount(0);
 
   // La dernière section devient pleinement visible une fois à l'écran.
-  const last = page.getByRole('heading', { name: 'Prêt à révéler le potentiel de vos données ?' });
+  const last = page.getByRole('heading', { name: 'Commencez par un diagnostic gratuit' });
   await last.scrollIntoViewIfNeeded();
   await expect(last).toBeVisible();
   await context.close();

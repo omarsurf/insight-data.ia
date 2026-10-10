@@ -1,17 +1,16 @@
 /**
  * page.tsx — Page d'accueil.
- * Résume l'offre en huit sections et renvoie vers les pages détaillées
- * (PRD, section 6.3).
+ * Sept sections : hero, problème du client, résultat, parcours, méthode,
+ * preuve et contact (PRD, section 6.3).
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CtaBanner } from '@/components/cta-banner';
 import { Hero } from '@/components/home/hero';
-import { AssessmentPreview, MethodPreview, WhyUs } from '@/components/home/sections';
+import { MethodPreview, Outcomes, Problem, Proof } from '@/components/home/sections';
 import { Scene } from '@/components/home/scene';
 import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
-import { Readiness } from '@/components/readiness';
 import { Section } from '@/components/section';
 import { getHomeContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
@@ -41,13 +40,12 @@ export default async function Page() {
   return (
     <PageShell route={route}>
       <Hero content={content.hero} />
-      <Section intro={content.problem} id="problem-title" />
+      <Problem content={content.problem} />
+      <Outcomes content={content.outcomes} />
       <Section intro={content.vision} id="vision-title" />
       <Scene stations={content.vision.stations} note={content.vision.note} labelledBy="vision-title" />
       <MethodPreview content={content.method} />
-      <Readiness content={content.readiness} />
-      <WhyUs content={content.why} />
-      <AssessmentPreview content={content.assessment} />
+      <Proof content={content.proof} />
       <CtaBanner {...content.closing} />
     </PageShell>
   );

@@ -50,7 +50,6 @@ export default async function Page() {
           <TitledList items={content.items} headingLevel={2} />
         </div>
         <ConditionNote label={content.condition.label} text={content.condition.text} />
-        <p className="t-h2 font-bold">{content.closing}</p>
       </PageBody>
       {cta && <CtaBanner {...cta} />}
     </PageShell>

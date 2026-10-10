@@ -1,11 +1,42 @@
 /**
- * sections.tsx — Les sections de l'accueil qui suivent la vision :
- * aperçu de la méthode, raisons de nous choisir et présentation du
- * diagnostic. Chacune résume une page détaillée et y renvoie.
+ * sections.tsx — Les sections de l'accueil autour de la scène du parcours :
+ * le problème du client, ce qu'il obtient, l'aperçu de la méthode et la
+ * preuve (refus et situations typiques).
  */
 import type { HomeContent } from '@/content/types';
-import { ArrowLink, ButtonLink } from '../button-link';
+import { ExampleBlock, Refusals } from '../blocks';
+import { ArrowLink } from '../button-link';
 import { Section } from '../section';
+
+/** Le problème, en trois phrases types de directeur, puis le point de départ de la société. */
+export function Problem({ content }: { content: HomeContent['problem'] }) {
+  return (
+    <Section intro={content} id="problem-title">
+      <ul>
+        {content.quotes.map((quote) => (
+          <li key={quote} className="t-h3 border-b border-line py-4">{quote}</li>
+        ))}
+      </ul>
+      <p className="max-w-[68ch] text-ink-muted">{content.closing}</p>
+    </Section>
+  );
+}
+
+/** Ce que le client obtient : trois éléments, un titre et une phrase chacun. */
+export function Outcomes({ content }: { content: HomeContent['outcomes'] }) {
+  return (
+    <Section intro={content} id="outcomes-title">
+      <ul className="grid gap-8 md:grid-cols-3 md:gap-6">
+        {content.items.map((item) => (
+          <li key={item.title} className="grid content-start gap-2 border-t border-line-strong pt-4">
+            <h3 className="t-h3">{item.title}</h3>
+            <p className="text-ink-muted">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
 
 /** Les cinq étapes de la méthode, en aperçu. */
 export function MethodPreview({ content }: { content: HomeContent['method'] }) {
@@ -25,40 +56,16 @@ export function MethodPreview({ content }: { content: HomeContent['method'] }) {
   );
 }
 
-/** Les sept arguments, par leur titre seul ; le détail est sur la page À propos. */
-export function WhyUs({ content }: { content: HomeContent['why'] }) {
+/** La preuve : les refus de la société, puis des situations présentées comme typiques. */
+export function Proof({ content }: { content: HomeContent['proof'] }) {
   return (
-    <Section intro={content} id="why-title">
-      <ol>
-        {content.items.map((item, index) => (
-          <li key={item} className="flex items-baseline gap-4 border-b border-line py-3">
-            <span className="label">{String(index + 1).padStart(2, '0')}</span>
-            <span className="t-h3 font-bold">{item}</span>
-          </li>
+    <Section intro={content} id="proof-title">
+      <Refusals items={content.refusals} />
+      <div className="grid gap-6 md:grid-cols-2">
+        {content.cases.map((item) => (
+          <ExampleBlock key={item.title} label={content.caseLabel} title={item.title} paragraphs={[item.text]} />
         ))}
-      </ol>
-      <ArrowLink href="/about">{content.link}</ArrowLink>
-    </Section>
-  );
-}
-
-/** Ce que comprend le diagnostic gratuit, et le bouton pour le demander. */
-export function AssessmentPreview({ content }: { content: HomeContent['assessment'] }) {
-  return (
-    <Section intro={content} id="assessment-title">
-      <div className="grid gap-6">
-        <h3 className="label">{content.includesTitle}</h3>
-        <ul className="grid gap-x-12 md:grid-cols-2">
-          {content.items.map((item) => (
-            <li key={item.title} className="grid gap-1 border-b border-line py-4">
-              <span className="font-bold">{item.title}</span>
-              <span className="t-small text-ink-muted">{item.text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
-      {/* En contour : le bouton principal de cet écran est celui du bandeau qui suit (règle C1). */}
-      <div><ButtonLink href="/assessment" variant="outline">{content.cta}</ButtonLink></div>
     </Section>
   );
 }

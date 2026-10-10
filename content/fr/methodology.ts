@@ -1,6 +1,6 @@
 /**
  * methodology.ts — Contenu français de la page Méthodologie.
- * Texte repris tel quel des sections 04 et 05 de SOURCE.md (règle E1).
+ * Texte des sections 04 et 05 de SOURCE.md, retouché par la passe éditoriale validée par le fondateur ; listes et réserves intactes (règle E1).
  * Les titres sont les traductions validées au lot 1 ; « Ce à quoi nous nous
  * engageons » traduit « Our Commitment » (lot 3), pour se distinguer du
  * titre « Notre engagement » de la page À propos.
@@ -13,8 +13,7 @@ export const methodology: MethodologyContent = {
     label: 'Notre méthodologie',
     title: 'Partir du problème, pas de la technologie.',
     paragraphs: [
-      'Chaque entreprise possède ses propres contraintes, objectifs et ressources. Nous adaptons notre intervention à son contexte plutôt que d’imposer une architecture ou une technologie prédéfinie.',
-      'Notre approche repose sur cinq étapes.',
+      'Chaque entreprise a ses contraintes, ses objectifs et ses ressources. Nous adaptons notre intervention à son contexte, en cinq étapes.',
     ],
   },
   stepLabel: 'Étape',
@@ -57,7 +56,6 @@ export const methodology: MethodologyContent = {
   commitment: {
     label: 'Faisabilité technique',
     title: 'Ce à quoi nous nous engageons',
-    opening: 'Nous privilégions les solutions adaptées aux besoins et aux ressources de l’entreprise.',
     condition:
       'Nous ne garantissons pas à l’avance qu’un modèle atteindra une précision déterminée ni qu’une technologie produira un résultat donné. Les performances doivent être évaluées à partir de données adaptées et selon des critères de réussite définis avec le client.',
     conditionLabel: 'Faisabilité',

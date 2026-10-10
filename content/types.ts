@@ -18,26 +18,35 @@ export interface TitledText {
   text: string;
 }
 
+/** Accueil : problème du client, résultat, parcours, méthode, preuve, contact. */
 export interface HomeContent {
   hero: {
-    /** Le slogan, découpé en lignes d'affichage. */
-    sloganLines: string[];
-    subtitle: string;
-    intro: string;
+    /** Le titre, découpé en lignes d'affichage : une phrase par ligne. */
+    titleLines: string[];
+    text: string;
     primaryCta: string;
     secondaryCta: string;
   };
-  problem: SectionIntro;
+  /** Le problème, dit avec les mots d'un directeur ; phrases types, pas des citations. */
+  problem: SectionIntro & { quotes: string[]; closing: string };
+  /** Ce que le client obtient : trois éléments observables. */
+  outcomes: SectionIntro & { items: TitledText[] };
   vision: VisionContent;
   method: SectionIntro & {
     stepLabel: string;
     steps: { name: string; text: string }[];
     link: string;
   };
-  readiness: ReadinessContent;
-  why: SectionIntro & { items: string[]; link: string };
-  assessment: AssessmentIntro & { cta: string };
+  proof: ProofContent;
   closing: CtaContent;
+}
+
+/** La preuve : ce que la société refuse de promettre, puis des situations types. */
+export interface ProofContent extends SectionIntro {
+  refusals: string[];
+  /** Étiquette de chaque situation, qui la présente comme typique et non réelle. */
+  caseLabel: string;
+  cases: TitledText[];
 }
 
 /** Bandeau d'appel au diagnostic, commun à plusieurs pages. */
@@ -103,7 +112,6 @@ export interface MethodologyContent {
   commitment: {
     label: string;
     title: string;
-    opening: string;
     /** Phrase de non-garantie, affichée en note conditionnelle. */
     condition: string;
     conditionLabel: string;
@@ -124,7 +132,6 @@ export interface IndustriesContent {
   items: TitledText[];
   /** Avertissement de faisabilité, affiché en note conditionnelle. */
   condition: { label: string; text: string };
-  closing: string;
 }
 
 /** Contenu de la page Collaboration. */
@@ -134,17 +141,15 @@ export interface CollaborationContent {
   outro: string[];
 }
 
-/** Contenu de la page À propos. */
+/** Contenu de la page À propos : constat, conviction, manière de travailler, fondateur. */
 export interface AboutContent {
   label: string;
   title: string;
-  /** Les quatre paragraphes qui suivent le slogan dans le texte source. */
-  intro: string[];
-  who: { paragraphs: string[]; cycleIntro: string; cycle: string[]; closing: string[] };
-  vision: VisionContent;
-  ambition: string;
-  why: SectionIntro & { items: TitledText[] };
-  engagement: SectionIntro & { listIntro: string; items: string[]; closing: string };
+  /** Le constat de terrain à l'origine de la société. */
+  observation: string;
+  conviction: SectionIntro & { refusals: string[]; closing: string };
+  practice: SectionIntro & { listIntro: string; items: string[]; assurances: TitledText[]; link: string };
+  founder: SectionIntro;
 }
 
 /** Présentation du diagnostic : introduction et ses cinq volets. */

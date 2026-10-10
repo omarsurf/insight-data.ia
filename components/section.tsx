@@ -17,7 +17,7 @@ interface SectionProps {
 export function Section({ intro, id, children }: SectionProps) {
   return (
     <section className="border-t border-line" aria-labelledby={id}>
-      <div className="wrap grid gap-8 py-24 lg:grid-cols-12 lg:gap-6 lg:py-40">
+      <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-6 lg:py-24">
         <p className="label lg:col-span-2">{intro.label}</p>
         <div className="reveal grid gap-12 lg:col-span-10">
           <div className="grid gap-6">

@@ -1,12 +1,14 @@
 /**
  * page.tsx — Page « À propos ».
- * Introduction, qui sommes-nous, cycle de la donnée, vision et ses six stations, pourquoi nous, engagement (PRD, section 6.3).
+ * Le constat, la conviction, la manière de travailler et qui porte
+ * l'entreprise (PRD, section 6.3). Ne reprend ni l'accueil ni le catalogue
+ * des services.
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CtaBanner } from '@/components/cta-banner';
-import { Trace } from '@/components/glyph';
-import { Stations } from '@/components/home/stations';
+import { Refusals } from '@/components/blocks';
+import { ArrowLink } from '@/components/button-link';
 import { PageBody } from '@/components/page-header';
 import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
@@ -39,47 +41,31 @@ export default async function Page() {
     );
   }
 
-  const { who, engagement } = content;
+  const { conviction, practice, founder } = content;
 
   return (
     <PageShell route={route}>
       <PageBody label={content.label} title={content.title}>
-        {/* Les quatre paragraphes d'introduction du texte source, en version intégrale */}
-        <div className="grid gap-6">
-          {content.intro.map((paragraph, index) => (
-            <p key={paragraph} className={index === 0 ? 't-lead max-w-[68ch]' : 'max-w-[68ch] text-ink-muted'}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="grid gap-6">
-          {who.paragraphs.map((paragraph) => <p key={paragraph} className="max-w-[68ch]">{paragraph}</p>)}
-          <p className="max-w-[68ch]">{who.cycleIntro}</p>
-          <ul className="bullets grid gap-1">
-            {who.cycle.map((entry) => <li key={entry}>{entry}</li>)}
-          </ul>
-          {who.closing.map((paragraph) => <p key={paragraph} className="max-w-[68ch]">{paragraph}</p>)}
-        </div>
+        <p className="t-lead max-w-[68ch]">{content.observation}</p>
       </PageBody>
 
-      <Section intro={content.vision} id="vision-title">
-        <Trace />
-        <Stations stations={content.vision.stations} note={content.vision.note} />
-        <p className="t-lead max-w-[68ch]">{content.ambition}</p>
+      <Section intro={conviction} id="conviction-title">
+        <Refusals items={conviction.refusals} />
+        <p className="max-w-[68ch]">{conviction.closing}</p>
       </Section>
 
-      <Section intro={content.why} id="why-title">
-        <TitledList items={content.why.items} headingLevel={3} />
-      </Section>
-
-      <Section intro={engagement} id="engagement-title">
+      <Section intro={practice} id="practice-title">
         <div className="grid gap-6">
-          <p className="max-w-[68ch]">{engagement.listIntro}</p>
+          <p className="max-w-[68ch]">{practice.listIntro}</p>
           <ul className="bullets grid gap-1">
-            {engagement.items.map((entry) => <li key={entry}>{entry}</li>)}
+            {practice.items.map((entry) => <li key={entry}>{entry}</li>)}
           </ul>
-          <p className="max-w-[68ch]">{engagement.closing}</p>
         </div>
+        <TitledList items={practice.assurances} headingLevel={3} />
+        <ArrowLink href="/methodology">{practice.link}</ArrowLink>
       </Section>
+
+      <Section intro={founder} id="founder-title" />
 
       {cta && <CtaBanner {...cta} />}
     </PageShell>

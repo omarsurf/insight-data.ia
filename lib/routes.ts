@@ -8,17 +8,20 @@ import type { Locale } from '@/i18n/routing';
 import { solutions, type SolutionId } from './solutions';
 
 /** Chemins internes des pages sans paramètre. */
-export type StaticPath =
-  | '/'
-  | '/solutions'
-  | '/methodology'
-  | '/industries'
-  | '/engagement-models'
-  | '/about'
-  | '/assessment'
-  | '/contact'
-  | '/legal-notice'
-  | '/privacy';
+export const staticPaths = [
+  '/',
+  '/solutions',
+  '/methodology',
+  '/industries',
+  '/engagement-models',
+  '/about',
+  '/assessment',
+  '/contact',
+  '/legal-notice',
+  '/privacy',
+] as const;
+
+export type StaticPath = (typeof staticPaths)[number];
 
 /** Une page : soit un chemin fixe, soit la page d'un domaine de solutions. */
 export type PageRoute = { path: StaticPath } | { solutionId: SolutionId };
@@ -29,3 +32,9 @@ export function hrefFor(route: PageRoute, locale: Locale): AppHref {
   const solution = solutions.find((item) => item.id === route.solutionId)!;
   return { pathname: '/solutions/[slug]', params: { slug: solution.slug[locale] } };
 }
+
+/** Toutes les pages du site : les dix pages fixes, puis les six domaines. */
+export const allRoutes: PageRoute[] = [
+  ...staticPaths.map((path) => ({ path })),
+  ...solutions.map(({ id }) => ({ solutionId: id })),
+];

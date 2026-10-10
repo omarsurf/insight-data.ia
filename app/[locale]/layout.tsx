@@ -6,9 +6,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope, Martian_Mono } from 'next/font/google';
 import { locale as rootLocale } from 'next/root-params';
+import { JsonLd } from '@/components/json-ld';
 import { SiteMotion } from '@/components/site-motion';
 import { routing } from '@/i18n/routing';
-import { siteUrl } from '@/lib/metadata';
+import { siteName, siteUrl } from '@/lib/metadata';
 import '../globals.css';
 
 // Manrope : titres et texte, la police du logo. Seule police préchargée.
@@ -26,7 +27,7 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Insight Data & AI', template: '%s — Insight Data & AI' },
+  title: { default: siteName, template: `%s — ${siteName}` },
 };
 
 export const viewport: Viewport = {
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html lang={await rootLocale()} className={`${manrope.variable} ${martianMono.variable}`}>
       <body>
         {children}
+        <JsonLd data={{ '@type': 'Organization', name: siteName, url: siteUrl, logo: `${siteUrl}/icon.svg` }} />
         <SiteMotion />
       </body>
     </html>

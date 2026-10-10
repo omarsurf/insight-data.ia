@@ -14,12 +14,15 @@ interface CapabilityListProps {
 }
 
 export function CapabilityList({ group, conditionLabel }: CapabilityListProps) {
+  // Sans titre de sous-section, l'intitulé de la liste suit directement le titre de la page.
+  const ListHeading = group.title ? 'h3' : 'h2';
+
   return (
     <div className="grid gap-6">
       {group.title && <h2 className="t-h2">{group.title}</h2>}
       {group.intro?.map((paragraph) => <p key={paragraph} className="max-w-[68ch]">{paragraph}</p>)}
       <div className="grid gap-4">
-        <h3 className="label">{group.label}</h3>
+        <ListHeading className="label">{group.label}</ListHeading>
         <ol className="grid gap-x-12 md:grid-cols-2">
           {group.items.map((item, index) => (
             <li key={item} className="flex items-baseline gap-4 border-b border-line py-3">

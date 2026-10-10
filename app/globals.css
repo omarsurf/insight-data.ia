@@ -323,6 +323,9 @@
   /* Message affiché sans JavaScript à la place du formulaire */
   .no-script { display: none; }
 
+  /* Pages d'erreur : le tracé s'interrompt au milieu, la suite est hachurée */
+  .broken-trace { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+
   /* Menu mobile : boîte de dialogue native, en plein écran */
   .mobile-menu {
     width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;

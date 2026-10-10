@@ -44,7 +44,11 @@
     "backHome": "Retour à l'accueil",
     "pending": "Le contenu de cette page arrive en phase 2.",
     "formDiagnostic": "Demande de diagnostic",
-    "formContact": "Votre message"
+    "formContact": "Votre message",
+    "notFoundText": "Cette page n'existe pas ou a changé d'adresse.",
+    "serverError": "Une erreur est survenue",
+    "serverErrorText": "La page n'a pas pu s'afficher. Vous pouvez réessayer.",
+    "retry": "Réessayer"
   },
   "footer": {
     "label": "Pied de page",
@@ -53,5 +57,17 @@
     "legal": "Informations légales",
     "contactPending": "Coordonnées à venir",
     "signature": "Connecter. Visualiser. Comprendre. Prévoir. Automatiser. Innover."
+  },
+  "descriptions": {
+    "home": "Nous connectons ERP, fichiers Excel et outils métier pour fiabiliser vos indicateurs, automatiser vos rapports et évaluer ce que l'IA peut apporter.",
+    "solutions": "Six besoins, six réponses : connecter les données, les visualiser, les comprendre, prévoir, automatiser et étudier les usages de l'IA.",
+    "methodology": "Cinq étapes, du problème à la solution : découvrir, évaluer, concevoir, réaliser, améliorer. La faisabilité est évaluée avant tout développement avancé.",
+    "industries": "Production, logistique, ventes, finance, qualité, administration : où vos données peuvent servir, selon leur disponibilité et vos objectifs.",
+    "collaboration": "Conseil, projet précis, plateforme intégrée ou accompagnement continu : quatre façons de travailler avec Insight Data & AI.",
+    "about": "Insight Data & AI évalue avant de promettre : pas de résultat garanti avant d'avoir vu les données, pas d'IA là où un tableau de bord suffit.",
+    "assessment": "Un premier diagnostic gratuit et sans engagement : état des lieux de vos données, opportunités et première appréciation de faisabilité.",
+    "contact": "Décrivez votre situation en quelques lignes : nous reprenons contact avec vous pour convenir de la suite.",
+    "legal": "Mentions légales du site Insight Data & AI.",
+    "privacy": "Politique de confidentialité du site Insight Data & AI."
   }
 }

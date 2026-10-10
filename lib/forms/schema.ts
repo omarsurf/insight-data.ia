@@ -6,6 +6,9 @@
  */
 import { z } from 'zod';
 
+// Zod n'essaie pas de compiler ses schémas à la volée : la CSP du site interdit l'évaluation de code.
+z.config({ jitless: true });
+
 /** Codes d'erreur ; chaque langue fournit un message par code. */
 export type FormErrorCode = 'required' | 'email' | 'phone' | 'tooLong' | 'choose' | 'chooseOne' | 'consent';
 

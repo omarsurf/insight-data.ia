@@ -10,6 +10,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ConditionNote, ExampleBlock, Goal } from '@/components/blocks';
 import { Glyph } from '@/components/glyph';
+import { JsonLd } from '@/components/json-ld';
 import { CtaBanner } from '@/components/cta-banner';
 import { PageBody } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
@@ -18,7 +19,7 @@ import { CapabilityList } from '@/components/solutions/capability-list';
 import { SolutionNav } from '@/components/solutions/solution-nav';
 import { getCtaContent, getSolutionsContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
-import { buildMetadata } from '@/lib/metadata';
+import { buildMetadata, pathFor, siteName, siteUrl } from '@/lib/metadata';
 import { findSolutionBySlug, solutions } from '@/lib/solutions';
 
 type Props = PageProps<'/[locale]/solutions/[slug]'>;
@@ -34,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!solution) return {};
 
   const t = await getTranslations('solutions');
-  return buildMetadata({ solutionId: solution.id }, locale as Locale, t(solution.id));
+  // La description d'un domaine est sa question d'accroche : courte et propre à la page.
+  const item = getSolutionsContent(locale as Locale).items.find((entry) => entry.id === solution.id);
+  return buildMetadata({ solutionId: solution.id }, locale as Locale, t(solution.id), item?.hook ?? '');
 }
 
 export default async function Page({ params }: Props) {
@@ -52,8 +55,24 @@ export default async function Page({ params }: Props) {
 
   const { labels } = content;
 
+  // Données structurées : le service décrit et sa place dans le site (PRD, section 9.4).
+  const pages = await getTranslations('pages');
+  const url = (target: Parameters<typeof pathFor>[0]) => siteUrl + pathFor(target, locale as Locale);
+  const breadcrumb = [
+    { name: siteName, item: url({ path: '/' }) },
+    { name: pages('solutions'), item: url({ path: '/solutions' }) },
+    { name, item: url(route) },
+  ];
+
   return (
     <PageShell route={route}>
+      <JsonLd data={{ '@type': 'Service', name, description: item.paragraphs[0], url: url(route), provider: { '@type': 'Organization', name: siteName, url: siteUrl } }} />
+      <JsonLd
+        data={{
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumb.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+        }}
+      />
       <PageBody label={solution.id} title={name}>
         <div className="flex flex-wrap items-center gap-8">
           {/* Même nom que le glyphe de la carte de la page Solutions (transition de page). */}

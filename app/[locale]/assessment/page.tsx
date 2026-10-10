@@ -19,8 +19,8 @@ import { solutions } from '@/lib/solutions';
 const route: PageRoute = { path: '/assessment' };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('pages');
-  return buildMetadata(route, (await getLocale()) as Locale, t('assessment'));
+  const t = await getTranslations();
+  return buildMetadata(route, (await getLocale()) as Locale, t('pages.assessment'), t('descriptions.assessment'));
 }
 
 export default async function Page() {

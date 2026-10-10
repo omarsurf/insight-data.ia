@@ -44,7 +44,11 @@
     "backHome": "Back to home",
     "pending": "The content of this page arrives in phase 2.",
     "formDiagnostic": "Assessment request",
-    "formContact": "Your message"
+    "formContact": "Your message",
+    "notFoundText": "This page does not exist or has moved.",
+    "serverError": "Something went wrong",
+    "serverErrorText": "The page could not be displayed. You can try again.",
+    "retry": "Try again"
   },
   "footer": {
     "label": "Footer",
@@ -53,5 +57,17 @@
     "legal": "Legal information",
     "contactPending": "Contact details coming soon",
     "signature": "Connect. Visualize. Understand. Predict. Automate. Innovate."
+  },
+  "descriptions": {
+    "home": "We connect your ERP, Excel files and business software to make your indicators reliable, automate your reports and assess what AI can bring.",
+    "solutions": "Six needs, six answers: connect your data, visualize it, understand it, forecast, automate and explore the uses of AI.",
+    "methodology": "Five steps, from problem to solution: discover, assess, design, implement, improve. Feasibility is assessed before any advanced development.",
+    "industries": "Production, logistics, sales, finance, quality, administration: where your data can be put to use, depending on its availability and your objectives.",
+    "collaboration": "Consulting, a specific project, an integrated platform or continuous support: four ways to work with Insight Data & AI.",
+    "about": "Insight Data & AI assesses before promising: no guaranteed result before seeing the data, no AI where a dashboard is enough.",
+    "assessment": "A first free, no-commitment assessment: a review of your data, opportunities and an initial feasibility assessment.",
+    "contact": "Describe your situation in a few lines: we will get back to you to agree on next steps.",
+    "legal": "Legal notice of the Insight Data & AI website.",
+    "privacy": "Privacy policy of the Insight Data & AI website."
   }
 }

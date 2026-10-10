@@ -17,8 +17,8 @@ import type { PageRoute } from '@/lib/routes';
 const route: PageRoute = { path: '/contact' };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('pages');
-  return buildMetadata(route, (await getLocale()) as Locale, t('contact'));
+  const t = await getTranslations();
+  return buildMetadata(route, (await getLocale()) as Locale, t('pages.contact'), t('descriptions.contact'));
 }
 
 export default async function Page() {

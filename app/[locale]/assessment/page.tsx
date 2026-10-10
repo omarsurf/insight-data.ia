@@ -9,7 +9,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ConditionNote } from '@/components/blocks';
 import { AssessmentForm } from '@/components/forms/assessment-form';
 import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { getAssessmentContent, getFormsContent, getIndustriesContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
@@ -31,15 +30,6 @@ export default async function Page() {
   const industries = getIndustriesContent(locale);
   const t = await getTranslations('pages');
   const solutionName = await getTranslations('solutions');
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content || !forms || !industries) {
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('assessment')} />
-      </PageShell>
-    );
-  }
 
   const { intro, receive, process, scope } = content;
   const sectors = [

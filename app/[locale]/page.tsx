@@ -9,7 +9,6 @@ import { CtaBanner } from '@/components/cta-banner';
 import { Hero } from '@/components/home/hero';
 import { MethodPreview, Outcomes, Problem, Proof } from '@/components/home/sections';
 import { Scene } from '@/components/home/scene';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { Section } from '@/components/section';
 import { getHomeContent } from '@/content';
@@ -26,16 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const content = getHomeContent((await getLocale()) as Locale);
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
-    const t = await getTranslations('pages');
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('home')} />
-      </PageShell>
-    );
-  }
 
   return (
     <PageShell route={route}>

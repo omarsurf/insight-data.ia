@@ -1,19 +1,29 @@
 /**
  * index.ts — Point d'accès au contenu des pages, par langue.
- * La version anglaise arrive en phase 5 : d'ici là, une page sans contenu
- * dans une langue affiche son titre provisoire.
+ * Les deux langues partagent les mêmes types : une traduction incomplète
+ * fait échouer la compilation.
  */
 import type { Locale } from '@/i18n/routing';
 import { about as aboutFr } from './fr/about';
+import { about as aboutEn } from './en/about';
 import { assessment as assessmentFr } from './fr/assessment';
+import { assessment as assessmentEn } from './en/assessment';
 import { collaboration as collaborationFr } from './fr/collaboration';
+import { collaboration as collaborationEn } from './en/collaboration';
+import { ctaBanner as ctaBannerEn } from './en/common';
 import { ctaBanner as ctaBannerFr } from './fr/common';
 import { contact as contactFr } from './fr/contact';
+import { contact as contactEn } from './en/contact';
 import { forms as formsFr } from './fr/forms';
+import { forms as formsEn } from './en/forms';
 import { home as homeFr } from './fr/home';
+import { home as homeEn } from './en/home';
 import { industries as industriesFr } from './fr/industries';
+import { industries as industriesEn } from './en/industries';
 import { methodology as methodologyFr } from './fr/methodology';
+import { methodology as methodologyEn } from './en/methodology';
 import { solutions as solutionsFr } from './fr/solutions';
+import { solutions as solutionsEn } from './en/solutions';
 import type {
   AboutContent,
   AssessmentContent,
@@ -27,68 +37,68 @@ import type {
   SolutionsContent,
 } from './types';
 
-const homeByLocale: Partial<Record<Locale, HomeContent>> = { fr: homeFr };
+const homeByLocale: Record<Locale, HomeContent> = { fr: homeFr, en: homeEn };
 
-/** Contenu de l'accueil dans la langue demandée, s'il existe déjà. */
-export function getHomeContent(locale: Locale): HomeContent | undefined {
+/** Contenu de l'accueil dans la langue demandée. */
+export function getHomeContent(locale: Locale): HomeContent {
   return homeByLocale[locale];
 }
 
-const solutionsByLocale: Partial<Record<Locale, SolutionsContent>> = { fr: solutionsFr };
-const ctaByLocale: Partial<Record<Locale, CtaContent>> = { fr: ctaBannerFr };
+const solutionsByLocale: Record<Locale, SolutionsContent> = { fr: solutionsFr, en: solutionsEn };
+const ctaByLocale: Record<Locale, CtaContent> = { fr: ctaBannerFr, en: ctaBannerEn };
 
-/** Contenu de la page Solutions et des six domaines, s'il existe déjà. */
-export function getSolutionsContent(locale: Locale): SolutionsContent | undefined {
+/** Contenu de la page Solutions et des six domaines. */
+export function getSolutionsContent(locale: Locale): SolutionsContent {
   return solutionsByLocale[locale];
 }
 
-/** Contenu du bandeau d'appel au diagnostic, s'il existe déjà. */
-export function getCtaContent(locale: Locale): CtaContent | undefined {
+/** Contenu du bandeau d'appel au diagnostic. */
+export function getCtaContent(locale: Locale): CtaContent {
   return ctaByLocale[locale];
 }
 
-const methodologyByLocale: Partial<Record<Locale, MethodologyContent>> = { fr: methodologyFr };
+const methodologyByLocale: Record<Locale, MethodologyContent> = { fr: methodologyFr, en: methodologyEn };
 
-/** Contenu de la page Méthodologie, s'il existe déjà. */
-export function getMethodologyContent(locale: Locale): MethodologyContent | undefined {
+/** Contenu de la page Méthodologie. */
+export function getMethodologyContent(locale: Locale): MethodologyContent {
   return methodologyByLocale[locale];
 }
 
-const industriesByLocale: Partial<Record<Locale, IndustriesContent>> = { fr: industriesFr };
-const collaborationByLocale: Partial<Record<Locale, CollaborationContent>> = { fr: collaborationFr };
-const aboutByLocale: Partial<Record<Locale, AboutContent>> = { fr: aboutFr };
+const industriesByLocale: Record<Locale, IndustriesContent> = { fr: industriesFr, en: industriesEn };
+const collaborationByLocale: Record<Locale, CollaborationContent> = { fr: collaborationFr, en: collaborationEn };
+const aboutByLocale: Record<Locale, AboutContent> = { fr: aboutFr, en: aboutEn };
 
-/** Contenu de la page Secteurs, s'il existe déjà. */
-export function getIndustriesContent(locale: Locale): IndustriesContent | undefined {
+/** Contenu de la page Secteurs. */
+export function getIndustriesContent(locale: Locale): IndustriesContent {
   return industriesByLocale[locale];
 }
 
-/** Contenu de la page Collaboration, s'il existe déjà. */
-export function getCollaborationContent(locale: Locale): CollaborationContent | undefined {
+/** Contenu de la page Collaboration. */
+export function getCollaborationContent(locale: Locale): CollaborationContent {
   return collaborationByLocale[locale];
 }
 
-/** Contenu de la page À propos, s'il existe déjà. */
-export function getAboutContent(locale: Locale): AboutContent | undefined {
+/** Contenu de la page À propos. */
+export function getAboutContent(locale: Locale): AboutContent {
   return aboutByLocale[locale];
 }
 
-const assessmentByLocale: Partial<Record<Locale, AssessmentContent>> = { fr: assessmentFr };
-const contactByLocale: Partial<Record<Locale, ContactContent>> = { fr: contactFr };
+const assessmentByLocale: Record<Locale, AssessmentContent> = { fr: assessmentFr, en: assessmentEn };
+const contactByLocale: Record<Locale, ContactContent> = { fr: contactFr, en: contactEn };
 
-/** Contenu de la page Diagnostic gratuit, s'il existe déjà. */
-export function getAssessmentContent(locale: Locale): AssessmentContent | undefined {
+/** Contenu de la page Diagnostic gratuit. */
+export function getAssessmentContent(locale: Locale): AssessmentContent {
   return assessmentByLocale[locale];
 }
 
-/** Contenu de la page Contact, s'il existe déjà. */
-export function getContactContent(locale: Locale): ContactContent | undefined {
+/** Contenu de la page Contact. */
+export function getContactContent(locale: Locale): ContactContent {
   return contactByLocale[locale];
 }
 
-const formsByLocale: Partial<Record<Locale, FormsContent>> = { fr: formsFr };
+const formsByLocale: Record<Locale, FormsContent> = { fr: formsFr, en: formsEn };
 
-/** Textes des formulaires, s'ils existent déjà dans cette langue. */
-export function getFormsContent(locale: Locale): FormsContent | undefined {
+/** Textes des formulaires. */
+export function getFormsContent(locale: Locale): FormsContent {
   return formsByLocale[locale];
 }

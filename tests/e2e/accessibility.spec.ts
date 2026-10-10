@@ -22,6 +22,10 @@ const templates = [
   '/fr/solutions/prevoir-anticiper',
   '/fr/solutions/innover-intelligence-artificielle',
   '/en/solutions/predict-anticipate',
+  '/en/solutions',
+  '/en/methodology',
+  '/en/assessment',
+  '/en/contact',
 ];
 
 for (const url of templates) {

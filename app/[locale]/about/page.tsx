@@ -10,7 +10,6 @@ import { CtaBanner } from '@/components/cta-banner';
 import { Refusals } from '@/components/blocks';
 import { ArrowLink } from '@/components/button-link';
 import { PageBody } from '@/components/page-header';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { Section } from '@/components/section';
 import { TitledList } from '@/components/titled-list';
@@ -30,16 +29,6 @@ export default async function Page() {
   const locale = (await getLocale()) as Locale;
   const content = getAboutContent(locale);
   const cta = getCtaContent(locale);
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
-    const t = await getTranslations('pages');
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('about')} />
-      </PageShell>
-    );
-  }
 
   const { conviction, practice, founder } = content;
 
@@ -67,7 +56,7 @@ export default async function Page() {
 
       <Section intro={founder} id="founder-title" />
 
-      {cta && <CtaBanner {...cta} />}
+      <CtaBanner {...cta} />
     </PageShell>
   );
 }

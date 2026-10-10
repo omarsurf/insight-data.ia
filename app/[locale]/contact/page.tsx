@@ -8,7 +8,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ContactForm } from '@/components/forms/contact-form';
 import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
 import { PageBody } from '@/components/page-header';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { getContactContent, getFormsContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
@@ -27,15 +26,6 @@ export default async function Page() {
   const content = getContactContent(locale);
   const forms = getFormsContent(locale);
   const t = await getTranslations('pages');
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content || !forms) {
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('contact')} />
-      </PageShell>
-    );
-  }
 
   return (
     <PageShell route={route}>

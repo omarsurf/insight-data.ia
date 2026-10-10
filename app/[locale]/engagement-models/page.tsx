@@ -6,7 +6,6 @@ import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CtaBanner } from '@/components/cta-banner';
 import { PageBody } from '@/components/page-header';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { TitledList } from '@/components/titled-list';
 import { getCollaborationContent, getCtaContent } from '@/content';
@@ -26,16 +25,6 @@ export default async function Page() {
   const content = getCollaborationContent(locale);
   const cta = getCtaContent(locale);
 
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
-    const t = await getTranslations('pages');
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('collaboration')} />
-      </PageShell>
-    );
-  }
-
   return (
     <PageShell route={route}>
       <PageBody label={content.intro.label} title={content.intro.title}>
@@ -51,7 +40,7 @@ export default async function Page() {
           ))}
         </div>
       </PageBody>
-      {cta && <CtaBanner {...cta} />}
+      <CtaBanner {...cta} />
     </PageShell>
   );
 }

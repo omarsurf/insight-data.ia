@@ -9,7 +9,6 @@ import { ConditionNote } from '@/components/blocks';
 import { CtaBanner } from '@/components/cta-banner';
 import { MethodTimeline } from '@/components/method-timeline';
 import { PageBody } from '@/components/page-header';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { Readiness } from '@/components/readiness';
 import { Section } from '@/components/section';
@@ -29,16 +28,6 @@ export default async function Page() {
   const locale = (await getLocale()) as Locale;
   const content = getMethodologyContent(locale);
   const cta = getCtaContent(locale);
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content) {
-    const t = await getTranslations('pages');
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder title={t('methodology')} />
-      </PageShell>
-    );
-  }
 
   const { commitment } = content;
 
@@ -63,7 +52,7 @@ export default async function Page() {
         </div>
       </Section>
 
-      {cta && <CtaBanner {...cta} />}
+      <CtaBanner {...cta} />
     </PageShell>
   );
 }

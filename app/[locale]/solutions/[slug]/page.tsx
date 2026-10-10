@@ -12,7 +12,6 @@ import { ConditionNote, ExampleBlock, Goal } from '@/components/blocks';
 import { Glyph } from '@/components/glyph';
 import { CtaBanner } from '@/components/cta-banner';
 import { PageBody } from '@/components/page-header';
-import { PagePlaceholder } from '@/components/page-placeholder';
 import { PageShell } from '@/components/page-shell';
 import { TraceBreadcrumb } from '@/components/solutions/breadcrumb';
 import { CapabilityList } from '@/components/solutions/capability-list';
@@ -47,17 +46,9 @@ export default async function Page({ params }: Props) {
   const name = t(solution.id);
   const route = { solutionId: solution.id };
   const content = getSolutionsContent(locale as Locale);
-  const item = content?.items.find((entry) => entry.id === solution.id);
+  const item = content.items.find((entry) => entry.id === solution.id);
+  if (!item) notFound();
   const cta = getCtaContent(locale as Locale);
-
-  // Tant que la version anglaise n'est pas rédigée (phase 5), titre provisoire.
-  if (!content || !item) {
-    return (
-      <PageShell route={route}>
-        <PagePlaceholder label={solution.id} title={name} />
-      </PageShell>
-    );
-  }
 
   const { labels } = content;
 
@@ -98,7 +89,7 @@ export default async function Page({ params }: Props) {
 
         <SolutionNav current={solution.id} previousLabel={labels.previous} nextLabel={labels.next} />
       </PageBody>
-      {cta && <CtaBanner {...cta} />}
+      <CtaBanner {...cta} />
     </PageShell>
   );
 }

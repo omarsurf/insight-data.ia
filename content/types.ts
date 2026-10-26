@@ -18,6 +18,25 @@ export interface TitledText {
   text: string;
 }
 
+/** Une transformation : situation typique reliée à son résultat observable. */
+export interface TransformationItem {
+  /** Domaine de solution auquel la situation répond (étiquette au-dessus de la ligne). */
+  tag: string;
+  situation: string;
+  outcome: string;
+}
+
+/** Section fusionnée « Situations → Résultats » : composition éditoriale. */
+export interface ProblemOutcomesContent {
+  label: string;
+  title: string;
+  intro: string;
+  situationLabel: string;
+  outcomeLabel: string;
+  items: TransformationItem[];
+  note: { label: string; text: string };
+}
+
 /** Accueil : problème du client, résultat, parcours, méthode, preuve, contact. */
 export interface HomeContent {
   hero: {
@@ -27,10 +46,8 @@ export interface HomeContent {
     primaryCta: string;
     secondaryCta: string;
   };
-  /** Le problème, dit avec les mots d'un directeur ; phrases types, pas des citations. */
-  problem: SectionIntro & { quotes: string[]; closing: string };
-  /** Ce que le client obtient : trois éléments observables. */
-  outcomes: SectionIntro & { items: TitledText[] };
+  /** Les six transformations, une par domaine : situation typique → résultat observable. */
+  problemOutcomes: ProblemOutcomesContent;
   vision: VisionContent;
   method: SectionIntro & {
     stepLabel: string;
@@ -97,6 +114,116 @@ export interface SolutionsContent {
   items: SolutionContent[];
 }
 
+/** Textes communs à l'écran animé d'un domaine. */
+export interface SceneBase {
+  /** Description lue par les lecteurs d'écran, à la place du dessin. */
+  description: string;
+  /** Titre de la barre de l'écran. */
+  title: string;
+  /** Pastille d'état à côté du titre. */
+  status: string;
+}
+
+/** 01 : sources, pipeline de collecte et base commune. Aucun chiffre (règle E4). */
+export interface OrganizeScene extends SceneBase {
+  sourcesTitle: string;
+  sources: [string, string, string, string];
+  pipelineTitle: string;
+  steps: [string, string, string];
+  warehouseTitle: string;
+  history: string;
+  quality: string;
+  sync: string;
+  synced: string;
+}
+
+/** 02 : tableau de bord, indicateurs, comparaison de périodes et alertes. Aucun chiffre (règle E4). */
+export interface VisualizeScene extends SceneBase {
+  filters: [string, string, string];
+  kpis: [string, string, string, string];
+  chartTitle: string;
+  current: string;
+  previous: string;
+  alertsTitle: string;
+  alerts: [string, string, string];
+}
+
+/** 03 : analyse statistique, A/B testing, facteurs et régression. */
+export interface AnalyzeScene extends SceneBase {
+  meta: string;
+  abTitle: string;
+  abBadge: string;
+  abSubtitle: string;
+  processA: string;
+  processB: string;
+  causal: string;
+  factorsTitle: string;
+  factorsSubtitle: string;
+  factors: [[string, string], [string, string], [string, string]];
+  modelTitle: string;
+  modelBadge: string;
+  modelSubtitle: string;
+  axisY: string;
+  axisX: string;
+  trendTitle: string;
+  trendLine: string;
+  trendValue: string;
+}
+
+/** 04 : historique, prévision, zone d'incertitude, scénarios et anomalie. Aucun chiffre (règle E4). */
+export interface PredictScene extends SceneBase {
+  chartTitle: string;
+  history: string;
+  forecast: string;
+  today: string;
+  band: string;
+  anomaly: string;
+  scenariosTitle: string;
+  scenarios: [string, string, string];
+  trend: string;
+  flow: [string, string, string];
+}
+
+/** 05 : workflow automatisé, applications reliées par API et journal des tâches. Aucun chiffre (règle E4). */
+export interface AutomateScene extends SceneBase {
+  workflowTitle: string;
+  trigger: string;
+  steps: [string, string, string, string];
+  appsTitle: string;
+  apps: [string, string, string, string];
+  api: string;
+  tasksTitle: string;
+  tasks: [string, string, string, string];
+  waiting: string;
+  running: string;
+  done: string;
+  synced: string;
+}
+
+/** 06 : vision par ordinateur, recherche dans les documents, confiance et validation humaine. Aucun chiffre (règle E4). */
+export interface InnovateScene extends SceneBase {
+  visionTitle: string;
+  part: string;
+  defect: string;
+  documentsTitle: string;
+  question: string;
+  answer: string;
+  source: string;
+  flow: [string, string, string, string];
+  confidence: string;
+  validate: string;
+}
+
+/** Les six écrans animés, un par domaine, reliés par l'identifiant du domaine. */
+export interface ScenesContent {
+  '01': OrganizeScene;
+  '02': VisualizeScene;
+  '03': AnalyzeScene;
+  '04': PredictScene;
+  '05': AutomateScene;
+  '06': InnovateScene;
+}
+
 /** Maturité des données : trois situations, chacune avec son type de trait d'en-tête. */
 export interface ReadinessContent extends SectionIntro {
   cases: (TitledText & { stroke: 'solid' | 'dashed' | 'short' })[];
@@ -119,10 +246,30 @@ export interface MethodologyContent {
   };
 }
 
+/**
+ * Lecture de la figure d'une étape, en trois temps.
+ * Libellés descriptifs seulement — ni chiffre, ni unité (règle E4). Le temps
+ * central nomme une activité, jamais un gain promis (règle E2).
+ */
+export interface StationFigure {
+  /** L'état de départ, tracé en gris à gauche. */
+  input: string;
+  /** Ce qui est fait sur ces données, au centre. */
+  process: string;
+  /** Le résultat obtenu, tracé en couleur de marque à droite. */
+  output: string;
+}
+
 /** La vision : le parcours en six stations et la mention qui l'accompagne. */
 export interface VisionContent extends SectionIntro {
-  stations: { id: SolutionId; name: string; title: string; text: string }[];
+  stations: { id: SolutionId; name: string; title: string; text: string; figure: StationFigure }[];
   note: string;
+  /** Repère de progression affiché sous l'index des étapes. */
+  flow: { from: string; to: string };
+  /** Libellé du lien vers la page d'un domaine, dans le panneau actif. */
+  solutionLink: string;
+  /** Bande de conclusion : une phrase et son appel, en pied de parcours. */
+  conclusion: { text: string; cta: string };
 }
 
 /** Contenu de la page Secteurs. */

@@ -92,7 +92,7 @@ export function AssessmentForm({ locale, common, text, sectors, domains, phases,
   if (isSent) {
     return (
       <div className="grid gap-6">
-        <h3 ref={titleRef} tabIndex={-1} className="t-lead font-bold outline-none">{text.confirmation.title}</h3>
+        <h3 ref={titleRef} tabIndex={-1} className="t-h3 outline-none">{text.confirmation.title}</h3>
         <ol className="phases">
           {phases.map((phase) => (
             <li key={phase.title}>
@@ -121,7 +121,7 @@ export function AssessmentForm({ locale, common, text, sectors, domains, phases,
           </li>
         ))}
       </ol>
-      <h3 ref={titleRef} tabIndex={-1} className="t-lead font-bold outline-none">{text.steps[step - 1]}</h3>
+      <h3 ref={titleRef} tabIndex={-1} className="t-h3 outline-none">{text.steps[step - 1]}</h3>
 
       {step === 1 && (
         <>

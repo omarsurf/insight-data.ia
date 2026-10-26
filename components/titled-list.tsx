@@ -16,9 +16,9 @@ export function TitledList({ items, headingLevel }: TitledListProps) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
-    <ul className="border-t border-line">
+    <ul className="border-t border-rule">
       {items.map((item) => (
-        <li key={item.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[2fr_3fr] md:gap-12">
+        <li key={item.title} className="reveal grid gap-2 border-b border-rule py-6 md:grid-cols-[2fr_3fr] md:gap-12">
           <Heading className="t-h3">{item.title}</Heading>
           <p className="max-w-[68ch] text-ink-muted">{item.text}</p>
         </li>

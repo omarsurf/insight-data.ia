@@ -11,13 +11,16 @@ interface SectionProps {
   intro: SectionIntro;
   /** Identifiant du titre, pour relier la section à son intitulé. */
   id: string;
+  /** Classe propre à une page, pour les effets d'une seule section. */
+  className?: string;
   children?: ReactNode;
 }
 
-export function Section({ intro, id, children }: SectionProps) {
+/** Section sur le fond de la page, séparée de la précédente par un filet et par l'espace vertical commun. */
+export function Section({ intro, id, className, children }: SectionProps) {
   return (
-    <section className="border-t border-line" aria-labelledby={id}>
-      <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-6 lg:py-24">
+    <section className={`border-t border-rule${className ? ` ${className}` : ''}`} aria-labelledby={id}>
+      <div className="wrap grid gap-8 py-(--space-section) lg:grid-cols-12 lg:gap-6">
         <p className="label lg:col-span-2">{intro.label}</p>
         <div className="reveal grid gap-12 lg:col-span-10">
           <div className="grid gap-6">

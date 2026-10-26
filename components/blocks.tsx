@@ -46,7 +46,7 @@ export function Refusals({ items }: { items: string[] }) {
   return (
     <ol>
       {items.map((item, index) => (
-        <li key={item} className="flex items-baseline gap-4 border-b border-line py-3">
+        <li key={item} className="reveal flex items-baseline gap-4 border-b border-rule py-3">
           <span className="label">{String(index + 1).padStart(2, '0')}</span>
           <span className="t-h3">{item}</span>
         </li>

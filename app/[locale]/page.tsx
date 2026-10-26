@@ -7,10 +7,9 @@ import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { CtaBanner } from '@/components/cta-banner';
 import { Hero } from '@/components/home/hero';
-import { MethodPreview, Outcomes, Problem, Proof } from '@/components/home/sections';
+import { MethodPreview, ProblemOutcomes, Proof } from '@/components/home/sections';
 import { Scene } from '@/components/home/scene';
 import { PageShell } from '@/components/page-shell';
-import { Section } from '@/components/section';
 import { getHomeContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/metadata';
@@ -29,10 +28,8 @@ export default async function Page() {
   return (
     <PageShell route={route}>
       <Hero content={content.hero} />
-      <Problem content={content.problem} />
-      <Outcomes content={content.outcomes} />
-      <Section intro={content.vision} id="vision-title" />
-      <Scene stations={content.vision.stations} note={content.vision.note} labelledBy="vision-title" />
+      <ProblemOutcomes content={content.problemOutcomes} />
+      <Scene content={content.vision} />
       <MethodPreview content={content.method} />
       <Proof content={content.proof} />
       <CtaBanner {...content.closing} />

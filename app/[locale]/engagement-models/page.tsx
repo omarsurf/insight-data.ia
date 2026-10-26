@@ -33,7 +33,9 @@ export default async function Page() {
             <p key={paragraph} className="t-lead max-w-[68ch]">{paragraph}</p>
           ))}
         </div>
-        <TitledList items={content.items} headingLevel={2} />
+        <div className="scene-texture">
+          <TitledList items={content.items} headingLevel={2} />
+        </div>
         <div className="grid gap-6">
           {content.outro.map((paragraph) => (
             <p key={paragraph} className="max-w-[68ch]">{paragraph}</p>

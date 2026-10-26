@@ -1,30 +1,22 @@
 /**
  * scene.tsx — Scène du parcours, sur l'accueil : second moment fort du site.
- * Sur ordinateur, quand le navigateur le permet, la scène reste à l'écran
- * pendant le défilement : le tracé avance de station en station dans le
- * panneau, et la station courante s'éclaire dans la liste. Sinon, les
- * stations s'empilent. Aucun JavaScript : tout est piloté par le CSS.
+ * Une introduction éditoriale est suivie d'un parcours interactif : les étapes
+ * sont sélectionnées une par une et le schéma met à jour son repère associé.
  */
 import type { VisionContent } from '@/content/types';
-import { Trace } from '../glyph';
-import { Stations } from './stations';
+import { getLocale } from 'next-intl/server';
+import type { Locale } from '@/i18n/routing';
+import { getPathname } from '@/i18n/navigation';
+import { hrefFor } from '@/lib/routes';
+import { SceneClient } from './scene-client';
 
-interface SceneProps extends Pick<VisionContent, 'stations' | 'note'> {
-  /** Identifiant du titre de la section Vision, qui nomme la scène. */
-  labelledBy: string;
+interface SceneProps {
+  content: VisionContent;
 }
 
-export function Scene({ stations, note, labelledBy }: SceneProps) {
-  return (
-    <div className="scene wrap pb-16 lg:pb-24" role="group" aria-labelledby={labelledBy}>
-      <div className="scene-sticky">
-        {/* Panneau décoratif : la liste à côté porte tout le contenu. */}
-        <div className="scene-panel corners" aria-hidden="true">
-          <div className="scene-back" />
-          <div className="scene-strip"><Trace /></div>
-        </div>
-        <Stations stations={stations} note={note} />
-      </div>
-    </div>
-  );
+export async function Scene({ content }: SceneProps) {
+  const locale = (await getLocale()) as Locale;
+  const stationHrefs = content.stations.map(s => getPathname({ href: hrefFor({ solutionId: s.id }, locale), locale }));
+  const assessmentHref = getPathname({ href: '/assessment', locale });
+  return <SceneClient content={content} stationHrefs={stationHrefs} assessmentHref={assessmentHref} />;
 }

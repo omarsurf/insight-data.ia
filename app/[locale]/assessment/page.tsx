@@ -40,14 +40,14 @@ export default async function Page() {
 
   return (
     <PageShell route={route}>
-      <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:gap-6 lg:py-24">
+      <div className="wrap grid gap-8 py-(--space-section) lg:grid-cols-12 lg:gap-6">
         <p className="label lg:col-span-2">{intro.label}</p>
 
         <div className="grid gap-12 lg:col-span-10 lg:grid-cols-2 lg:gap-x-12">
           {/* Introduction : sert de résumé au-dessus du formulaire sur mobile */}
           <div className="grid content-start gap-6">
             {/* Taille h2 : le titre partage la largeur avec le formulaire */}
-            <h1 className="t-h2">{intro.title}</h1>
+            <h1 className="t-h1">{intro.title}</h1>
             {intro.paragraphs?.map((paragraph, index) => (
               <p key={paragraph} className={index === 0 ? 't-lead' : 'text-ink-muted'}>{paragraph}</p>
             ))}
@@ -74,7 +74,7 @@ export default async function Page() {
               <h2 id="includes-title" className="t-h3">{intro.includesTitle}</h2>
               <ul>
                 {intro.items.map((item) => (
-                  <li key={item.title} className="grid gap-1 border-b border-line py-4">
+                  <li key={item.title} className="grid gap-1 border-b border-rule py-4">
                     <span className="font-bold">{item.title}</span>
                     <span className="t-small text-ink-muted">{item.text}</span>
                   </li>
@@ -94,7 +94,7 @@ export default async function Page() {
               <h2 id="process-title" className="t-h3">{process.title}</h2>
               <ol>
                 {process.steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4 border-b border-line py-4">
+                  <li key={step.title} className="flex gap-4 border-b border-rule py-4">
                     <span className="label pt-1">{String(index + 1).padStart(2, '0')}</span>
                     <span className="grid gap-1">
                       <span className="font-bold">{step.title}</span>

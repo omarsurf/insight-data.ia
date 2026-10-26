@@ -40,7 +40,7 @@ export function MobileMenu({ openLabel, closeLabel, brand, children }: MobileMen
           if ((event.target as HTMLElement).closest('a')) dialogRef.current?.close();
         }}
       >
-        <div className="flex h-(--header-height) items-center justify-between border-b border-line bg-canvas px-5">
+        <div className="flex h-(--header-height) items-center justify-between border-b border-rule bg-canvas px-5">
           {brand}
           <button
             type="button"

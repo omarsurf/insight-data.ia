@@ -1,7 +1,8 @@
 /**
  * navigation.spec.ts — Langues, URL et navigation.
  * Vérifie les 32 URL, la redirection de la racine, le sélecteur de langue
- * (règle L3 du PRD) et le parcours au clavier de l'en-tête.
+ * (règle L3 du PRD), le parcours au clavier de l'en-tête et l'absence de
+ * défilement horizontal sur mobile.
  */
 import { expect, test } from '@playwright/test';
 import { pagePairs } from './pages';
@@ -77,4 +78,28 @@ test('le lien d\'évitement est le premier élément focalisable', async ({ page
   await page.goto('/fr');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Aller au contenu' })).toBeFocused();
+});
+
+test('après une navigation, le lien d\'évitement mène au contenu de la page affichée', async ({ page }) => {
+  await page.goto('/fr');
+  // La page quittée reste dans le DOM, masquée (cacheComponents) : un seul <main> doit rester accessible.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'À propos' }).click();
+  await expect(page).toHaveURL('/fr/a-propos');
+  await expect(page.getByRole('main')).toHaveCount(1);
+
+  const target = await page.getByRole('link', { name: 'Aller au contenu' }).getAttribute('href');
+  await expect(page.locator(target!)).toBeVisible();
+  const ids = await page.evaluate(() => [...document.querySelectorAll('main')].map((main) => main.id));
+  expect(new Set(ids).size, ids.join(', ')).toBe(ids.length);
+});
+
+test('aucune page ne défile horizontalement sur mobile', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Largeurs de mobile, vérifiées une fois.');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const url of pagePairs.flatMap((pair) => [pair.fr, pair.en])) {
+      await page.goto(url);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), `${url} à ${width} px`).toBe(false);
+    }
+  }
 });

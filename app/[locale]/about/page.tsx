@@ -38,12 +38,12 @@ export default async function Page() {
         <p className="t-lead max-w-[68ch]">{content.observation}</p>
       </PageBody>
 
-      <Section intro={conviction} id="conviction-title">
+      <Section intro={conviction} id="conviction-title" className="scene-texture">
         <Refusals items={conviction.refusals} />
         <p className="max-w-[68ch]">{conviction.closing}</p>
       </Section>
 
-      <Section intro={practice} id="practice-title">
+      <Section intro={practice} id="practice-title" className="scene-texture">
         <div className="grid gap-6">
           <p className="max-w-[68ch]">{practice.listIntro}</p>
           <ul className="bullets grid gap-1">
@@ -54,7 +54,7 @@ export default async function Page() {
         <ArrowLink href="/methodology">{practice.link}</ArrowLink>
       </Section>
 
-      <Section intro={founder} id="founder-title" />
+      <Section intro={founder} id="founder-title" className="scene-texture" />
 
       <CtaBanner {...cta} />
     </PageShell>

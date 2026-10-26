@@ -13,11 +13,22 @@
   --text-*: initial;
   --font-*: initial;
 
+  /* Rôle des fonds, pour toutes les pages et les deux langues :
+     canvas         le seul fond de page ; les sections se séparent par un filet
+                    et de l'espace, jamais par un changement de couleur ;
+     surface        cartes, figures, encadrés et champs, posés sur canvas ;
+                    bloc de clôture (bandeau d'appel et pied de page, classe
+                    .closing) et bande de conclusion du parcours (D10, D11) ;
+     surface-raised panneau Solutions et menu mobile. */
   --color-canvas: #0A1428;
   --color-surface: #101C36;
   --color-surface-raised: #172644;
   --color-line: #1C2A47;
   --color-line-strong: #30415F;
+  /* Filet séparateur : le bleu de la charte, atténué (le cyan d'accent tiré
+     de 22 % sur le gris des filets). Tous les traits horizontaux qui séparent
+     des sections, des lignes de liste ou des blocs de pied de page l'emploient. */
+  --color-rule: color-mix(in srgb, var(--color-accent) 22%, var(--color-line-strong));
   --color-ink: #F4F6F9;
   --color-ink-muted: #9FB0C7;
   --color-control: #7385A3;
@@ -26,11 +37,13 @@
   --color-accent-tint: #0C3447;
   --color-error: #FF8370;
   --color-success: #7FDBA6;
+  /* Fond animé du hero : le cyan du logo */
+  --color-plasma: #19C6E8;
 
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
 
-  --text-display: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  --text-display: clamp(2rem, 1.2rem + 3.4vw, 5.5rem);
   --text-h1: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
   --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --text-h3: 1.375rem;
@@ -41,6 +54,8 @@
 
   --radius-base: 6px;
   --radius-small: 4px;
+  /* Barre de l'en-tête et boutons posés sur le fond animé */
+  --radius-large: 14px;
 
   --ease-trace: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
@@ -51,15 +66,26 @@
   --logo-white: #FFFFFF;
   --logo-cyan: #19C6E8;
 
+  /* Verre : fond et filet des éléments translucides, dérivés des jetons */
+  --glass: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
+  --glass-line: color-mix(in srgb, var(--color-ink) 16%, transparent);
+
   --duration-fast: 150ms;
   --duration-base: 400ms;
   --duration-trace: 1600ms;
 
-  /* Hauteur de l'en-tête fixe, reprise par les ancres et le panneau Solutions */
-  --header-height: 56px;
+  /* Place prise par l'en-tête flottant (sa barre et la marge au-dessus),
+     reprise par les ancres, le hero et le panneau Solutions */
+  --header-gap: 12px;
+  --header-bar: 56px;
+  --header-height: calc(var(--header-gap) + var(--header-bar));
+
+  /* Espace vertical d'une section, au-dessus et au-dessous de son contenu :
+     il remplace le changement de fond pour marquer le passage d'une section à l'autre */
+  --space-section: 80px;
 }
 @media (min-width: 1024px) {
-  :root { --header-height: 64px; }
+  :root { --header-gap: 20px; --header-bar: 76px; --space-section: 128px; }
 }
 
 @layer base {
@@ -86,6 +112,8 @@
   /* Largeur de contenu et marges latérales */
   .wrap { max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 1024px) { .wrap { padding-inline: 40px; } }
+  /* Sur grand écran, la page s'élargit avec la fenêtre */
+  @media (min-width: 1536px) { .wrap { max-width: 1440px; } }
 
   /* Les trois voix typographiques */
   .t-display { font-size: var(--text-display); font-weight: 800; line-height: 1.08; text-wrap: balance; letter-spacing: -0.02em; }
@@ -101,6 +129,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-ink-muted);
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
 
@@ -137,8 +166,13 @@
 
   /* Panneau Solutions : élément popover natif, placé sous l'en-tête */
   .solutions-panel {
-    inset: var(--header-height) 0 auto 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0;
-    background: var(--color-surface-raised); color: var(--color-ink);
+    inset: calc(var(--header-height) + 8px) 0 auto 0; width: 100%; max-width: none; margin: 0; padding: 0; border: 0;
+    background: transparent; color: var(--color-ink);
+  }
+  .panel-box {
+    padding: 16px;
+    background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius-large);
+    backdrop-filter: blur(16px);
   }
   .panel-link { --g: var(--color-ink-muted); display: flex; gap: 16px; align-items: center; min-height: 64px; padding: 8px 12px; border-radius: var(--radius-base); }
   .panel-link:hover { --g: var(--color-accent); background: var(--color-accent-tint); }
@@ -155,6 +189,53 @@
   .btn-primary:hover { background: var(--color-accent-hover); }
   .btn-outline { border-color: var(--color-control); color: var(--color-ink); }
   .btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  /* Sur le fond animé et dans l'en-tête : bouton clair plein et bouton translucide */
+  .btn-light, .btn-glass { border-radius: var(--radius-large); }
+  .btn-light { background: var(--color-ink); color: var(--color-canvas); }
+  .btn-light:hover { background: var(--logo-white); }
+  .btn-glass { background: var(--glass); border-color: color-mix(in srgb, var(--color-ink) 42%, transparent); color: var(--color-ink); backdrop-filter: blur(12px); }
+  .btn-glass:hover { border-color: var(--color-ink); }
+
+  /* En-tête flottant : barre translucide qui reste en haut de l'écran */
+  .site-header { position: sticky; top: 0; z-index: 10; padding-top: var(--header-gap); }
+  .header-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    height: var(--header-bar); padding-inline: 16px;
+    background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius-large);
+    backdrop-filter: blur(16px);
+  }
+  /* Sur ordinateur, la barre et son menu grandissent : l'en-tête reste proportionné au hero */
+  @media (min-width: 1024px) {
+    .header-bar { padding-inline: 20px 28px; }
+    .header-bar .nav-link { font-size: var(--text-body); padding-inline: 16px; }
+  }
+
+  /* Hero de l'accueil : il passe sous l'en-tête, occupe toute la fenêtre à
+     l'ouverture du site et centre son contenu */
+  .hero { position: relative; overflow: hidden; margin-top: calc(-1 * var(--header-height)); }
+  .hero-body {
+    position: relative; display: grid; align-content: center; justify-items: center; gap: 28px;
+    min-height: 100svh; padding-block: calc(var(--header-height) + 48px) 72px;
+    text-align: center;
+  }
+  /* Sur ordinateur, le texte et les boutons du hero grandissent avec la fenêtre ;
+     le mobile garde ses tailles */
+  @media (min-width: 1024px) {
+    .hero-body { gap: 40px; }
+    .hero-text { font-size: clamp(1.3125rem, 0.9rem + 0.75vw, 1.75rem); max-width: 52ch; }
+    .hero-body .btn { min-height: 60px; padding-inline: 32px; font-size: var(--text-lead); }
+  }
+  /* Tracé des six stations, en superposition basse du hero : hors flux, pour ne pas
+     changer sa hauteur (100svh) ; discret, sans concurrencer le texte ni les boutons. */
+  .hero-trace { position: absolute; inset-inline: 0; bottom: 0; opacity: .3; pointer-events: none; }
+  /* Reflet qui parcourt un texte : une bande de couleur glisse dans les lettres */
+  @supports (background-clip: text) {
+    .shiny {
+      background: linear-gradient(120deg, var(--color-ink) 0 40%, var(--color-accent) 50%, var(--color-ink) 60% 100%) 100% 0 / 220% 100%;
+      background-clip: text; color: transparent;
+      animation: shine 3.2s linear infinite;
+    }
+  }
 
   /* Lien fléché : soulignement tireté et flèche qui avance au survol */
   .arrow-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
@@ -168,6 +249,39 @@
     background-size: 24px 24px;
   }
   .hatch { background: repeating-linear-gradient(45deg, var(--color-control) 0 1px, transparent 1px 5px); }
+
+  /* Texture de fond animée des sections jugées trop uniformes (décision D9) :
+     même principe que .journey (D6 : un motif de points n'est pas un fond,
+     la règle C6 reste respectée), avec un mouvement lent en plus. Posée en
+     pseudo-éléments pour ne changer aucun balisage. La grille dérive par
+     transform (coût de rendu nul, décalée d'une tuile exacte pour une boucle
+     invisible), jamais par background-position. Avec le mouvement réduit,
+     les deux pseudo-éléments restent immobiles (règle A3). */
+  /* overflow-x: clip coupe le dépassement latéral du motif (inset négatif),
+     qui élargissait la page sur mobile ; contrairement à hidden, il ne crée
+     pas de conteneur de défilement et laisse déborder le halo vertical. */
+  .scene-texture { position: relative; isolation: isolate; overflow-x: clip; }
+  .scene-texture::before {
+    content: ""; position: absolute; inset: -14%; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  }
+  .scene-texture::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -30%; height: 55%; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-texture::before { animation: texture-drift 70s linear infinite; }
+    .scene-texture::after { animation: texture-scan 18s ease-in-out infinite; }
+  }
+  @keyframes texture-drift { to { transform: translate(-24px, -24px); } }
+  @keyframes texture-scan {
+    0% { transform: translateY(0%); opacity: 0; }
+    15% { opacity: .8; }
+    55% { transform: translateY(260%); opacity: .8; }
+    75%, 100% { transform: translateY(260%); opacity: 0; }
+  }
 
   /* Repères d'angle : quatre équerres de 8 px */
   .corners { position: relative; }
@@ -185,18 +299,186 @@
     background-repeat: no-repeat;
   }
 
-  /* Hero : trois plans de trame en perspective, immobiles en phase 2 */
-  .planes { position: absolute; inset: 0; perspective: 900px; pointer-events: none; overflow: hidden; }
-  .plane {
-    position: absolute; left: -20%; right: -20%; top: 52%; height: 120%;
-    background-image: radial-gradient(circle, var(--color-control) 1px, transparent 1.5px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, #000 20%, transparent 75%);
-    transform-origin: 50% 0;
+  /* Section « Situations → Résultats » : composition éditoriale,
+     pas de carte, pas d'effet glass, traits fins et espace généreux.
+     Elle reste sur le fond de page : un filet la sépare de la précédente. */
+  .po-section { border-top: 1px solid var(--color-rule); }
+  .po-section .wrap { padding-block: var(--space-section); display: grid; gap: 40px; }
+
+  .po-header { display: grid; gap: 20px; }
+  .po-title { max-width: 26ch; }
+  .po-intro { max-width: 56ch; }
+
+  /* Liste des transformations : traits fins, espacement vertical généreux */
+  .po-list { display: grid; }
+
+  /* Une transformation — mobile : empilée (domaine, situation, connecteur, résultat) */
+  .po-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "tag" "situation" "connector" "outcome";
+    padding-block: 32px;
+    border-top: 1px solid var(--color-rule);
   }
-  .plane-1 { transform: rotateX(62deg) translateZ(0); opacity: .7; }
-  .plane-2 { transform: rotateX(62deg) translateZ(-90px); opacity: .55; }
-  .plane-3 { transform: rotateX(62deg) translateZ(-180px); opacity: .3; }
+
+  /* Une transformation — desktop : domaine, puis situation | connecteur | résultat */
+  @media (min-width: 1024px) {
+    .po-item {
+      grid-template-columns: 1fr 56px 1fr;
+      grid-template-areas: "tag tag tag" "situation connector outcome";
+      align-items: center;
+      padding-block: 52px;
+      gap: 0 40px;
+    }
+  }
+
+  /* Domaine de la ligne : étiquette mono, dont le numéro est en accent */
+  .po-tag { grid-area: tag; margin-bottom: 20px; }
+  .po-num { color: var(--color-accent); }
+
+  /* Étiquette de colonne : identique au .label, avec marge basse */
+  .po-item-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin-bottom: 6px;
+  }
+
+  /* Colonne situation : texte muted (problème non résolu) */
+  .po-situation { grid-area: situation; }
+  .po-situation-text { color: var(--color-ink-muted); font-size: var(--text-lead); line-height: 1.5; }
+
+  /* Connecteur — mobile : trait vertical + flèche vers le bas */
+  .po-connector {
+    grid-area: connector;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding-block: 14px 10px;
+    opacity: 0.55;
+  }
+  .po-connector::before {
+    content: ""; display: block;
+    width: 1px; height: 18px;
+    background: var(--color-accent);
+  }
+  .po-connector::after {
+    content: ""; display: block;
+    width: 6px; height: 6px;
+    border-left: 1.5px solid var(--color-accent);
+    border-bottom: 1.5px solid var(--color-accent);
+    transform: rotate(45deg);
+    margin-top: -4px; margin-left: -2.5px;
+  }
+
+  /* Connecteur — desktop : trait horizontal + flèche vers la droite */
+  @media (min-width: 1024px) {
+    .po-connector {
+      flex-direction: row; align-items: center;
+      justify-content: center; padding: 0;
+    }
+    .po-connector::before { width: 24px; height: 1px; }
+    .po-connector::after {
+      border: none;
+      border-top: 1.5px solid var(--color-accent);
+      border-right: 1.5px solid var(--color-accent);
+      transform: rotate(45deg);
+      margin-top: 0; margin-left: -4px; margin-bottom: 0;
+    }
+  }
+
+  /* Colonne résultat : texte plein, plus grand sur desktop (objectif atteint) */
+  .po-outcome { grid-area: outcome; position: relative; }
+  .po-outcome-text { color: var(--color-ink); font-size: var(--text-lead); line-height: 1.5; }
+  @media (min-width: 1024px) {
+    .po-outcome-text { font-size: var(--text-h3); font-weight: 700; line-height: 1.3; color: var(--color-accent); }
+  }
+
+  /* Survol desktop : teinte cyan sur le résultat, connecteur plus visible.
+     Les transitions n'utilisent qu'opacity : couvert par le reset global
+     @media (prefers-reduced-motion: reduce) plus bas. */
+  @media (min-width: 1024px) {
+    .po-outcome::before {
+      content: ""; position: absolute; inset: -14px -16px;
+      border-radius: var(--radius-base);
+      background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+      opacity: 0; pointer-events: none; z-index: -1;
+      transition: opacity 200ms;
+    }
+    .po-connector { transition: opacity 200ms; }
+    .po-item:hover .po-outcome::before { opacity: 1; }
+    .po-item:hover .po-connector { opacity: 1; }
+  }
+
+  /* Note méthodologique : trait fin en haut, texte petit et muted.
+     Desktop : étiquette à gauche (160 px), texte à droite. */
+  .po-note {
+    display: grid; gap: 8px; max-width: 68ch;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-rule);
+  }
+  @media (min-width: 1024px) {
+    .po-note { grid-template-columns: 160px 1fr; column-gap: 48px; row-gap: 0; align-items: start; }
+  }
+  .po-note-text { color: var(--color-ink-muted); font-size: var(--text-small); }
+
+  /* Sections « Notre méthodologie » et « Nos limites » de l'accueil : même
+     fond, même structure, avec des détails d'écriture et de traits.
+     Les couleurs sont celles de la page : cyan pour ce qui se numérote ou se
+     désigne, gris pour le reste. Les classes .method-preview et .proof
+     bornent les effets à ces deux sections (la liste des refus sert aussi
+     sur À propos). */
+  .method-preview ol > li, .proof ol > li { position: relative; }
+
+  /* Trait séparateur : un trait court de cyan marque le début du filet et le
+     couvre en entier, de gauche à droite, au survol. */
+  .method-preview ol > li::after, .proof ol > li::after {
+    content: ""; position: absolute; left: 0; width: 24px; height: 1px; pointer-events: none;
+    background: var(--color-accent);
+    transition: width var(--duration-base) var(--ease-settle);
+  }
+  /* Les étapes ont un filet en haut, les refus en bas */
+  .method-preview ol > li::after { top: -1px; }
+  .proof ol > li::after { bottom: -1px; }
+  @media (hover: hover) {
+    .method-preview ol > li:hover::after, .proof ol > li:hover::after { width: 100%; }
+  }
+
+  /* Numéros et libellés en cyan ; le mot qui les précède reste en gris */
+  .method-preview .label-num, .proof ol .label, .proof .example .label { color: var(--color-accent); }
+  .proof ol .label { transition: color var(--duration-base); }
+
+  /* Étapes : le nom passe au cyan quand on parcourt la ligne */
+  .method-preview h3 { transition: color var(--duration-base); }
+  @media (hover: hover) {
+    .method-preview ol > li:hover h3 { color: var(--color-accent); }
+  }
+
+  /* Refus : le numéro s'éclaircit et le texte avance de 4 px vers la droite */
+  .proof ol > li .t-h3 { transition: transform var(--duration-base) var(--ease-settle); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .proof ol > li:hover .t-h3 { transform: translateX(4px); }
+  }
+  @media (hover: hover) {
+    .proof ol > li:hover .label { color: var(--color-accent-hover); }
+  }
+
+  /* Lien fléché : le texte passe au cyan en douceur, la flèche est déjà cyan */
+  .method-preview .arrow-link span { transition: color var(--duration-fast); }
+  .method-preview .arrow-link:hover span, .method-preview .arrow-link:focus-visible span { color: var(--color-accent); }
+
+  /* Bloc de clôture : bandeau d'appel et pied de page partagent ce seul fond
+     distinct, sur toutes les pages. Quand le bandeau précède le pied, les deux
+     se suivent sans interruption, un filet les sépare. */
+  /* Même fond que la bande de conclusion du parcours (D10), à la demande
+     du fondateur (19 octobre 2026) : amende D3, qui réservait `surface`
+     aux cartes et encadrés et donnait `surface-raised` au bloc de clôture. */
+  .closing { background: var(--color-surface); border-top: 1px solid var(--color-rule); }
+  /* Sans bandeau (diagnostic, contact, pages légales, erreurs), le pied de
+     page garde l'espace d'une section au-dessus de lui. */
+  .site-footer { margin-top: var(--space-section); }
+  main:has(> .closing:last-child) + .site-footer { margin-top: 0; }
 
   /* Trait d'en-tête des trois situations de maturité : plein, tireté, plein court */
   .stroke-solid, .stroke-dashed, .stroke-short { display: block; height: 0; border-top: 1.5px solid var(--color-ink); }
@@ -257,6 +539,14 @@
   /* Trait tireté de retour : la démarche est itérative */
   .timeline-return { display: none; color: var(--color-control); }
   @media (min-width: 1024px) { .timeline-return { display: block; width: 100%; height: 40px; margin-top: 24px; } }
+
+  /* Allumage successif des cinq étapes, au lieu d'un même instant pour
+     toutes (design system, section 6.3). Repli sans défilement piloté par
+     le navigateur : léger décalage de la transition d'apparition. */
+  .timeline-step:nth-child(2).reveal-in { transition-delay: 60ms; }
+  .timeline-step:nth-child(3).reveal-in { transition-delay: 120ms; }
+  .timeline-step:nth-child(4).reveal-in { transition-delay: 180ms; }
+  .timeline-step:nth-child(5).reveal-in { transition-delay: 240ms; }
 
   /* Formulaire : panneau à repères d'angle, champs, cases et indicateur d'étapes */
   .form { display: grid; gap: 24px; padding: 24px; border-radius: var(--radius-base); background: var(--color-surface); }
@@ -339,6 +629,7 @@
    entrées à l'écran et la position du pointeur.
    ========================================================================== */
 
+@keyframes shine { to { background-position: -120% 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes strip { to { transform: translateX(-83.3333%); } }
@@ -346,19 +637,14 @@
 @keyframes mark { 0%, 100% { opacity: 0; transform: scaleY(.2); } 12%, 88% { opacity: 1; transform: scaleY(1); } }
 @keyframes num { 0%, 100% { color: var(--color-ink-muted); } 12%, 88% { color: var(--color-accent); } }
 @keyframes desc { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+@keyframes bg-float { to { transform: translateY(-60px); } }
 
 @layer components {
   /* Hero : le slogan se dévoile ligne par ligne dès le premier affichage (règle M1),
-     le tracé se dessine, et les plans s'inclinent selon le pointeur. */
+     sur le fond animé. */
   .hero-line { display: block; animation: rise 520ms var(--ease-settle) both; }
   .hero-line:nth-child(2) { animation-delay: 70ms; }
   .hero-line:nth-child(3) { animation-delay: 140ms; }
-  .hero-trace { animation: wipe var(--duration-trace) var(--ease-trace) 200ms both; }
-  .planes-tilt {
-    position: absolute; inset: 0; transform-style: preserve-3d;
-    transform: rotateX(calc(var(--py, 0) * -4deg)) rotateY(calc(var(--px, 0) * 4deg));
-    transition: transform var(--duration-base) var(--ease-settle);
-  }
 
   /* Lampe d'inspection : au survol d'une carte, seul le filet de 1 px s'éclaire
      autour du pointeur, sans halo ni flou. */
@@ -374,16 +660,27 @@
   /* Stations du parcours. Par défaut : mise en page empilée (mobile, fenêtre
      basse, navigateur sans animations au défilement, mouvement réduit). */
   .scene-panel { display: none; }
-  .scene-list { display: grid; gap: 48px; }
+  .scene-list { display: grid; gap: 40px; }
   .scene-item { --g: var(--color-accent); display: grid; gap: 12px; }
   .scene-glyph { --gw: 2.5; }
   .scene-head { display: grid; gap: 8px; }
   .scene-num { color: var(--color-accent); }
   .scene-link { transition: color var(--duration-fast); }
   .scene-link:hover { color: var(--color-accent); }
-  .scene-desc { max-width: 68ch; color: var(--color-ink-muted); }
   .scene-mark { display: none; }
-  .scene-note { max-width: 68ch; margin-top: 32px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-muted); }
+  /* Introduction centrée (mobile et ordinateur) */
+  .scene-intro { text-align: center; padding-top: 96px; padding-bottom: 72px; display: grid; gap: 16px; place-items: center; }
+  .scene-intro-title { text-wrap: balance; max-width: 18ch; }
+  .scene-intro-para { max-width: 600px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-muted); }
+  .scene-intro-note { max-width: 600px; font-size: var(--text-small); line-height: 1.55; color: var(--color-ink-muted); }
+  /* Repère sticky et fond : cachés par défaut, activés dans le bloc sticky */
+  .scene-crumb { display: none; }
+  .scene-bg { display: none; }
+  .scene-progress { display: none; }
+  .scene-progress-item { font-variant-numeric: tabular-nums; }
+  /* Résultat de l'étape : pastille, version repli (texte simple) */
+  .journey-outcome { max-width: 68ch; color: var(--color-ink-muted); display: flex; gap: 8px; align-items: flex-start; }
+  /* Supprimé : .scene-desc est remplacé par .journey-outcome dans stations.tsx */
   @media (min-width: 640px) {
     .scene-item { grid-template-columns: 200px 1fr; column-gap: 48px; align-content: center; }
     .scene-glyph { grid-row: span 2; }
@@ -395,21 +692,57 @@
    le visiteur n'a pas demandé à réduire le mouvement (design system, 5.3). */
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* La scène occupe quatre hauteurs de fenêtre ; l'en-tête fixe est déduit. */
+    /* La zone d'animation occupe quatre hauteurs de fenêtre. L'intro défile
+       avant celle-ci ; la vue-timeline --scene ne couvre que cette zone. */
     .scene { height: 400vh; view-timeline-name: --scene; view-timeline-axis: block; view-timeline-inset: var(--header-height) 0px; }
+    /* Grille en deux colonnes : panneau animé (gauche) + liste des stations
+       (droite). Le repère sticky est positionné en absolu au-dessus. */
     .scene-sticky {
       position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height));
       display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: repeat(6, auto) auto;
-      column-gap: 48px; align-content: center;
+      column-gap: 40px; align-content: center;
+      padding-top: 52px;
+    }
+    /* Fond décoratif : deux couches, ne gêne pas la lecture */
+    .scene-bg {
+      display: block; position: absolute; inset: 0; overflow: hidden;
+      z-index: 0; pointer-events: none;
+    }
+    .scene-bg-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+      background-size: 48px 48px; opacity: 0.04;
+    }
+    .scene-bg-item {
+      position: absolute; white-space: nowrap;
+      font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 11px; color: var(--color-ink);
+      opacity: 0.06;
+      animation: bg-float var(--bg-dur, 28s) var(--bg-delay, 0s) linear infinite;
+    }
+    /* Repère sticky discret : positionné en absolu en haut de la zone sticky */
+    .scene-crumb {
+      display: flex; justify-content: space-between; align-items: center;
+      position: absolute; top: 0; left: 0; right: 0;
+      padding: 10px 0; border-bottom: 1px solid var(--color-line);
+      font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--color-ink-muted); z-index: 2;
+    }
+    /* Numéro d'étape courant : animé par la vue-timeline */
+    .scene-progress { display: block; position: relative; height: 1.5em; min-width: 5ch; }
+    .scene-progress-item {
+      position: absolute; inset: 0;
+      font-variant-numeric: tabular-nums; font-size: var(--text-label); letter-spacing: 0.06em; color: var(--color-accent);
+      opacity: 0;
+      animation: desc linear both; animation-timeline: --scene;
+      animation-range: contain calc(var(--i) * 16.666%) contain calc((var(--i) + 1) * 16.666%);
     }
     /* La liste et ses éléments passent en « display: contents » pour placer
-       titres et descriptions sur la grille commune ; le balisage reste une
-       liste ordonnée de six liens toujours visibles. */
+       titres et résultats sur la grille commune ; balisage accessible intact. */
     .scene .scene-list, .scene .scene-item { display: contents; }
 
-    /* Panneau au rapport 5:3 : chaque station du tracé (200 x 120 unités) le remplit. */
-    .scene-panel { display: block; grid-column: 1; grid-row: 1 / span 6; position: relative; aspect-ratio: 5 / 3; align-self: center; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-base); }
-    /* Calque du fond : avance moins vite que le tracé, d'où la profondeur. */
+    /* Panneau au rapport 5:3 à gauche : chaque station du tracé le remplit. */
+    .scene-panel { display: block; grid-column: 1; grid-row: 1 / span 6; position: relative; aspect-ratio: 5 / 3; align-self: center; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-base); z-index: 1; }
+    /* Calque du fond du panneau : avance moins vite que le tracé. */
     .scene-back {
       position: absolute; inset: 0 -40% 0 0;
       background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.5px);
@@ -424,7 +757,8 @@
     .scene-strip svg { width: 100%; height: 100%; }
 
     .scene .scene-glyph { display: none; }
-    .scene .scene-head { grid-column: 2; grid-row: calc(var(--i) + 1); position: relative; gap: 2px; padding: 10px 0 10px 20px; }
+    /* Stations en colonne droite : une tête par ligne de grille */
+    .scene .scene-head { grid-column: 2; grid-row: calc(var(--i) + 1); position: relative; gap: 2px; padding: 10px 0 10px 20px; z-index: 1; }
     .scene .scene-head h3 { font-size: var(--text-body); }
     .scene .scene-num { animation: num linear both; animation-timeline: --scene; animation-range: contain calc(var(--i) * 16.666%) contain calc((var(--i) + 1) * 16.666%); }
     .scene .scene-mark {
@@ -432,23 +766,480 @@
       background: var(--color-accent); transform-origin: 50% 0;
       animation: mark linear both; animation-timeline: --scene; animation-range: contain calc(var(--i) * 16.666%) contain calc((var(--i) + 1) * 16.666%);
     }
-    /* Les six descriptions partagent la même case, sous le panneau ; seule
-       celle de la station courante est opaque. */
-    .scene .scene-desc {
-      grid-column: 1; grid-row: 7; align-self: start; min-height: 4.5em; margin-top: 24px; color: var(--color-ink);
-      animation: desc linear both; animation-timeline: --scene; animation-range: contain calc(var(--i) * 16.666%) contain calc((var(--i) + 1) * 16.666%);
+    /* Résultat mis en évidence : pastille accent sous le panneau animé ;
+       les six se superposent, seul le courant est opaque. */
+    .scene .journey-outcome {
+      grid-column: 1; grid-row: 7; align-self: start; margin-top: 24px;
+      display: inline-flex; align-items: flex-start; gap: 12px;
+      padding: 14px 22px;
+      background: var(--color-accent); color: var(--color-canvas);
+      border-radius: var(--radius-base); font-size: var(--text-body);
+      opacity: 0; position: relative; z-index: 1;
+      animation: desc linear both; animation-timeline: --scene;
+      animation-range: contain calc(var(--i) * 16.666%) contain calc((var(--i) + 1) * 16.666%);
     }
-    .scene .scene-note { grid-column: 2; grid-row: 7; margin-top: 24px; padding-left: 20px; }
+    /* Intro sur grand écran : plus d'espace */
+    .scene-intro { padding-top: 120px; padding-bottom: 80px; gap: 20px; }
   }
 }
 
-/* Entrées à l'écran. Navigateur avec animations au défilement : tout en CSS. */
-@media (prefers-reduced-motion: no-preference) {
+/* Parcours — ossature Swiss, discipline dark OLED, détail technique HUD.
+   Trois styles croisés, tous notés accessibles : la grille et la hiérarchie
+   viennent du minimalisme suisse, la retenue lumineuse du dark OLED, et la
+   signature « data » du vocabulaire HUD (traits 1 px, libellés mono, équerres,
+   légende de figure). Aucun pilotage par défilement : tout est au clic. */
+@layer components {
+  /* Le parcours est la section centrale : il reste sur le fond de page, mais
+     se distingue par une trame de points qui s'estompe vers les bords et par
+     un filet du haut teinté, marqué d'un trait court de cyan (décision D6).
+     Le filet de bas (bande de conclusion) le ferme en cyan. z-index : la
+     section passe devant la trame de la suivante, qui remonte de 14 % et
+     tacherait le fond uni de la bande de conclusion. */
+  .journey { position: relative; isolation: isolate; z-index: 1; border-top: 1px solid var(--color-rule); }
+  .journey::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 85% 90% at 66% 50%, #000 20%, transparent 85%);
+  }
+  .journey-wrap { position: relative; }
+  .journey-wrap::before {
+    content: ""; position: absolute; top: -1px; left: 20px; width: 48px; height: 2px; border-radius: 1px;
+    background: var(--color-accent); pointer-events: none;
+  }
+  @media (min-width: 1024px) { .journey-wrap::before { left: 40px; } }
+  /* Bas resserré : la bande de conclusion suit directement, son trait fin
+     suffit à marquer la rupture. */
+  .journey-wrap { padding-block: var(--space-section) 36px; display: grid; gap: 48px; }
+  @media (min-width: 1024px) { .journey-wrap { padding-block: var(--space-section) 48px; gap: 64px; } }
+
+  /* ---------- En-tête de section ---------- */
+  .journey-head { display: grid; gap: 16px; max-width: 760px; }
+  .journey-head-title { max-width: 24ch; }
+  .journey-head-lead { max-width: 58ch; font-size: var(--text-lead); line-height: 1.55; }
+
+  /* ---------- Corps : rail + fiche (desktop uniquement) ---------- */
+  .journey-body { display: none; }
+
+  /* ---------- Numéro et nom d'étape, communs rail + liste mobile ---------- */
+  .journey-rail-num {
+    font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400;
+    letter-spacing: 0.08em; color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--duration-fast);
+  }
+  .journey-rail-name { font-size: var(--text-body); }
+
+  /* ---------- Liste repliée (mobile et tablette) ---------- */
+  .journey-stack { list-style: none; padding: 0; margin: 0; display: grid; }
+  .journey-stack-item { border-top: 1px solid var(--color-rule); }
+  .journey-stack-item:last-child { border-bottom: 1px solid var(--color-rule); }
+  .journey-stack-head {
+    width: 100%; min-height: 56px;
+    display: grid; grid-template-columns: 2.5rem 1fr 1.5rem; gap: 12px; align-items: center;
+    padding: 16px 0; border: 0; background: transparent;
+    color: var(--color-ink-muted); text-align: left; font: inherit; cursor: pointer;
+    transition: color var(--duration-fast);
+  }
+  .journey-stack-head:hover { color: var(--color-ink); }
+  .journey-stack-head:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .journey-stack-item.is-open .journey-stack-head { color: var(--color-ink); }
+  .journey-stack-item.is-open .journey-rail-num { color: var(--color-accent); }
+  .journey-stack-sign {
+    font-family: var(--font-mono); font-size: 18px; line-height: 1;
+    color: var(--color-ink-muted); text-align: right;
+  }
+  .journey-stack-item.is-open .journey-stack-sign { color: var(--color-accent); }
+  .journey-stack-body { padding: 0 0 24px 3.5rem; display: grid; gap: 12px; }
+  .journey-stack-text { color: var(--color-ink-muted); line-height: 1.6; }
+
+  /* ---------- Lien de fiche, commun desktop + mobile ---------- */
+  .journey-card-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    width: max-content; min-height: 44px;
+    font-weight: 500; color: var(--color-accent);
+    transition: gap var(--duration-fast);
+  }
+  .journey-card-link:hover { gap: 16px; text-decoration: underline; text-underline-offset: 4px; }
+  .journey-card-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+  /* ---------- Bande de conclusion : une pause entre parcours et méthode -----
+     Fond uni sur toute la largeur, qui recouvre la trame de points de la
+     section, et deux filets d'accent atténués. Le contenu reste dans .wrap,
+     aligné sur les autres sections (marge latérale de 20 px sur mobile).
+     Mobile : phrase puis bouton pleine largeur, alignés à gauche. */
+  .journey-cta {
+    background: var(--color-surface);
+    border-block: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+    padding-block: 32px;
+  }
+  .journey-cta-grid { display: grid; gap: 24px; align-items: center; justify-items: start; }
+  .journey-cta-text {
+    color: var(--color-ink);
+    font-size: var(--text-lead); font-weight: 700;
+    line-height: 1.35; letter-spacing: -0.005em;
+    text-wrap: balance; max-width: 46ch;
+  }
+  /* Mobile : bloc pleine largeur ; si le libellé passe sur deux lignes
+     (320 px), la flèche suit le texte au lieu de rester isolée. */
+  .journey-cta-button {
+    display: block; justify-self: stretch;
+    min-height: 44px; padding: 12px 22px;
+    background: var(--color-accent); color: var(--color-canvas);
+    border-radius: var(--radius-base); font-weight: 500;
+    text-align: center; text-wrap: balance;
+    transition: background-color var(--duration-fast);
+  }
+  .journey-cta-button:hover { background: var(--color-accent-hover); }
+  /* Anneau clair, détaché du bouton : il se distingue du fond cyan du bouton. */
+  .journey-cta-button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+
+  @media (min-width: 1024px) {
+    .journey-cta { padding-block: 44px; }
+    .journey-cta-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; }
+    .journey-cta-button { display: inline-flex; align-items: center; gap: 8px; justify-self: end; white-space: nowrap; }
+    .journey-cta-text { font-size: var(--text-h3); max-width: 42ch; }
+  }
+
+  /* ======================================================================
+     Desktop (≥ 1024 px)
+     ====================================================================== */
+  @media (min-width: 1024px) {
+    .journey-stack { display: none; }
+
+    .journey-body {
+      display: grid;
+      grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+      gap: 72px; align-items: start;
+    }
+
+    /* ---------- Rail des étapes ----------
+       Un filet vertical porte les six étapes. Le segment est cyan jusqu'à
+       l'étape courante : la progression « brut → décision » se lit d'un
+       coup d'œil, sans texte supplémentaire. */
+    /* Le rail démarre plus bas que la fiche : il se cale sous le titre de
+       l'étape, ce qui évite que deux blocs de même hauteur se concurrencent
+       en haut de la grille. */
+    .journey-rail {
+      position: sticky; top: calc(var(--header-height) + 32px);
+      display: grid; gap: 28px; align-content: start;
+      padding-top: 72px;
+    }
+    .journey-rail-list { display: grid; }
+
+    /* Chaque onglet porte lui-même son segment de filet : le rail se dessine
+       par empilement, sans élément décoratif supplémentaire. */
+    .journey-rail-item {
+      position: relative;
+      width: 100%; min-height: 44px;
+      display: grid; grid-template-columns: 2.25rem 1fr; gap: 12px; align-items: center;
+      padding: 13px 0 13px 22px;
+      border: 0; border-left: 1px solid var(--color-rule);
+      background: transparent;
+      color: var(--color-ink-muted); text-align: left; font: inherit; cursor: pointer;
+      transition: color var(--duration-fast), border-color var(--duration-fast);
+    }
+    .journey-rail-item:hover { color: var(--color-ink); }
+    @media (hover: hover) { .journey-rail-item:hover .journey-rail-num { color: var(--color-accent); } }
+    .journey-rail-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+    /* Segment franchi : le filet passe en cyan — la progression se lit seule. */
+    .journey-rail-item.is-reached { border-left-color: var(--color-accent); }
+    .journey-rail-item.is-active { color: var(--color-ink); font-weight: 700; }
+    .journey-rail-item.is-active .journey-rail-num { color: var(--color-accent); }
+    /* Marqueur HUD de l'étape courante : un tiret cyan posé sur le filet. */
+    .journey-rail-item.is-active::before {
+      content: ""; position: absolute; left: -2px; top: 50%;
+      width: 3px; height: 22px; margin-top: -11px;
+      background: var(--color-accent); border-radius: 2px;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 50%, transparent);
+    }
+
+    /* Pied du rail : le repère de flux, en mono. */
+    .journey-rail-foot {
+      display: flex; align-items: center; gap: 10px;
+      padding-top: 20px; border-top: 1px solid var(--color-rule);
+      font-family: var(--font-mono); font-size: var(--text-label);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+    .journey-rail-foot-arrow { color: var(--color-accent); }
+
+    /* ---------- Fiche de l'étape active ---------- */
+    .journey-view { display: grid; }
+    .journey-card { display: grid; gap: 20px; align-content: start; }
+    .journey-card[hidden] { display: none; }
+    .journey-card:not([hidden]) { animation: journey-enter 250ms var(--ease-settle) both; }
+
+    /* Métadonnée technique : 02 / 06 — Visualiser. */
+    .journey-card-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: var(--text-label);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+    .journey-card-step { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .journey-card-total { font-variant-numeric: tabular-nums; }
+    .journey-card-rule { width: 24px; height: 1px; background: var(--color-line-strong); }
+    .journey-card-name { color: var(--color-ink); }
+
+    .journey-card-text {
+      font-size: var(--text-lead); line-height: 1.55;
+      color: var(--color-ink-muted); max-width: 52ch;
+    }
+
+    /* ---------- Figure : le glyphe dans un cadre technique ----------
+       Équerres aux quatre coins (vocabulaire HUD), trame fine en fond,
+       légende mono dessous — la grammaire d'une planche technique. */
+    /* Cadre de la figure narrative. Le récit en trois temps est centré sur les
+       deux axes, avec des marges égales ; le repère FIG. est posé en absolu
+       pour ne pas décaler ce centrage. */
+    .journey-figure {
+      position: relative; margin: 8px 0 0;
+      display: grid; place-content: center;
+      min-height: 300px;
+      padding: 48px 40px;
+      /* Une figure est un encadré : elle prend la surface, posée sur le fond de page. */
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-base);
+      overflow: hidden;
+    }
+    /* Trame de fond : 32 px, très discrète, fondue vers les bords. */
+    .journey-figure-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--color-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.4;
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 82%);
+    }
+    /* Équerres de cadrage, en haut à gauche et en bas à droite. */
+    .journey-figure::before,
+    .journey-figure::after {
+      content: ""; position: absolute; width: 14px; height: 14px;
+      border: 1px solid var(--color-accent); opacity: 0.65; pointer-events: none;
+    }
+    .journey-figure::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+    .journey-figure::after { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+    /* Les trois temps : dessin + libellé, reliés par des flèches.
+       minmax(0, 1fr) garde les trois colonnes de dessin égales. */
+    .journey-flow {
+      --g: var(--color-accent); --gw: 1.75;
+      position: relative; z-index: 1;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center; gap: 20px;
+      width: 100%; max-width: 620px;
+    }
+    .journey-flow-step { display: grid; gap: 14px; justify-items: center; }
+    .journey-art { display: block; width: 100%; max-width: 132px; height: auto; }
+    .journey-flow-label {
+      font-family: var(--font-mono); font-size: var(--text-label);
+      letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4;
+      color: var(--color-ink-muted); text-align: center; text-wrap: balance;
+      max-width: 16ch;
+    }
+    /* Le résultat est le seul temps en texte plein : l'œil y va directement. */
+    .journey-flow-step.is-result .journey-flow-label { color: var(--color-ink); }
+    .journey-flow-arrow {
+      color: var(--color-accent); font-size: 18px; line-height: 1;
+      align-self: center; margin-bottom: 26px;
+    }
+
+    /* Repère de planche, posé en absolu : il ne participe pas au centrage. */
+    .journey-figure-tag {
+      position: absolute; left: 36px; bottom: 18px; z-index: 1;
+      font-family: var(--font-mono); font-size: var(--text-label);
+      letter-spacing: 0.08em; color: var(--color-accent); opacity: 0.75;
+    }
+    /* Le tracé se redessine à chaque changement d'étape : le seul mouvement
+       secondaire de la vue, hérité du geste signature du design system.
+       Demi-durée du tracé signature : celui-ci répond à un clic, il ne doit
+       pas continuer longtemps après l'apparition de la fiche. */
+    .journey-card:not([hidden]) .journey-art {
+      animation: journey-trace calc(var(--duration-trace) / 2) var(--ease-trace) both;
+    }
+
+    .journey-card-link { margin-top: 4px; }
+  }
+
+  /* Grande fenêtre : plus de respiration, figure plus généreuse. */
+  @media (min-width: 1440px) {
+    .journey-body { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 88px; }
+    .journey-figure { min-height: 340px; padding: 56px 48px; }
+    .journey-flow { max-width: 700px; gap: 26px; }
+    .journey-art { max-width: 152px; }
+  }
+
+  /* Mouvement réduit : aucune animation (règle A3 du PRD). */
+  @media (prefers-reduced-motion: reduce) {
+    .journey-card:not([hidden]),
+    .journey-card:not([hidden]) .journey-art { animation: none; }
+    .journey-card-link { transition: none; }
+    .journey-card-link:hover { gap: 10px; }
+  }
+}
+
+/* Entrée de fiche : fondu + 12 px. Unique animation porteuse de la vue. */
+@keyframes journey-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tracé du glyphe au changement d'étape : le geste signature du site. */
+@keyframes journey-trace {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- Écrans animés des six domaines ----------
+   Un écran fin (liseré et filet), dessiné à une taille fixe de 900 × 531 px puis ajusté à la
+   largeur de son conteneur : tan(atan2(a, b)) donne a / b sans unité, comme l'exige scale()
+   (le premier scale() sert de repli). L'intérieur est un SVG de 810 × 456. Les tailles de texte
+   sont des unités de dessin propres à ce repère, elles suivent l'échelle de l'écran.
+   Chaque élément animé porte une classe s-* et son retard --at, en secondes. L'état de base est
+   l'état final : sans animation (mouvement réduit), le dessin est complet et lisible. */
+.screen {
+  --screen-loop: 14s;
+  width: 100%; max-width: 1100px; margin-inline: auto;
+  container-type: inline-size;
+}
+.screen-frame {
+  padding: 6px; border-radius: var(--radius-large);
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+.screen-view {
+  position: relative; overflow: hidden;
+  aspect-ratio: 900 / 531;
+  border-radius: var(--radius-base);
+  background: var(--color-canvas);
+}
+.screen-canvas {
+  position: absolute; top: 0; left: 0; display: flex;
+  width: 900px; height: 531px;
+  transform-origin: top left;
+  transform: scale(0.5);
+  transform: scale(tan(atan2(100cqw - 12px, 900px)));
+  font-size: 12px; line-height: 1.3; color: var(--color-ink);
+}
+.screen-side {
+  flex: none; width: 60px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+  padding: 15px 0; background: var(--color-surface); border-right: 1px solid var(--color-line);
+}
+.screen-mark { width: 30px; height: 30px; margin-bottom: 10px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-base); }
+.screen-icon { width: 22px; height: 22px; color: var(--color-ink-muted); opacity: 0.6; }
+.screen-icon.is-on { color: var(--color-accent); opacity: 1; }
+.screen-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.screen-bar {
+  flex: none; height: 45px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; border-bottom: 1px solid var(--color-line);
+}
+.screen-heading { display: flex; align-items: center; gap: 10px; }
+.screen-title { font-size: 14px; font-weight: 700; }
+.screen-chip {
+  padding: 3px 9px; border-radius: var(--radius-large);
+  font-size: 10.5px; color: var(--color-accent);
+  background: var(--color-accent-tint); border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.screen-meta { font-size: 11px; color: var(--color-ink-muted); }
+.screen-body { flex: 1; min-height: 0; padding: 15px; }
+.screen-svg { display: block; width: 100%; height: 100%; font-family: inherit; }
+
+/* Vocabulaire du dessin : textes, remplissages (f-) et traits (k-) aux jetons. */
+.sv-panel { fill: var(--color-surface); stroke: var(--color-line); }
+.sv-card { fill: var(--color-surface-raised); stroke: var(--color-line-strong); }
+.sv-title { font-size: 13px; font-weight: 700; fill: var(--color-ink); }
+.sv-text { font-size: 12px; fill: var(--color-ink); }
+.sv-sub { font-size: 11px; fill: var(--color-ink-muted); }
+.sv-strong { font-weight: 700; }
+.f-ink { fill: var(--color-ink); }
+.f-muted { fill: var(--color-ink-muted); }
+.f-line { fill: var(--color-line-strong); }
+.f-accent { fill: var(--color-accent); }
+.f-tint { fill: var(--color-accent-tint); }
+.f-ok { fill: var(--color-success); }
+.f-err { fill: var(--color-error); }
+.f-canvas { fill: var(--color-canvas); }
+.f-control { fill: var(--color-control); }
+.f-ok-tint { fill: var(--color-success); fill-opacity: 0.15; }
+.f-err-tint { fill: var(--color-error); fill-opacity: 0.15; }
+.f-surface { fill: var(--color-surface); }
+.f-none { fill: none; }
+.k-line { fill: none; stroke: var(--color-line-strong); stroke-width: 1.5; }
+.k-muted { fill: none; stroke: var(--color-ink-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.k-accent { fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.k-ok { fill: none; stroke: var(--color-success); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.k-ink-line { fill: none; stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.k-err { fill: none; stroke: var(--color-error); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.k-icon { fill: none; stroke: var(--color-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.k-thin { stroke-width: 1; }
+.k-check { fill: none; stroke: var(--color-canvas); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.k-dash { stroke-dasharray: 5 5; }
+
+/* Mouvements : apparition entre 7 % et 11 % du cycle, disparition entre 90 % et 97 %. */
+.s-fade, .s-rise, .s-pop, .s-draw, .s-grow, .s-growy, .s-out, .s-mid, .s-done {
+  animation-duration: var(--screen-loop); animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out; animation-fill-mode: backwards;
+  animation-delay: calc(var(--at, 0) * 1s);
+}
+.s-pop, .s-rise, .s-grow, .s-growy { transform-box: fill-box; }
+.s-pop { transform-origin: center; }
+.s-grow { transform-origin: left center; }
+.s-growy { transform-origin: center bottom; }
+.s-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.s-fade { animation-name: screen-fade; }
+.s-rise { animation-name: screen-rise; }
+.s-pop { animation-name: screen-pop; }
+.s-draw { animation-name: screen-draw; }
+.s-grow { animation-name: screen-grow; }
+.s-growy { animation-name: screen-growy; }
+/* Un état « en attente » (s-out), un état « en cours » (s-mid) et un état « terminé » (s-done)
+   se succèdent au même retard, sans se recouvrir ; seul le dernier reste visible sans animation. */
+.s-out { opacity: 0; animation-name: screen-out; }
+.s-mid { opacity: 0; animation-name: screen-mid; }
+.s-done { animation-name: screen-done; }
+/* Flux continu : un point parcourt un lien en boucle courte, indépendante du cycle. */
+.s-flow {
+  opacity: 0; animation: screen-flow 3.2s linear infinite;
+  animation-delay: calc(var(--at, 0) * 1s);
+}
+.s-pulse { transform-box: fill-box; transform-origin: center; animation: screen-pulse 2.4s ease-in-out infinite; animation-delay: calc(var(--at, 0) * 1s); }
+
+@keyframes screen-fade { 0%, 7% { opacity: 0; } 11%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes screen-rise {
+  0%, 7% { opacity: 0; transform: translateY(8px); } 11%, 90% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes screen-pop { 0%, 7% { opacity: 0; transform: scale(0); } 11%, 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(0); } }
+@keyframes screen-draw { 0%, 7% { stroke-dashoffset: 1; } 22%, 90% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: 1; } }
+@keyframes screen-grow { 0%, 7% { transform: scaleX(0); } 22%, 90% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes screen-growy { 0%, 7% { transform: scaleY(0); } 22%, 90% { transform: scaleY(1); } 97%, 100% { transform: scaleY(0); } }
+@keyframes screen-out { 0%, 4% { opacity: 1; } 5%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes screen-mid { 0%, 5% { opacity: 0; } 6%, 10% { opacity: 1; } 11%, 100% { opacity: 0; } }
+@keyframes screen-done { 0%, 11% { opacity: 0; } 12.5%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes screen-flow {
+  0% { opacity: 0; transform: translate(0, 0); } 12%, 88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+}
+@keyframes screen-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.18); } }
+
+/* Entrées à l'écran. Navigateur avec animations au défilement : tout en CSS.
+   Écran seulement : à l'impression, tout le contenu reste visible. */
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
     .draw { animation: wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
     /* Dans la scène épinglée, le tracé est piloté par la scène elle-même. */
     .scene-strip .draw { animation: none; }
+    /* Allumage successif des cinq étapes de la frise de méthode, au défilement :
+       même principe de décalage par étape que .scene-progress-item. */
+    .timeline-step:nth-child(2) { animation-range: entry 6% entry 51%; }
+    .timeline-step:nth-child(3) { animation-range: entry 12% entry 57%; }
+    .timeline-step:nth-child(4) { animation-range: entry 18% entry 63%; }
+    .timeline-step:nth-child(5) { animation-range: entry 24% entry 69%; }
   }
 }
 /* Repli : ces classes ne sont posées que par le script, sur les éléments encore
@@ -465,7 +1256,7 @@
 /* Mouvement réduit : aucun mouvement (règle A3 du PRD) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .planes-tilt { transform: none; }
+  .shiny { background: none; color: inherit; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 

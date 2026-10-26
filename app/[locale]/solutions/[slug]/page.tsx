@@ -4,7 +4,7 @@
  * et navigation entre domaines (PRD, section 6.3). Le slug de l'URL est
  * propre à chaque langue ; l'identifiant du domaine relie les deux.
  */
-import { ViewTransition } from 'react';
+import { Suspense, ViewTransition } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -16,7 +16,9 @@ import { PageBody } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { TraceBreadcrumb } from '@/components/solutions/breadcrumb';
 import { CapabilityList } from '@/components/solutions/capability-list';
+import { SolutionIntro } from '@/components/solutions/solution-intro';
 import { SolutionNav } from '@/components/solutions/solution-nav';
+import { SolutionScene } from '@/components/solutions/solution-scene';
 import { getCtaContent, getSolutionsContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata, pathFor, siteName, siteUrl } from '@/lib/metadata';
@@ -40,7 +42,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ solutionId: solution.id }, locale as Locale, t(solution.id), item?.hook ?? '');
 }
 
-export default async function Page({ params }: Props) {
+// Le gabarit prérend un contour statique immédiatement ; le contenu propre au
+// domaine (dépendant de params) se résout dans la limite Suspense (cacheComponents).
+export default function Page({ params }: Props) {
+  return (
+    <Suspense>
+      <SolutionPage params={params} />
+    </Suspense>
+  );
+}
+
+async function SolutionPage({ params }: Pick<Props, 'params'>) {
   const { locale, slug } = await params;
   const solution = findSolutionBySlug(slug, locale as Locale);
   if (!solution) notFound();
@@ -73,20 +85,20 @@ export default async function Page({ params }: Props) {
           itemListElement: breadcrumb.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
         }}
       />
-      <PageBody label={solution.id} title={name}>
+      <PageBody label={solution.id} title={name} centered>
         <div className="flex flex-wrap items-center gap-8">
           {/* Même nom que le glyphe de la carte de la page Solutions (transition de page). */}
           <span className="[--gw:2]"><ViewTransition name={`glyph-${solution.id}`}><Glyph id={solution.id} size={72} /></ViewTransition></span>
           <TraceBreadcrumb current={solution.id} label={labels.breadcrumb} />
         </div>
 
-        <div className="grid gap-6">
-          <p className="t-h2 font-bold">{item.title}</p>
+        {/* Même ouverture pour les six domaines : titre, filet, texte, puis l'écran animé du domaine. */}
+        <SolutionIntro title={item.title} scene={<SolutionScene id={solution.id} locale={locale as Locale} />}>
           <p className="t-lead max-w-[68ch]">{item.hook}</p>
           {item.paragraphs.map((paragraph) => (
             <p key={paragraph} className="max-w-[68ch] text-ink-muted">{paragraph}</p>
           ))}
-        </div>
+        </SolutionIntro>
 
         {item.capabilityGroups.map((group) => (
           <CapabilityList key={group.label} group={group} conditionLabel={labels.feasibility} />

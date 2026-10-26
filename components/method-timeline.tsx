@@ -10,7 +10,7 @@ type TimelineProps = Pick<MethodologyContent, 'steps' | 'stepLabel'>;
 
 export function MethodTimeline({ steps, stepLabel }: TimelineProps) {
   return (
-    <div>
+    <div className="scene-texture">
       <ol className="timeline">
         {steps.map((step, index) => (
           <li key={step.name} className="timeline-step reveal">

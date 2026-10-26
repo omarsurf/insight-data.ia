@@ -19,7 +19,7 @@ export async function SiteFooter({ route }: { route: PageRoute }) {
   const t = await getTranslations();
 
   return (
-    <footer className="mt-24 border-t border-line lg:mt-40" aria-label={t('footer.label')}>
+    <footer className="closing site-footer" aria-label={t('footer.label')}>
       <div className="wrap pt-12">
         <Trace />
       </div>
@@ -70,7 +70,7 @@ export async function SiteFooter({ route }: { route: PageRoute }) {
         </nav>
       </div>
 
-      <div className="wrap border-t border-line py-6">
+      <div className="wrap border-t border-rule py-6">
         <p className="label">{t('footer.signature')}</p>
       </div>
     </footer>

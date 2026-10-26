@@ -34,7 +34,7 @@ export default async function Page() {
             <p key={paragraph} className="t-lead max-w-[68ch]">{paragraph}</p>
           ))}
         </div>
-        <div className="grid gap-6">
+        <div className="scene-texture grid gap-6">
           <p className="label">{content.listIntro}</p>
           <TitledList items={content.items} headingLevel={2} />
         </div>

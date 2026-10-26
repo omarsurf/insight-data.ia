@@ -1,6 +1,7 @@
 /**
  * button-link.tsx — Bouton qui mène à une page, et lien fléché.
- * Un seul bouton « primary » par écran visible (règle C1 du design system).
+ * Un seul bouton plein (« primary » ou « light ») par zone de l'écran
+ * (règle C1 du design system).
  */
 import type { ReactNode } from 'react';
 import type { AppHref } from '@/i18n/navigation';
@@ -9,8 +10,12 @@ import { ArrowIcon } from './icons';
 
 interface ButtonLinkProps {
   href: AppHref;
-  /** « primary » : action principale du contenu ; « outline » : action secondaire. */
-  variant: 'primary' | 'outline';
+  /**
+   * « primary » : action principale du contenu ; « outline » : action
+   * secondaire ; « light » et « glass » : leurs équivalents sur le fond
+   * animé du hero et dans l'en-tête.
+   */
+  variant: 'primary' | 'outline' | 'light' | 'glass';
   children: ReactNode;
 }
 

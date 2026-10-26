@@ -1,6 +1,7 @@
 /**
- * site-header.tsx — En-tête fixe du site.
- * Logo, menu principal, panneau Solutions et sélecteur de langue. Aucun
+ * site-header.tsx — En-tête flottant du site.
+ * Barre translucide aux coins arrondis, qui reste en haut de l'écran :
+ * logo, menu principal, panneau Solutions et sélecteur de langue. Aucun
  * bouton de diagnostic (décision V37 du PRD). Composant serveur : seul le
  * menu mobile demande du JavaScript.
  */
@@ -34,12 +35,13 @@ export async function SiteHeader({ route }: { route: PageRoute }) {
   const onSolutions = 'solutionId' in route || isCurrent(route, '/solutions');
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-canvas">
-      <div className="wrap flex h-(--header-height) items-center justify-between gap-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-[9.5px]">
-          {/* Symbole réduit de 28 px sur mobile, de 32 px avec le texte sur ordinateur */}
+    <header className="site-header">
+      <div className="wrap">
+      <div className="header-bar">
+        <Link href="/" className="inline-flex items-center gap-2 text-[9.5px] lg:gap-3 lg:text-[11.5px]">
+          {/* Symbole réduit de 28 px sur mobile, de 40 px avec le texte sur ordinateur */}
           <span className="lg:hidden"><LogoMarkSmall size={28} /></span>
-          <span className="hidden lg:block"><LogoMarkSmall size={32} /></span>
+          <span className="hidden lg:block"><LogoMarkSmall size={40} /></span>
           <span className="hidden lg:block"><LogoText /></span>
           {/* Sur mobile, le texte du logo est absent : le nom est donné aux lecteurs d'écran */}
           <span className="sr-only lg:hidden">{t('site.name')}</span>
@@ -85,10 +87,13 @@ export async function SiteHeader({ route }: { route: PageRoute }) {
           <div className="mt-6"><LanguageSwitch route={route} /></div>
         </MobileMenu>
       </div>
+      </div>
 
-      {/* Panneau Solutions : popover natif, ouvert au clic, fermé par Échap ou un clic extérieur */}
+      {/* Panneau Solutions : popover natif, ouvert au clic, fermé par Échap ou un clic extérieur.
+          Même verre que la barre, dont il reprend la largeur. */}
       <div id="panel-solutions" popover="auto" className="solutions-panel">
-        <div className="wrap grid gap-2 py-6 md:grid-cols-3">
+        <div className="wrap">
+        <div className="panel-box grid gap-2 md:grid-cols-3">
           {solutions.map((solution) => (
             <Link key={solution.id} href={hrefFor({ solutionId: solution.id }, locale)} className="panel-link">
               <Glyph id={solution.id} size={40} />
@@ -102,6 +107,7 @@ export async function SiteHeader({ route }: { route: PageRoute }) {
             {t('nav.allSolutions')}
             <ArrowIcon className="text-accent" />
           </Link>
+        </div>
         </div>
       </div>
     </header>

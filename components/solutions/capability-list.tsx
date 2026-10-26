@@ -25,7 +25,7 @@ export function CapabilityList({ group, conditionLabel }: CapabilityListProps) {
         <ListHeading className="label">{group.label}</ListHeading>
         <ol className="grid gap-x-12 md:grid-cols-2">
           {group.items.map((item, index) => (
-            <li key={item} className="flex items-baseline gap-4 border-b border-line py-3">
+            <li key={item} className="flex items-baseline gap-4 border-b border-rule py-3">
               <span className="label">{String(index + 1).padStart(2, '0')}</span>
               {item}
             </li>

@@ -44,46 +44,83 @@ export const readiness: ReadinessContent = {
 /** Le parcours en six stations de l'accueil : une phrase par station. */
 export const vision: VisionContent = {
   label: 'Le parcours',
-  title: 'Six étapes, de la donnée brute à la décision',
+  title: 'De vos données brutes à de meilleures décisions.',
+  paragraphs: ['Six capacités à activer selon vos données et vos priorités.'],
   stations: [
     {
       id: '01',
       name: 'Connecter',
       title: 'Organiser et connecter les données',
-      text: 'Rassembler les données de vos systèmes dans une base fiable.',
+      text: 'Une source fiable au lieu de fichiers contradictoires.',
+      figure: {
+        input: 'Fichiers dispersés',
+        process: 'Réconciliation',
+        output: 'Base de données',
+      },
     },
     {
       id: '02',
       name: 'Visualiser',
       title: 'Rendre les performances visibles',
-      text: 'Transformer ces données en indicateurs, tableaux de bord et rapports.',
+      text: 'Les bons indicateurs, disponibles avant qu’il soit trop tard.',
+      figure: {
+        input: 'Lignes brutes',
+        process: 'Agrégation',
+        output: 'Tableau de bord',
+      },
     },
     {
       id: '03',
       name: 'Comprendre',
       title: 'Comprendre les résultats',
-      text: 'Analyser les résultats et les facteurs qui les influencent.',
+      text: 'Voir ce qui fait varier les résultats et où agir.',
+      figure: {
+        input: 'Résultats qui varient',
+        process: 'Comparaison',
+        output: 'Facteur explicatif',
+      },
     },
     {
       id: '04',
       name: 'Prévoir',
       title: 'Anticiper certains événements',
-      text: 'Construire des modèles prédictifs lorsque les données permettent d’obtenir des résultats suffisamment fiables.',
+      text: 'Anticiper lorsque l’historique est suffisamment fiable.',
+      figure: {
+        input: 'Historique observé',
+        process: 'Ajustement',
+        output: 'Modèle prédictif',
+      },
     },
     {
       id: '05',
       name: 'Automatiser',
       title: 'Simplifier les opérations',
-      text: 'Automatiser les tâches répétitives, les rapports et les alertes.',
+      text: 'Supprimer les ressaisies et accélérer les rapports et les alertes.',
+      figure: {
+        input: 'Ressaisies',
+        process: 'Enchaînement',
+        output: 'Rapport automatisé',
+      },
     },
     {
       id: '06',
       name: 'Innover',
       title: 'Développer de nouvelles capacités',
-      text: 'Étudier le Machine Learning, la vision par ordinateur et l’IA générative lorsque leur utilisation est pertinente.',
+      text: 'Tester l’IA uniquement là où elle crée un gain mesurable.',
+      figure: {
+        input: 'Pistes testées',
+        process: 'Mesure du gain',
+        output: 'Application retenue',
+      },
     },
   ],
-  note: 'Ce n’est pas un parcours obligatoire. Une entreprise peut commencer par n’importe quelle étape si ses données et ses besoins le permettent.',
+  note: 'Commencez là où votre besoin est le plus urgent.',
+  flow: { from: 'Données brutes', to: 'Décision' },
+  solutionLink: 'Voir cette solution',
+  conclusion: {
+    text: 'Nous identifions le premier maillon qui bloque vos décisions.',
+    cta: 'Trouver mon point de départ',
+  },
 };
 
 /** Ce que la société refuse de promettre : sur l'accueil et sur la page À propos. */

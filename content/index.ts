@@ -22,6 +22,8 @@ import { industries as industriesFr } from './fr/industries';
 import { industries as industriesEn } from './en/industries';
 import { methodology as methodologyFr } from './fr/methodology';
 import { methodology as methodologyEn } from './en/methodology';
+import { scenes as scenesFr } from './fr/scenes';
+import { scenes as scenesEn } from './en/scenes';
 import { solutions as solutionsFr } from './fr/solutions';
 import { solutions as solutionsEn } from './en/solutions';
 import type {
@@ -34,6 +36,7 @@ import type {
   HomeContent,
   IndustriesContent,
   MethodologyContent,
+  ScenesContent,
   SolutionsContent,
 } from './types';
 
@@ -50,6 +53,13 @@ const ctaByLocale: Record<Locale, CtaContent> = { fr: ctaBannerFr, en: ctaBanner
 /** Contenu de la page Solutions et des six domaines. */
 export function getSolutionsContent(locale: Locale): SolutionsContent {
   return solutionsByLocale[locale];
+}
+
+const scenesByLocale: Record<Locale, ScenesContent> = { fr: scenesFr, en: scenesEn };
+
+/** Textes des six écrans animés des pages de domaine. */
+export function getScenesContent(locale: Locale): ScenesContent {
+  return scenesByLocale[locale];
 }
 
 /** Contenu du bandeau d'appel au diagnostic. */

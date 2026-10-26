@@ -13,28 +13,25 @@ import { hrefFor } from '@/lib/routes';
 import { Link } from '../app-link';
 import { Glyph } from '../glyph';
 
-export async function Stations({ stations, note }: Pick<VisionContent, 'stations' | 'note'>) {
+export async function Stations({ stations }: Pick<VisionContent, 'stations'>) {
   const locale = (await getLocale()) as Locale;
 
   return (
-    <>
-      <ol className="scene-list">
-        {stations.map((station, index) => (
-          // --i : rang de la station, lu par les animations de la scène épinglée.
-          <li key={station.id} className="scene-item" style={{ '--i': index } as CSSProperties}>
-            <span className="scene-glyph"><Glyph id={station.id} size={200} draw /></span>
-            <div className="scene-head">
-              <span className="scene-mark" aria-hidden="true" />
-              <p className="label scene-num">{station.id} — {station.name}</p>
-              <h3 className="t-h3">
-                <Link href={hrefFor({ solutionId: station.id }, locale)} className="scene-link">{station.title}</Link>
-              </h3>
-            </div>
-            <p className="scene-desc">{station.text}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="scene-note">{note}</p>
-    </>
+    <ol className="scene-list">
+      {stations.map((station, index) => (
+        // --i : rang de la station, lu par les animations de la scène épinglée.
+        <li key={station.id} className="scene-item" style={{ '--i': index } as CSSProperties}>
+          <span className="scene-glyph"><Glyph id={station.id} size={200} draw /></span>
+          <div className="scene-head">
+            <span className="scene-mark" aria-hidden="true" />
+            <p className="label scene-num">{station.id} — {station.name}</p>
+            <h3 className="t-h3">
+              <Link href={hrefFor({ solutionId: station.id }, locale)} className="scene-link">{station.title}</Link>
+            </h3>
+          </div>
+          <p className="journey-outcome"><span aria-hidden="true">→</span> {station.text}</p>
+        </li>
+      ))}
+    </ol>
   );
 }

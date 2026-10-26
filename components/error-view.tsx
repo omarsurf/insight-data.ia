@@ -19,11 +19,11 @@ interface ErrorViewProps {
 
 export function ErrorView({ label, title, text, isServerError = false, children }: ErrorViewProps) {
   return (
-    <section className="wrap grid gap-8 py-16 lg:py-24">
+    <section className="wrap grid gap-8 py-(--space-section)">
       <div className="grid gap-6">
         <span className="label">{label}</span>
         <h1 className={`t-h1 ${isServerError ? 'text-error' : ''}`}>{title}</h1>
-        <p className="t-lead max-w-[68ch] text-ink-muted">{text}</p>
+        <p className="t-lead max-w-[68ch]">{text}</p>
         <div>{children}</div>
       </div>
       {/* Le tracé n'occupe que la première moitié ; la seconde est hachurée. */}

@@ -22,7 +22,9 @@ test('l\'accueil anglais suit la même trame que l\'accueil français', async ({
   await page.goto('/en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Your company produces data\.\s+Use it to decide\./);
   await expect(page.getByRole('region', { name: 'What we do not promise' }).getByRole('listitem')).toHaveCount(3);
-  await expect(page.getByRole('group', { name: /Six steps, from raw data/ }).getByRole('listitem')).toHaveCount(6);
+  // Les six étapes du parcours. On compte la présence dans le DOM plutôt que
+  // les rôles ARIA : le rail d'onglets n'est rendu visible que sur ordinateur.
+  await expect(page.getByRole('region', { name: /From your raw data to better decisions/ }).locator('.journey-rail-item')).toHaveCount(6);
 });
 
 test('les réserves de faisabilité figurent en anglais', async ({ page }) => {

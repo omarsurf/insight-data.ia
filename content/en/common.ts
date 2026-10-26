@@ -44,46 +44,83 @@ export const readiness: ReadinessContent = {
 /** Le parcours en six stations de l'accueil : une phrase par station. */
 export const vision: VisionContent = {
   label: 'The journey',
-  title: 'Six steps, from raw data to decisions',
+  title: 'From your raw data to better decisions.',
+  paragraphs: ['Six capabilities to activate based on your data and priorities.'],
   stations: [
     {
       id: '01',
       name: 'Connect',
       title: 'Organize and connect data',
-      text: 'Bring the data from your systems together in a reliable base.',
+      text: 'A reliable single source instead of conflicting files.',
+      figure: {
+        input: 'Scattered files',
+        process: 'Reconciliation',
+        output: 'Common database',
+      },
     },
     {
       id: '02',
       name: 'Visualize',
       title: 'Make performance visible',
-      text: 'Turn this data into indicators, dashboards and reports.',
+      text: 'The right indicators, available before it is too late.',
+      figure: {
+        input: 'Raw rows',
+        process: 'Aggregation',
+        output: 'Dashboard',
+      },
     },
     {
       id: '03',
       name: 'Understand',
       title: 'Understand results',
-      text: 'Analyze results and the factors that influence them.',
+      text: 'See what drives results and where to act.',
+      figure: {
+        input: 'Results that vary',
+        process: 'Comparison',
+        output: 'Explanatory factor',
+      },
     },
     {
       id: '04',
       name: 'Predict',
       title: 'Anticipate certain events',
-      text: 'Build predictive models when the data makes sufficiently reliable results possible.',
+      text: 'Forecast when the historical data is sufficiently reliable.',
+      figure: {
+        input: 'Observed history',
+        process: 'Fitting',
+        output: 'Predictive model',
+      },
     },
     {
       id: '05',
       name: 'Automate',
       title: 'Simplify operations',
-      text: 'Automate repetitive tasks, reports and alerts.',
+      text: 'Eliminate manual re-entries and speed up reports and alerts.',
+      figure: {
+        input: 'Manual re-entry',
+        process: 'Chaining',
+        output: 'Automated report',
+      },
     },
     {
       id: '06',
       name: 'Innovate',
       title: 'Develop new capabilities',
-      text: 'Explore Machine Learning, computer vision and generative AI when their use is relevant.',
+      text: 'Test AI only where it creates a measurable gain.',
+      figure: {
+        input: 'Paths tested',
+        process: 'Gain measured',
+        output: 'Chosen application',
+      },
     },
   ],
-  note: 'This is not a mandatory path. A company can start at any step if its data and needs allow it.',
+  note: 'Start where your need is most urgent.',
+  flow: { from: 'Raw data', to: 'Decision' },
+  solutionLink: 'See this solution',
+  conclusion: {
+    text: 'We identify the first link blocking your decisions.',
+    cta: 'Find my starting point',
+  },
 };
 
 /** Ce que la société refuse de promettre : sur l'accueil et sur la page À propos. */

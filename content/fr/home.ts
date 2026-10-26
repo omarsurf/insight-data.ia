@@ -16,35 +16,48 @@ export const home: HomeContent = {
     secondaryCta: 'Voir les solutions',
   },
 
-  problem: {
-    label: 'Situations typiques',
-    title: 'Ce que disent les directeurs',
-    quotes: [
-      '« J’ai mes chiffres à la fin du mois, quand il est trop tard pour agir. »',
-      '« Chaque service a son fichier Excel, et aucun ne donne le même total. »',
-      '« Mon rendement baisse et personne ne sait dire pourquoi. »',
-    ],
-    closing:
-      'Nous ne commençons pas par imposer une technologie. Nous commençons par comprendre comment les données peuvent aider l’entreprise à mieux fonctionner.',
-  },
-
-  outcomes: {
-    label: 'Le résultat',
-    title: 'Ce que vous obtenez',
+  problemOutcomes: {
+    label: 'Situations → Résultats',
+    title: 'Vos défis opérationnels. Nos solutions concrètes.',
+    intro: 'Six situations fréquentes. Six façons de transformer vos données en leviers de performance.',
+    situationLabel: 'Situation actuelle',
+    outcomeLabel: 'Ce qui change',
     items: [
       {
-        title: 'Des indicateurs fiables',
-        text: 'Vos ventes, coûts, stocks et rendements réunis dans un tableau de bord actualisé automatiquement.',
+        tag: 'Infrastructure de données',
+        situation: '« Nos données sont dispersées entre l’ERP, Excel et plusieurs logiciels. Rien n’est vraiment connecté. »',
+        outcome: 'Vos données sont centralisées dans une infrastructure fiable, simple d’accès et facile à mettre à jour.',
       },
       {
-        title: 'Des rapports sans ressaisie',
-        text: 'Les rapports et les alertes répétitifs sont produits à partir de vos systèmes.',
+        tag: 'Analyse de données et Business Intelligence',
+        situation: '« Nous avons beaucoup de chiffres, mais nous manquons de visibilité sur nos performances. »',
+        outcome: 'Des tableaux de bord interactifs pour suivre vos activités, repérer les tendances et mieux décider.',
       },
       {
-        title: 'Un avis de faisabilité',
-        text: 'Avant tout développement avancé, vous savez ce que vos données permettent et ce qu’elles ne permettent pas encore.',
+        tag: 'Inférence statistique et causale',
+        situation: '« Nos résultats changent, mais nous ne savons pas pourquoi ni si nos décisions ont réellement un impact. »',
+        outcome: 'Des analyses pour mesurer l’impact de vos décisions et comprendre vos résultats, lorsque les données le permettent.',
+      },
+      {
+        tag: 'Machine Learning et prédiction',
+        situation: '« Nous avons des historiques de ventes, de production et de stocks, mais nous avons du mal à anticiper les besoins et les risques. »',
+        outcome: 'Des prévisions pour anticiper la demande et mieux planifier, selon la qualité des données disponibles.',
+      },
+      {
+        tag: 'Automatisation et agents IA',
+        situation: '« Nos équipes perdent des heures à saisir des données, préparer des rapports et effectuer les mêmes tâches chaque semaine. »',
+        outcome: 'Des tâches et des rapports automatisés par des agents IA, pour simplifier le travail de vos équipes.',
+      },
+      {
+        tag: 'IA générative et solutions intelligentes',
+        situation: '« Nous accumulons des documents, des procédures et des informations, mais retrouver la bonne réponse prend trop de temps. »',
+        outcome: 'Des assistants IA pour retrouver rapidement la bonne information dans vos documents, selon les accès autorisés.',
       },
     ],
+    note: {
+      label: 'Notre règle',
+      text: 'Avant tout développement avancé, vous saurez ce qui est faisable maintenant, ce qui exige de meilleures données et ce qui ne mérite pas d’être développé.',
+    },
   },
 
   vision,

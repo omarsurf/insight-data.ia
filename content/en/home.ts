@@ -14,35 +14,48 @@ export const home: HomeContent = {
     secondaryCta: 'See the solutions',
   },
 
-  problem: {
-    label: 'Typical situations',
-    title: 'What managing directors say',
-    quotes: [
-      '“I get my figures at the end of the month, when it is too late to act.”',
-      '“Every department has its own Excel file, and no two give the same total.”',
-      '“My yield is dropping and nobody can tell me why.”',
-    ],
-    closing:
-      'We do not start by imposing a technology. We start by understanding how data can help the company run better.',
-  },
-
-  outcomes: {
-    label: 'The result',
-    title: 'What you get',
+  problemOutcomes: {
+    label: 'Situations → Outcomes',
+    title: 'Your operational challenges. Our concrete solutions.',
+    intro: 'Six common situations. Six ways to turn your data into performance levers.',
+    situationLabel: 'Current situation',
+    outcomeLabel: 'What changes',
     items: [
       {
-        title: 'Reliable indicators',
-        text: 'Your sales, costs, inventory and yields in one dashboard that updates automatically.',
+        tag: 'Data Infrastructure',
+        situation: '“Our data is scattered across the ERP, Excel and several software tools. Nothing is truly connected.”',
+        outcome: 'Your data is centralized in a reliable infrastructure that is easy to access and keep up to date.',
       },
       {
-        title: 'Reports without re-entry',
-        text: 'Recurring reports and alerts are produced from your systems.',
+        tag: 'Data Analytics & Business Intelligence',
+        situation: '“We have plenty of figures, but we lack visibility on our performance.”',
+        outcome: 'Interactive dashboards to track your activities, spot trends and make better decisions.',
       },
       {
-        title: 'A feasibility opinion',
-        text: 'Before any advanced development, you know what your data allows and what it does not allow yet.',
+        tag: 'Statistical & Causal Inference',
+        situation: '“Our results change, but we do not know why, or whether our decisions really have an impact.”',
+        outcome: 'Analyses to measure the impact of your decisions and understand your results, when the data allows it.',
+      },
+      {
+        tag: 'Machine Learning & Prediction',
+        situation: '“We have sales, production and inventory histories, but we struggle to anticipate needs and risks.”',
+        outcome: 'Forecasts to anticipate demand and plan better, depending on the quality of the data available.',
+      },
+      {
+        tag: 'Automation & AI Agents',
+        situation: '“Our teams lose hours entering data, preparing reports and doing the same tasks every week.”',
+        outcome: 'Tasks and reports automated by AI agents, to simplify the work of your teams.',
+      },
+      {
+        tag: 'Generative AI & Intelligent Solutions',
+        situation: '“We accumulate documents, procedures and information, but finding the right answer takes too long.”',
+        outcome: 'AI assistants to quickly find the right information in your documents, according to authorized access.',
       },
     ],
+    note: {
+      label: 'Our rule',
+      text: 'Before any advanced development, you will know what is feasible now, what requires better data and what is not worth building.',
+    },
   },
 
   vision,

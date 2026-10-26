@@ -45,7 +45,7 @@ export default async function Page() {
 
       <Readiness content={content.readiness} />
 
-      <Section intro={{ label: commitment.label, title: commitment.title }} id="commitment-title">
+      <Section intro={{ label: commitment.label, title: commitment.title }} id="commitment-title" className="scene-texture">
         <div className="grid gap-8">
           <ConditionNote label={commitment.conditionLabel} text={commitment.condition} />
           <p className="max-w-[68ch]">{commitment.closing}</p>

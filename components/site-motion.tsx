@@ -3,8 +3,8 @@
 /**
  * site-motion.tsx — Le seul script d'animation du site.
  * Deux rôles : le repli des entrées à l'écran pour les navigateurs sans
- * animations CSS au défilement, et la position du pointeur pour
- * l'inclinaison du hero et la lampe d'inspection des cartes. Ne rend rien.
+ * animations CSS au défilement, et la position du pointeur pour la lampe
+ * d'inspection des cartes. Ne rend rien.
  */
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
@@ -35,32 +35,18 @@ function observeEntries(): () => void {
 }
 
 /**
- * Transmet la position du pointeur par des variables CSS, au plus une fois
- * par image : --px et --py (de -1 à 1) à l'élément [data-tilt] survolé,
- * --mx et --my (en pixels) à la carte survolée.
+ * Transmet la position du pointeur à la carte survolée par les variables
+ * CSS --mx et --my (en pixels), au plus une fois par image.
  * @returns La fonction qui retire l'écouteur.
  */
 function trackPointer(): () => void {
   let frame = 0;
-  let tilted: HTMLElement | null = null;
 
   const onMove = (event: PointerEvent) => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
       const target = event.target instanceof Element ? event.target : null;
-
-      const tilt = target?.closest<HTMLElement>('[data-tilt]') ?? null;
-      if (tilted && tilted !== tilt) {
-        tilted.style.setProperty('--px', '0');
-        tilted.style.setProperty('--py', '0');
-      }
-      if (tilt) {
-        const rect = tilt.getBoundingClientRect();
-        tilt.style.setProperty('--px', (((event.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
-        tilt.style.setProperty('--py', (((event.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
-      }
-      tilted = tilt;
 
       const card = target?.closest<HTMLElement>('.card');
       if (card) {

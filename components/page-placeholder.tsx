@@ -19,7 +19,7 @@ export async function PagePlaceholder({ label, title }: PagePlaceholderProps) {
       <span className="label lg:col-span-2">{label}</span>
       <div className="grid gap-6 lg:col-span-10">
         <h1 className="t-h1">{title}</h1>
-        <p className="t-lead max-w-[68ch] text-ink-muted">{t('pending')}</p>
+        <p className="t-lead max-w-[68ch]">{t('pending')}</p>
       </div>
     </section>
   );

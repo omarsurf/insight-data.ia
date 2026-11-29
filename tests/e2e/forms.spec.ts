@@ -22,10 +22,10 @@ async function choose(page: Page, label: string): Promise<void> {
 /** Termine les six questions communes et arrive aux sujets d'intérêt. */
 async function fillCommonQuestions(page: Page): Promise<void> {
   for (const label of [
-    'Ventes et activité commerciale',
+    'Agroalimentaire',
     'Excel ou Google Sheets',
     'Nous réunissons les données à la main',
-    'Où en est l’activité',
+    'L’état actuel de l’activité',
     'Prévoir les stocks ou la production',
     'Passer moins de temps à copier des fichiers',
   ]) {
@@ -147,7 +147,7 @@ test('un accès direct à une étape ramène à la première étape incomplète'
   const start = page.getByRole('heading', { name: 'Dans quel secteur évolue votre entreprise ?' });
   await expect(start).toBeVisible();
   await expect(page).toHaveURL('/fr/diagnostic?step=1');
-  await choose(page, 'Ventes et activité commerciale');
+  await choose(page, 'Agroalimentaire');
   await expect(start).toBeVisible();
 });
 

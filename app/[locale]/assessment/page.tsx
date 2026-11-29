@@ -10,7 +10,7 @@ import { AssessmentForm } from '@/components/forms/assessment-form';
 import { ContactLine, FormPanel } from '@/components/forms/form-panel';
 import { ChevronIcon } from '@/components/icons';
 import { PageShell } from '@/components/page-shell';
-import { getAssessmentContent, getFormsContent, getIndustriesContent } from '@/content';
+import { getAssessmentContent, getFormsContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/metadata';
 import type { PageRoute } from '@/lib/routes';
@@ -26,9 +26,7 @@ export default async function Page() {
   const locale = (await getLocale()) as Locale;
   const content = getAssessmentContent(locale);
   const forms = getFormsContent(locale);
-  const industries = getIndustriesContent(locale);
   const { intro, lead, detailsLabel, receive, process, scope } = content;
-  const sectors = Object.fromEntries(industries.items.map((item, index) => [String(index + 1), item.title]));
 
   return (
     <PageShell route={route}>
@@ -45,7 +43,6 @@ export default async function Page() {
                 locale={locale}
                 common={forms.common}
                 text={forms.assessment}
-                sectors={sectors}
                 phases={process.steps}
                 contactLine={<ContactLine />}
               />

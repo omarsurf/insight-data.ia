@@ -40,7 +40,13 @@ export const forms: FormsContent = {
       sector: {
         title: 'Dans quel secteur évolue votre entreprise ?',
         summary: 'Notre secteur',
-        options: {},
+        options: {
+          agrifood: 'Agroalimentaire',
+          factory: 'Usine / production industrielle',
+          iqf: 'IQF (surgélation)',
+          trade: 'Import / export',
+          services: 'Commerce et services',
+        },
       },
       tools: {
         title: 'Où se trouvent les données qui font tourner votre activité ?',
@@ -55,7 +61,7 @@ export const forms: FormsContent = {
         },
       },
       collection: {
-        title: 'Quand vous avez besoin d’une vue d’ensemble, comment rassemblez-vous vos chiffres ?',
+        title: 'Comment rassemblez-vous vos données aujourd’hui pour avoir une vue d’ensemble ?',
         summary: 'Notre façon de regrouper les données',
         options: {
           separate: 'Nous consultons chaque outil séparément',
@@ -69,10 +75,10 @@ export const forms: FormsContent = {
         title: 'Aujourd’hui, que vous permettent de comprendre vos chiffres ?',
         summary: 'Ce que nos analyses nous aident à comprendre',
         options: {
-          status: 'Où en est l’activité',
-          variance: 'Quels résultats s’écartent des objectifs',
-          explanation: 'Ce qui explique certains écarts',
-          forecast: 'Ce qui pourrait arriver dans les prochains mois',
+          status: 'L’état actuel de l’activité',
+          variance: 'Les écarts par rapport aux objectifs',
+          explanation: 'Les causes de ces écarts',
+          forecast: 'Ce qui pourrait se passer dans les prochains mois',
           rarely: 'Nous analysons encore peu nos chiffres',
         },
       },
@@ -84,11 +90,13 @@ export const forms: FormsContent = {
           stock: 'Prévoir les stocks ou la production',
           teams: 'Organiser les équipes',
           customers: 'Choisir les clients à relancer',
+          suppliers: 'Choisir ou négocier avec les fournisseurs',
+          logistics: 'Organiser les expéditions ou la logistique',
           rarely: 'Nous les utilisons encore peu pour décider',
         },
       },
       automation: {
-        title: 'Si vos données se mettaient à jour toutes seules, qu’est-ce qui vous aiderait le plus ?',
+        title: 'Si vos données se mettaient à jour toutes seules, qu’est-ce qui vous aiderait ?',
         summary: 'Ce que nous attendrions d’une mise à jour automatique',
         options: {
           time: 'Passer moins de temps à copier des fichiers',
@@ -111,7 +119,7 @@ export const forms: FormsContent = {
         },
       },
       foundation: {
-        title: 'Qu’est-ce qui vous aiderait le plus à disposer de données fiables et faciles à retrouver ?',
+        title: 'Qu’est-ce qui vous aiderait à disposer de données fiables et faciles à retrouver ?',
         summary: 'Notre priorité pour regrouper les données',
         options: {
           scattered: 'Réunir des données dispersées',
@@ -121,7 +129,7 @@ export const forms: FormsContent = {
         },
       },
       analytics: {
-        title: 'Quel résultat aimeriez-vous enfin pouvoir expliquer ?',
+        title: 'Quels résultats aimeriez-vous enfin pouvoir expliquer ?',
         summary: 'Le résultat que nous aimerions expliquer',
         options: { sales: 'Une baisse des ventes', margin: 'Des écarts de marge', delays: 'Des retards récurrents', retention: 'Des clients qui ne reviennent plus' },
       },
@@ -131,12 +139,12 @@ export const forms: FormsContent = {
         options: { demand: 'Un pic ou un creux de demande', shortage: 'Une rupture de stock', breakdowns: 'Une panne ou un retard', churn: 'Le départ d’un client' },
       },
       language: {
-        title: 'Sur quel travail avec vos documents ou vos messages aimeriez-vous récupérer du temps ?',
+        title: 'Sur quels travaux avec vos documents ou vos messages aimeriez-vous récupérer du temps ?',
         summary: 'Le travail que nous aimerions accélérer avec l’IA',
         options: { find: 'Retrouver une information', summarize: 'Résumer un dossier', extract: 'Extraire des données de factures', draft: 'Préparer une réponse' },
       },
       agents: {
-        title: 'Quelle tâche aimeriez-vous déléguer tout en gardant la validation finale ?',
+        title: 'Quelles tâches aimeriez-vous déléguer tout en gardant la validation finale ?',
         summary: 'La tâche que nous aimerions déléguer',
         options: {
           route: 'Trier et orienter les demandes entrantes',
@@ -146,7 +154,7 @@ export const forms: FormsContent = {
         },
       },
       vision: {
-        title: 'Quel contrôle visuel gagnerait à être fait plus vite ou plus régulièrement ?',
+        title: 'Quels contrôles visuels gagneraient à être faits plus vite ou plus régulièrement ?',
         summary: 'Le contrôle visuel à améliorer',
         options: {
           defects: 'Repérer des défauts sur les produits',

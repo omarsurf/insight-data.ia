@@ -8,7 +8,6 @@
 import { hasLocale } from 'next-intl';
 import { getFormsContent } from '@/content';
 import { forms as internalText } from '@/content/fr/forms';
-import { industries } from '@/content/fr/industries';
 import { routing, type Locale } from '@/i18n/routing';
 import { otherChoice } from './assessment';
 import { answerText, assessmentAnswerText } from './assessment-text';
@@ -41,8 +40,7 @@ function proofRows(locale: Locale): [string, string][] {
 function assessmentRows(data: AssessmentRequest): [string, string][] {
   const text = internalText.assessment;
   const { fields, questions } = text;
-  const sectors = Object.fromEntries(industries.items.map((item, index) => [String(index + 1), item.title]));
-  const answers = assessmentAnswerText(data.answers, data.priorities, text, sectors);
+  const answers = assessmentAnswerText(data.answers, data.priorities, text);
   const isOtherSector = data.answers.sector?.selected.includes(otherChoice);
 
   // Les anciennes colonnes restent en place pour les lignes déjà reçues.
@@ -52,7 +50,7 @@ function assessmentRows(data: AssessmentRequest): [string, string][] {
     [fields.phone.label, data.phone],
     [fields.company.label, data.company],
     ['', ''],
-    [questions.sector.summary, isOtherSector ? text.other.option : answerText(data.answers.sector, sectors)],
+    [questions.sector.summary, isOtherSector ? text.other.option : answerText(data.answers.sector, questions.sector.options)],
     [text.other.label, isOtherSector ? (data.answers.sector?.other ?? '') : ''],
     ['', ''],
     [questions.tools.summary, answerText(data.answers.tools, questions.tools.options)],

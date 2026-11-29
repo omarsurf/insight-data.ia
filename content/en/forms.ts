@@ -38,7 +38,13 @@ export const forms: FormsContent = {
       sector: {
         title: 'What sector does your company operate in?',
         summary: 'Our sector',
-        options: {},
+        options: {
+          agrifood: 'Food and agriculture',
+          factory: 'Factory / industrial production',
+          iqf: 'IQF (quick freezing)',
+          trade: 'Import / export',
+          services: 'Trade and services',
+        },
       },
       tools: {
         title: 'Where does the data you rely on to run your business live?',
@@ -53,7 +59,7 @@ export const forms: FormsContent = {
         },
       },
       collection: {
-        title: 'When you need the full picture, how do you bring your numbers together?',
+        title: 'How do you bring your numbers together today to get the full picture?',
         summary: 'How we bring our data together',
         options: {
           separate: 'We check each tool separately',
@@ -67,9 +73,9 @@ export const forms: FormsContent = {
         title: 'What do your numbers help you understand today?',
         summary: 'What our analysis helps us understand',
         options: {
-          status: 'How the business is doing',
-          variance: 'Where results differ from targets',
-          explanation: 'What explains some of those differences',
+          status: 'The current state of the business',
+          variance: 'Differences from targets',
+          explanation: 'The causes of those differences',
           forecast: 'What might happen in the coming months',
           rarely: 'We rarely analyze our numbers',
         },
@@ -82,11 +88,13 @@ export const forms: FormsContent = {
           stock: 'Plan inventory or production',
           teams: 'Schedule teams',
           customers: 'Decide which customers to follow up with',
+          suppliers: 'Choose or negotiate with suppliers',
+          logistics: 'Organize shipments or logistics',
           rarely: 'We rarely use data to make decisions',
         },
       },
       automation: {
-        title: 'If your data updated automatically, what would help you most?',
+        title: 'If your data updated automatically, what would help you?',
         summary: 'What we would want from automatic updates',
         options: {
           time: 'Spend less time copying files',
@@ -109,7 +117,7 @@ export const forms: FormsContent = {
         },
       },
       foundation: {
-        title: 'What would help you most in getting reliable data that is easy to find?',
+        title: 'What would help you get reliable data that is easy to find?',
         summary: 'Our priority for bringing data together',
         options: {
           scattered: 'Bring scattered data together',
@@ -119,7 +127,7 @@ export const forms: FormsContent = {
         },
       },
       analytics: {
-        title: 'Which outcome would you like to be able to explain?',
+        title: 'Which outcomes would you like to be able to explain?',
         summary: 'The outcome we would like to explain',
         options: { sales: 'A drop in sales', margin: 'Differences in margins', delays: 'Recurring delays', retention: 'Customers who stop coming back' },
       },
@@ -129,12 +137,12 @@ export const forms: FormsContent = {
         options: { demand: 'A rise or fall in demand', shortage: 'A stock shortage', breakdowns: 'A breakdown or delay', churn: 'A customer leaving' },
       },
       language: {
-        title: 'Where would you like to save time working with documents or messages?',
+        title: 'What tasks would you like to save time on when working with documents or messages?',
         summary: 'The work we would like to speed up with AI',
         options: { find: 'Find information', summarize: 'Summarize a case file', extract: 'Extract data from invoices', draft: 'Draft a reply' },
       },
       agents: {
-        title: 'What task would you like to delegate while keeping final approval?',
+        title: 'What tasks would you like to delegate while keeping final approval?',
         summary: 'The task we would like to delegate',
         options: {
           route: 'Sort and route incoming requests',
@@ -144,7 +152,7 @@ export const forms: FormsContent = {
         },
       },
       vision: {
-        title: 'What visual check would benefit from being done faster or more often?',
+        title: 'Which visual checks would benefit from being done faster or more often?',
         summary: 'The visual check we would like to improve',
         options: { defects: 'Spot product defects', count: 'Count items', packaging: 'Check packaging compliance', equipment: 'Check equipment condition' },
       },

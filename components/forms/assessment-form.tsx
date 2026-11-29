@@ -13,7 +13,7 @@ import {
   allowsMultiple, assessmentMessageLimit, assessmentSteps, choices, commonQuestions, exclusiveChoice,
   otherChoice, otherLimit, priorityLimit, requiresAnswer, topics, type Answer, type AssessmentStep, type QuestionId, type Topic,
 } from '@/lib/forms/assessment';
-import { assessmentAnswerText, type SectorLabels } from '@/lib/forms/assessment-text';
+import { assessmentAnswerText } from '@/lib/forms/assessment-text';
 import {
   assessmentDraftSchema, assessmentIdentitySchema, assessmentSchema, questionError, type FormErrorCode,
 } from '@/lib/forms/schema';
@@ -27,7 +27,6 @@ interface AssessmentFormProps {
   locale: Locale;
   common: FormCommonContent;
   text: AssessmentFormContent;
-  sectors: SectorLabels;
   /** Les quatre phases du diagnostic, affichées après l'envoi. */
   phases: TitledText[];
   contactLine: ReactNode;
@@ -54,7 +53,7 @@ function reachableIndex(requestedStep: number, { answers, priorities, name, comp
 }
 
 /** Résout le questionnaire dans l'ordre courant, y compris après un retour ou un rechargement. */
-export function AssessmentForm({ locale, common, text, sectors, phases, contactLine }: AssessmentFormProps) {
+export function AssessmentForm({ locale, common, text, phases, contactLine }: AssessmentFormProps) {
   const form = useForm<AssessmentValues>({ defaultValues: emptyAssessment, resolver: codeResolver(assessmentDraftSchema) });
   const { register, control, formState: { errors, isSubmitting } } = form;
   const answers = useWatch({ control, name: 'answers' });
@@ -90,14 +89,14 @@ export function AssessmentForm({ locale, common, text, sectors, phases, contactL
 
   const questionId = step === 'identity' || step === 'review' || step === 'priorities' ? null : step;
   const question = questionId && text.questions[questionId];
-  const questionLabels: Record<string, string> = questionId === 'sector' ? sectors : (question?.options ?? {});
+  const questionLabels: Record<string, string> = question?.options ?? {};
   const answer = (questionId && answers[questionId]) || emptyAnswer;
   const canChooseSeveral = questionId !== null && allowsMultiple(questionId);
   const error = questionId && attemptedStep === step ? questionError(questionId, answer) : undefined;
   const pickedTopics = topics.filter((topic) => answers.interests?.selected.includes(topic));
   const stage = stageOf(step);
   const generatedMessage = step === 'review'
-    ? `${text.opening}\n\n${assessmentAnswerText(answers, priorities, text, sectors)}`
+    ? `${text.opening}\n\n${assessmentAnswerText(answers, priorities, text)}`
     : '';
   const request = message.value ?? generatedMessage;
 

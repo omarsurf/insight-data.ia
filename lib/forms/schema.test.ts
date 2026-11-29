@@ -7,7 +7,7 @@ import { assessmentSteps, otherLimit, type Answers } from './assessment';
 import { assessmentSchema, contactSchema, fieldErrors, questionError } from './schema';
 
 const commonAnswers = {
-  sector: { selected: ['2'], other: '' },
+  sector: { selected: ['factory'], other: '' },
   tools: { selected: ['crm', 'sheets'], other: '' },
   collection: { selected: ['manual'], other: '' },
   analysis: { selected: ['status', 'variance'], other: '' },
@@ -91,7 +91,7 @@ describe('schéma du diagnostic', () => {
   });
 
   it('vérifie le nombre de choix et l’incompatibilité des réponses exclusives', () => {
-    expect(questionError('sector', { selected: ['1', '2'], other: '' })?.code).toBe('choose');
+    expect(questionError('sector', { selected: ['factory', 'agrifood'], other: '' })?.code).toBe('choose');
     expect(questionError('tools', { selected: ['unsure', 'crm'], other: '' })?.code).toBe('choose');
     expect(questionError('tools', { selected: ['fax'], other: '' })?.code).toBe('choose');
     expect(questionError('tools', { selected: ['other'], other: 'a'.repeat(otherLimit + 1) })?.code).toBe('tooLong');

@@ -45,7 +45,7 @@ test('la demande anglaise préremplie peut être envoyée telle quelle', async (
   await page.waitForLoadState('networkidle');
   const form = page.locator('#demande form');
 
-  for (const role of ['radio', 'checkbox', 'radio', 'checkbox', 'checkbox', 'radio'] as const) {
+  for (const role of ['radio', 'checkbox', 'radio', 'checkbox', 'checkbox', 'checkbox'] as const) {
     await form.getByRole(role).first().check();
     await form.getByRole('button', { name: 'Next' }).click();
   }

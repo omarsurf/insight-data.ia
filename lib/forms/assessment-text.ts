@@ -5,9 +5,6 @@
 import type { AssessmentFormContent } from '@/content/types';
 import { assessmentSteps, otherChoice, type Answer, type Answers, type Topic } from './assessment';
 
-/** Libellés des secteurs, réutilisables entre les formulaires et leurs récapitulatifs. */
-export type SectorLabels = Record<string, string>;
-
 /** Convertit les choix en libellés et insère la précision à la place d'« Autre ». */
 export function answerText(answer: Answer | undefined, labels: Record<string, string>): string {
   return (answer?.selected ?? [])
@@ -21,13 +18,12 @@ export function assessmentAnswerText(
   answers: Answers,
   priorities: Topic[],
   text: AssessmentFormContent,
-  sectors: SectorLabels,
 ): string {
   const lines: string[] = [];
   for (const step of assessmentSteps(answers, priorities)) {
     if (step === 'priorities' || step === 'identity' || step === 'review') continue;
     const question = text.questions[step];
-    const answer = answerText(answers[step], step === 'sector' ? sectors : question.options);
+    const answer = answerText(answers[step], question.options);
     if (answer) lines.push(`${question.summary} : ${answer}`);
   }
   return lines.join('\n');

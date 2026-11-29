@@ -1121,15 +1121,16 @@
 
 /* ---------- Écrans animés des six domaines ----------
    Un écran fin (liseré et filet), dessiné à une taille fixe de 900 × 531 px puis ajusté à la
-   largeur de son conteneur : tan(atan2(a, b)) donne a / b sans unité, comme l'exige scale()
-   (le premier scale() sert de repli). L'intérieur est un SVG de 810 × 456. Les tailles de texte
-   sont des unités de dessin propres à ce repère, elles suivent l'échelle de l'écran.
+   largeur de son conteneur par `site-motion.tsx` (le calcul en CSS pur, par fonctions
+   trigonométriques, est mal pris en charge par certaines versions de Safari/WebKit avec les
+   unités de conteneur : le dessin reste invisible). Le scale(0.5) ci-dessous est le repli sans
+   script (règle A4). L'intérieur est un SVG de 810 × 456. Les tailles de texte sont des unités
+   de dessin propres à ce repère, elles suivent l'échelle de l'écran.
    Chaque élément animé porte une classe s-* et son retard --at, en secondes. L'état de base est
    l'état final : sans animation (mouvement réduit), le dessin est complet et lisible. */
 .screen {
   --screen-loop: 14s;
   width: 100%; max-width: 1100px; margin-inline: auto;
-  container-type: inline-size;
 }
 .screen-frame {
   padding: 6px; border-radius: var(--radius-large);
@@ -1147,7 +1148,6 @@
   width: 900px; height: 531px;
   transform-origin: top left;
   transform: scale(0.5);
-  transform: scale(tan(atan2(100cqw - 12px, 900px)));
   font-size: 12px; line-height: 1.3; color: var(--color-ink);
 }
 .screen-side {

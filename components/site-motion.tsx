@@ -2,12 +2,31 @@
 
 /**
  * site-motion.tsx — Le seul script d'animation du site.
- * Deux rôles : le repli des entrées à l'écran pour les navigateurs sans
+ * Trois rôles : la mise à l'échelle des écrans animés des pages solutions (voir
+ * `scaleScreens`), le repli des entrées à l'écran pour les navigateurs sans
  * animations CSS au défilement, et la position du pointeur pour la lampe
  * d'inspection des cartes. Ne rend rien.
  */
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+
+/**
+ * Ajuste l'échelle de chaque écran animé (pages solutions) à la largeur de son conteneur.
+ * En JavaScript plutôt qu'en CSS pur (fonctions trigonométriques et unités de conteneur) :
+ * ce calcul y est mal pris en charge par certaines versions de Safari/WebKit, qui laissent
+ * l'écran invisible. Le scale(0.5) du CSS reste le repli sans script (règle A4).
+ * @returns La fonction qui arrête l'observation.
+ */
+function scaleScreens(): () => void {
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const canvas = entry.target.querySelector<HTMLElement>('.screen-canvas');
+      if (canvas) canvas.style.transform = `scale(${entry.contentRect.width / 900})`;
+    }
+  });
+  document.querySelectorAll('.screen-view').forEach((view) => observer.observe(view));
+  return () => observer.disconnect();
+}
 
 /**
  * Révèle chaque élément .reveal ou .draw à sa première entrée à l'écran.
@@ -69,11 +88,11 @@ export function SiteMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const cleanups: (() => void)[] = [];
-    if (!CSS.supports('animation-timeline: view()')) cleanups.push(observeEntries());
-    if (matchMedia('(pointer: fine)').matches) cleanups.push(trackPointer());
+    const cleanups: (() => void)[] = [scaleScreens()];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!CSS.supports('animation-timeline: view()')) cleanups.push(observeEntries());
+      if (matchMedia('(pointer: fine)').matches) cleanups.push(trackPointer());
+    }
     return () => cleanups.forEach((cleanup) => cleanup());
   }, [pathname]);
 

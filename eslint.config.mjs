@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "specimen/**",
     "test-results/**",
     "playwright-report/**",
+    // Copies de travail (git worktrees), hors du dépôt principal.
+    ".worktrees/**",
   ]),
 ]);
 

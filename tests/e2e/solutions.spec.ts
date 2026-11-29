@@ -85,7 +85,8 @@ for (const locale of ['fr', 'en'] as const) {
       expect(list!.y - (box!.y + box!.height)).toBeGreaterThanOrEqual(60);
 
       // Écran large (1100 px au plus), au ratio de l'écran, aligné sur le titre.
-      expect(box!.width).toBeGreaterThan(800);
+      // 8 colonnes sur 12 en mode centré (D12) : ≈ 738 px à 1440×900, pas 800+.
+      expect(box!.width).toBeGreaterThan(700);
       expect(box!.width).toBeLessThanOrEqual(1100);
       const view = await page.locator('.screen-view').boundingBox();
       expect(Math.abs(view!.width / view!.height - 900 / 531)).toBeLessThan(0.01);

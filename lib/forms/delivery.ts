@@ -14,7 +14,10 @@ import { contactEmail } from '@/lib/contact';
  * Mode d'essai : les canaux réussissent sans rien envoyer. Sert aux tests
  * de bout en bout ; sans effet en production sur Vercel.
  */
-const isDryRun = process.env.FORMS_DRY_RUN === '1' && process.env.VERCEL_ENV !== 'production';
+export const isDryRun = process.env.FORMS_DRY_RUN === '1' && process.env.VERCEL_ENV !== 'production';
+
+/** Délai maximal d'un appel sortant : un service muet ne retient pas la demande. */
+const callTimeoutMs = 10_000;
 
 interface Mail {
   to: string | undefined;
@@ -55,9 +58,21 @@ async function googleAccessToken(clientEmail: string, privateKey: string): Promi
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
       assertion: `${unsigned}.${signature}`,
     }),
+    signal: AbortSignal.timeout(callTimeoutMs),
   });
   if (!response.ok) throw new Error(`jeton Google refusé (${response.status})`);
   return ((await response.json()) as { access_token: string }).access_token;
+}
+
+/**
+ * Neutralise une valeur avant l'écriture dans le tableur. « valueInputOption
+ * RAW » empêche déjà Google Sheets d'évaluer une formule, mais pas un
+ * tableur de bureau qui ouvrirait un export CSV de la feuille : l'apostrophe
+ * initiale y force la lecture en texte. Visible sur les numéros de
+ * téléphone, qui commencent par « + ».
+ */
+export function safeCell(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
 }
 
 /** Ajoute une ligne au tableur de secours. */
@@ -74,7 +89,8 @@ async function appendRow(cells: string[]): Promise<void> {
     {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ values: [cells] }),
+      body: JSON.stringify({ values: [cells.map(safeCell)] }),
+      signal: AbortSignal.timeout(callTimeoutMs),
     },
   );
   if (!response.ok) throw new Error(`écriture refusée (${response.status})`);

@@ -3,12 +3,13 @@
 /**
  * actions.ts — Envoi des formulaires de diagnostic et de contact.
  * Chaque action revalide la saisie avec le schéma du navigateur (règle F4),
- * écarte les envois automatisés, puis achemine la demande.
+ * écarte les envois automatisés et abusifs, puis achemine la demande.
  */
 import { hasLocale } from 'next-intl';
 import { getFormsContent } from '@/content';
 import { forms as internalText } from '@/content/fr/forms';
 import { routing, type Locale } from '@/i18n/routing';
+import { isAbusive } from './abuse';
 import { otherChoice } from './assessment';
 import { answerText, assessmentAnswerText } from './assessment-text';
 import { deliver } from './delivery';
@@ -63,6 +64,7 @@ function assessmentRows(data: AssessmentRequest): [string, string][] {
 export async function submitAssessment(input: unknown, localeInput: unknown): Promise<SubmitResult> {
   // Champ piège rempli : la demande est ignorée, avec une confirmation apparente.
   if (isTrapped(input)) return 'sent';
+  if (await isAbusive()) return 'failed';
   const parsed = assessmentSchema.safeParse(input);
   if (!parsed.success) return 'invalid';
 
@@ -80,6 +82,7 @@ export async function submitAssessment(input: unknown, localeInput: unknown): Pr
 /** Reçoit un message de contact. */
 export async function submitContact(input: unknown, localeInput: unknown): Promise<SubmitResult> {
   if (isTrapped(input)) return 'sent';
+  if (await isAbusive()) return 'failed';
   const parsed = contactSchema.safeParse(input);
   if (!parsed.success) return 'invalid';
 

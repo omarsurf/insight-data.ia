@@ -10,17 +10,13 @@ import { getRequestConfig } from 'next-intl/server';
 import { routing } from './routing';
 
 export default getRequestConfig(async ({ locale }) => {
-  if (!locale) {
-    const paramValue = await rootParams.locale();
-    if (hasLocale(routing.locales, paramValue)) {
-      locale = paramValue;
-    } else {
-      notFound();
-    }
-  }
+  // La langue est toujours revalidée, d'où qu'elle vienne : elle sert à
+  // construire un chemin de fichier.
+  const candidate = locale ?? (await rootParams.locale());
+  if (!hasLocale(routing.locales, candidate)) notFound();
 
   return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
+    locale: candidate,
+    messages: (await import(`../messages/${candidate}.json`)).default,
   };
 });

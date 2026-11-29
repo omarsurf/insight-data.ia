@@ -1,13 +1,13 @@
 /**
  * navigation.spec.ts — Langues, URL et navigation.
- * Vérifie les 32 URL, la redirection de la racine, le sélecteur de langue
+ * Vérifie les 28 URL, la redirection de la racine, le sélecteur de langue
  * (règle L3 du PRD), le parcours au clavier de l'en-tête et l'absence de
  * défilement horizontal sur mobile.
  */
 import { expect, test } from '@playwright/test';
 import { pagePairs } from './pages';
 
-test('les 32 URL répondent et portent la bonne langue', async ({ request }) => {
+test('les 28 URL répondent et portent la bonne langue', async ({ request }) => {
   for (const pair of pagePairs) {
     for (const [locale, url] of Object.entries(pair)) {
       const response = await request.get(url);

@@ -28,18 +28,20 @@ export default async function Page() {
 
   return (
     <PageShell route={route}>
-      <PageBody label={content.intro.label} title={content.intro.title}>
-        <div className="grid gap-6">
-          {content.intro.paragraphs?.map((paragraph) => (
-            <p key={paragraph} className="t-lead max-w-[68ch]">{paragraph}</p>
-          ))}
-        </div>
-        <div className="scene-texture grid gap-6">
-          <p className="label">{content.listIntro}</p>
-          <TitledList items={content.items} headingLevel={2} />
-        </div>
-        <ConditionNote label={content.condition.label} text={content.condition.text} />
-      </PageBody>
+      <div className="industries-page">
+        <PageBody label={content.intro.label} title={content.intro.title}>
+          <div className="grid gap-6">
+            {content.intro.paragraphs?.map((paragraph) => (
+              <p key={paragraph} className="t-lead max-w-[68ch]">{paragraph}</p>
+            ))}
+          </div>
+          <div className="scene-texture grid gap-6">
+            <p className="label">{content.listIntro}</p>
+            <TitledList items={content.items} headingLevel={2} cards />
+          </div>
+          <ConditionNote label={content.condition.label} text={content.condition.text} />
+        </PageBody>
+      </div>
       <CtaBanner {...cta} />
     </PageShell>
   );

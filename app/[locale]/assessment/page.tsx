@@ -1,20 +1,19 @@
 /**
  * page.tsx — Page « Diagnostic gratuit ».
- * Sur ordinateur, deux colonnes : le texte à gauche, le formulaire à droite,
- * qui reste à l'écran pendant le défilement. Sur mobile : l'introduction,
- * le formulaire, puis le détail (PRD, sections 6.3 et 8).
+ * Introduction courte et questionnaire centré, puis description du
+ * diagnostic dans un volet dépliable (PRD, sections 6.3 et 8).
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ConditionNote } from '@/components/blocks';
 import { AssessmentForm } from '@/components/forms/assessment-form';
-import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
+import { ContactLine, FormPanel } from '@/components/forms/form-panel';
+import { ChevronIcon } from '@/components/icons';
 import { PageShell } from '@/components/page-shell';
 import { getAssessmentContent, getFormsContent, getIndustriesContent } from '@/content';
 import type { Locale } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/metadata';
 import type { PageRoute } from '@/lib/routes';
-import { solutions } from '@/lib/solutions';
 
 const route: PageRoute = { path: '/assessment' };
 
@@ -28,86 +27,72 @@ export default async function Page() {
   const content = getAssessmentContent(locale);
   const forms = getFormsContent(locale);
   const industries = getIndustriesContent(locale);
-  const t = await getTranslations('pages');
-  const solutionName = await getTranslations('solutions');
-
-  const { intro, receive, process, scope } = content;
-  const sectors = [
-    ...industries.items.map((item, index) => ({ value: String(index + 1), label: item.title })),
-    { value: 'other', label: forms.assessment.otherSector },
-  ];
-  const domains = solutions.map(({ id }) => ({ value: id, label: solutionName(id) }));
+  const { intro, lead, detailsLabel, receive, process, scope } = content;
+  const sectors = Object.fromEntries(industries.items.map((item, index) => [String(index + 1), item.title]));
 
   return (
     <PageShell route={route}>
-      <div className="wrap grid gap-8 py-(--space-section) lg:grid-cols-12 lg:gap-6">
-        <p className="label lg:col-span-2">{intro.label}</p>
+      <div className="wrap pt-8 sm:pt-12">
+        <div className="mx-auto grid max-w-2xl gap-6 sm:gap-8">
+          <header className="grid justify-items-center gap-3 text-center">
+            <h1 className="t-h1">{intro.label}</h1>
+            <p className="max-w-prose text-ink-muted">{lead}</p>
+          </header>
 
-        <div className="grid gap-12 lg:col-span-10 lg:grid-cols-2 lg:gap-x-12">
-          {/* Introduction : sert de résumé au-dessus du formulaire sur mobile */}
-          <div className="grid content-start gap-6">
-            {/* Taille h2 : le titre partage la largeur avec le formulaire */}
-            <h1 className="t-h1">{intro.title}</h1>
-            {intro.paragraphs?.map((paragraph, index) => (
-              <p key={paragraph} className={index === 0 ? 't-lead' : 'text-ink-muted'}>{paragraph}</p>
-            ))}
-          </div>
-
-          {/* Formulaire : fixé sous l'en-tête sur ordinateur ; plus haut que la fenêtre, il défile dans son panneau */}
-          <div id="demande" className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:sticky lg:top-[calc(var(--header-height)+24px)] lg:max-h-[calc(100dvh-var(--header-height)-48px)] lg:overflow-y-auto lg:p-px">
-            <FormPanel title={t('formDiagnostic')} noScript={forms.common.noScript}>
+          <div id="demande">
+            <FormPanel noScript={forms.common.noScript}>
               <AssessmentForm
                 locale={locale}
                 common={forms.common}
                 text={forms.assessment}
                 sectors={sectors}
-                domains={domains}
                 phases={process.steps}
-                privacyLink={<PrivacyLink label={forms.common.privacyLink} />}
                 contactLine={<ContactLine />}
               />
             </FormPanel>
           </div>
 
-          <div className="grid content-start gap-12">
-            <section className="grid gap-4" aria-labelledby="includes-title">
-              <h2 id="includes-title" className="t-h3">{intro.includesTitle}</h2>
-              <ul>
-                {intro.items.map((item) => (
-                  <li key={item.title} className="grid gap-1 border-b border-rule py-4">
-                    <span className="font-bold">{item.title}</span>
-                    <span className="t-small text-ink-muted">{item.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+          <details className="group border-t border-rule">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 t-small text-ink-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+              {detailsLabel}
+              <ChevronIcon className="shrink-0 group-open:rotate-180" />
+            </summary>
+            <div className="grid gap-8 pt-4">
+              <section className="grid gap-4" aria-labelledby="includes-title">
+                <h2 id="includes-title" className="t-h3">{intro.includesTitle}</h2>
+                <ul>
+                  {intro.items.map((item) => (
+                    <li key={item.title} className="grid gap-1 border-b border-rule py-4">
+                      <span className="font-bold">{item.title}</span>
+                      <span className="t-small text-ink-muted">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-            <section className="grid gap-4" aria-labelledby="receive-title">
-              <h2 id="receive-title" className="t-h3">{receive.title}</h2>
-              <p>{receive.intro}</p>
-              <ul className="bullets grid gap-1">
-                {receive.items.map((entry) => <li key={entry}>{entry}</li>)}
-              </ul>
-            </section>
+              <section className="grid gap-4" aria-labelledby="receive-title">
+                <h2 id="receive-title" className="t-h3">{receive.title}</h2>
+                <p>{receive.intro}</p>
+                <ul className="bullets grid gap-1">
+                  {receive.items.map((entry) => <li key={entry}>{entry}</li>)}
+                </ul>
+              </section>
 
-            <section className="grid gap-4" aria-labelledby="process-title">
-              <h2 id="process-title" className="t-h3">{process.title}</h2>
-              <ol>
-                {process.steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4 border-b border-rule py-4">
-                    <span className="label pt-1">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="grid gap-1">
+              <section className="grid gap-4" aria-labelledby="process-title">
+                <h2 id="process-title" className="t-h3">{process.title}</h2>
+                <ol>
+                  {process.steps.map((step) => (
+                    <li key={step.title} className="grid gap-1 border-b border-rule py-4">
                       <span className="font-bold">{step.title}</span>
                       <span className="t-small text-ink-muted">{step.text}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+                    </li>
+                  ))}
+                </ol>
+              </section>
 
-            <ConditionNote label={scope.label} text={scope.text} />
-            <p className="t-lead">{content.closing}</p>
-          </div>
+              <ConditionNote label={scope.label} text={scope.text} />
+            </div>
+          </details>
         </div>
       </div>
     </PageShell>

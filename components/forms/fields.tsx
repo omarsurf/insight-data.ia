@@ -4,7 +4,7 @@
  * aide et message d'erreur reliés au champ. Importés par les formulaires,
  * qui sont des composants client.
  */
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, Ref } from 'react';
 import type { UseFormRegisterReturn } from 'react-hook-form';
 import type { FieldText } from '@/content/types';
 import { AlertIcon } from '../icons';
@@ -34,7 +34,7 @@ function LabelText({ text, optional }: Pick<FieldProps, 'text' | 'optional'>) {
 export function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <span className="field-error" id={`${id}-error`}>
+    <span className="field-error" id={`${id}-error`} role="alert">
       <AlertIcon size={16} />
       {message}
     </span>
@@ -54,26 +54,28 @@ function Field({ id, text, optional, error, children }: Omit<FieldProps, 'regist
 }
 
 /** Champ de texte d'une ligne. */
-export function TextField({ id, text, optional, error, registration, ...input }: FieldProps & ComponentProps<'input'>) {
+export function TextField({ id, text, optional, error, registration, ...input }: Omit<FieldProps, 'registration'> & { registration?: UseFormRegisterReturn } & ComponentProps<'input'>) {
   return (
     <Field id={id} text={text} optional={optional} error={error}>
-      <input id={id} aria-invalid={Boolean(error)} aria-describedby={describedBy(id, text, error)} {...input} {...registration} />
+      <input id={id} className="field-input" aria-invalid={Boolean(error)} aria-describedby={describedBy(id, text, error)} {...input} {...registration} />
     </Field>
   );
 }
 
-interface TextAreaProps extends FieldProps {
+interface TextAreaProps extends Omit<FieldProps, 'registration'> {
+  registration: Pick<ComponentProps<'textarea'>, 'name' | 'ref' | 'onChange' | 'onBlur'>;
+  value?: string;
   maxLength: number;
   /** Nombre de caractères restants et son libellé, affichés sous le champ. */
   remaining: string;
 }
 
 /** Texte long, avec le nombre de caractères restants. */
-export function TextArea({ id, text, error, registration, maxLength, remaining }: TextAreaProps) {
+export function TextArea({ id, text, error, registration, maxLength, remaining, value }: TextAreaProps) {
   const describedByIds = [describedBy(id, text, error), `${id}-count`].filter(Boolean).join(' ');
   return (
     <Field id={id} text={text} error={error}>
-      <textarea id={id} rows={5} maxLength={maxLength} aria-invalid={Boolean(error)} aria-describedby={describedByIds} {...registration} />
+      <textarea id={id} rows={5} maxLength={maxLength} aria-invalid={Boolean(error)} aria-describedby={describedByIds} {...registration} value={value} />
       <span className="field-hint" id={`${id}-count`}>{remaining}</span>
     </Field>
   );
@@ -84,29 +86,46 @@ export interface Option {
   label: string;
 }
 
-/** Liste déroulante native ; sa première option, vide, invite à choisir. */
-export function SelectField({ id, text, error, registration, choose, options }: FieldProps & { choose: string; options: Option[] }) {
-  return (
-    <Field id={id} text={text} error={error}>
-      <select id={id} aria-invalid={Boolean(error)} aria-describedby={describedBy(id, text, error)} {...registration}>
-        <option value="">{choose}</option>
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-    </Field>
-  );
+interface ChoiceGroupProps {
+  id: string;
+  titleId: string;
+  options: Option[];
+  selected: string[];
+  multiple: boolean;
+  hint?: string;
+  error?: string;
+  limit?: number;
+  firstRef: Ref<HTMLInputElement>;
+  onSelect: (value: string) => void;
 }
 
-/** Groupe de cases à cocher sous un même intitulé. */
-export function CheckGroup({ id, text, optional, error, registration, options }: FieldProps & { options: Option[] }) {
+/** Affiche des choix natifs rattachés à la question visible. */
+export function ChoiceGroup({ id, titleId, options, selected, multiple, hint, error, limit, firstRef, onSelect }: ChoiceGroupProps) {
+  const description = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
   return (
-    <fieldset className="field" aria-describedby={describedBy(id, text, error)}>
-      <legend><LabelText text={text} optional={optional} /></legend>
-      {options.map((option) => (
-        <label key={option.value} className="check">
-          <input type="checkbox" value={option.value} {...registration} />
-          <span>{option.label}</span>
-        </label>
-      ))}
+    <fieldset className="field" aria-labelledby={titleId} aria-describedby={description}>
+      {hint && <p id={`${id}-hint`} className="field-hint">{hint}</p>}
+      <div className="assessment-options grid grid-cols-1 gap-2">
+        {options.map(({ value, label }, index) => {
+          const checked = selected.includes(value);
+          return (
+            <label className="check" key={value}>
+              <input
+                ref={index === 0 ? firstRef : undefined}
+                type={multiple ? 'checkbox' : 'radio'}
+                name={id}
+                value={value}
+                checked={checked}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? `${id}-error` : undefined}
+                disabled={limit !== undefined && selected.length >= limit && !checked}
+                onChange={() => onSelect(value)}
+              />
+              <span>{label}</span>
+            </label>
+          );
+        })}
+      </div>
       <FieldError id={id} message={error} />
     </fieldset>
   );

@@ -1,5 +1,5 @@
 /**
- * pages.ts — Liste des 32 URL du site, pour les tests de bout en bout.
+ * pages.ts — Liste des 28 URL du site, pour les tests de bout en bout.
  * Chaque entrée associe l'URL française et l'URL anglaise d'une même page.
  */
 export const pagePairs: { fr: string; en: string }[] = [
@@ -11,8 +11,6 @@ export const pagePairs: { fr: string; en: string }[] = [
   { fr: '/fr/a-propos', en: '/en/about' },
   { fr: '/fr/diagnostic', en: '/en/assessment' },
   { fr: '/fr/contact', en: '/en/contact' },
-  { fr: '/fr/mentions-legales', en: '/en/legal-notice' },
-  { fr: '/fr/confidentialite', en: '/en/privacy' },
   { fr: '/fr/solutions/organiser-connecter-donnees', en: '/en/solutions/organize-connect-data' },
   { fr: '/fr/solutions/visualiser-piloter-performance', en: '/en/solutions/visualize-monitor-performance' },
   { fr: '/fr/solutions/analyser-comprendre', en: '/en/solutions/analyze-understand' },

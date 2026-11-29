@@ -8,6 +8,8 @@ import { assessmentIntro } from './common';
 
 export const assessment: AssessmentContent = {
   intro: assessmentIntro,
+  lead: 'Tell us about your business so we can prepare for an initial conversation about your data, with no obligation.',
+  detailsLabel: 'What happens after I submit my request?',
   receive: {
     title: 'What Will You Receive?',
     intro: 'At the end of the initial assessment, the company receives a summary including:',
@@ -43,5 +45,4 @@ export const assessment: AssessmentContent = {
     label: 'Scope',
     text: 'The free assessment covers an initial scope defined jointly. In-depth analyses, complex integrations, prototypes and developments are covered by a separate engagement.',
   },
-  closing: 'Start with a Free Data & AI Readiness Assessment.',
 };

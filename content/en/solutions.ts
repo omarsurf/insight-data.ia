@@ -150,23 +150,8 @@ export const solutions: SolutionsContent = {
         'Depending on the problem, a simple statistical approach may be sufficient. In other situations, a Machine Learning model may be relevant.',
       ],
       goal: 'Our goal: to develop predictive tools that improve planning and anticipation when the data and operating conditions allow it.',
-      feasibility: {
-        title: 'A Feasibility-First Approach',
-        intro: [
-          'We do not assume that every company already has the data needed for modeling.',
-          'Before developing a model, we assess in particular:',
-        ],
-        items: [
-          'The availability of the necessary data.',
-          'Its quality and representativeness.',
-          'The existence of sufficient history for the planned analysis.',
-          'The relevance of the available variables.',
-          'The performance required for the intended use.',
-          'The possibilities for validation on suitable data.',
-        ],
-        condition:
-          'If the data is insufficient, we can study ways to complete it, improve its collection or start with a simpler analytical solution.',
-      },
+      condition:
+        'If the data is insufficient, we can study ways to complete it, improve its collection or start with a simpler analytical solution.',
     },
 
     {
@@ -205,11 +190,28 @@ export const solutions: SolutionsContent = {
     {
       id: '06',
       title: 'AI, when it serves a specific use',
-      hook: 'Do you want to inspect parts by image or query your internal documents?',
+      hook: 'Do you want to query your internal documents or inspect parts by image?',
       paragraphs: [
-        'Two uses: computer vision, to count, inspect and detect defects; generative AI, to search and extract information from your documents.',
+        'Two uses: generative AI, to search and extract information from your documents; computer vision, to count, inspect and detect defects.',
       ],
       capabilityGroups: [
+        {
+          title: 'Generative AI & Enterprise Knowledge Systems',
+          intro: ['We also develop applications that make use of a company’s documents, knowledge and internal information.'],
+          label: 'Our solutions can include',
+          items: [
+            'Enterprise AI Assistants',
+            'Retrieval-Augmented Generation — RAG',
+            'Intelligent Document Search',
+            'Enterprise Knowledge Bases',
+            'Document Information Extraction',
+            'Natural Language Data Querying',
+            'AI-Powered Reporting',
+            'Custom LLM Applications',
+            'LLM Fine-Tuning when necessary',
+            'AI Evaluation & Monitoring',
+          ],
+        },
         {
           title: 'Industrial Computer Vision',
           intro: ['We can study the development of systems able to make use of images and video.'],
@@ -228,25 +230,6 @@ export const solutions: SolutionsContent = {
             'Possible applications include automatic counting, visual inspection, defect detection and the analysis of certain operations.',
             'When necessary, the project can include defining the capture setup, collecting images, annotating them, preparing datasets, and training and evaluating the model.',
           ],
-          condition:
-            'Feasibility depends in particular on the capture conditions, the representativeness of the images, the nature of the phenomenon to detect and the performance required.',
-        },
-        {
-          title: 'Generative AI & Enterprise Knowledge Systems',
-          intro: ['We also develop applications that make use of a company’s documents, knowledge and internal information.'],
-          label: 'Our solutions can include',
-          items: [
-            'Enterprise AI Assistants',
-            'Retrieval-Augmented Generation — RAG',
-            'Intelligent Document Search',
-            'Enterprise Knowledge Bases',
-            'Document Information Extraction',
-            'Natural Language Data Querying',
-            'AI-Powered Reporting',
-            'Custom LLM Applications',
-            'LLM Fine-Tuning when necessary',
-            'AI Evaluation & Monitoring',
-          ],
         },
       ],
       example: [
@@ -255,6 +238,8 @@ export const solutions: SolutionsContent = {
         'Source reliability, confidentiality, access management and answer evaluation are part of the design.',
       ],
       goal: 'Our goal: to develop artificial intelligence applications that address specific professional uses and whose relevance can be evaluated.',
+      condition:
+        'Feasibility depends in particular on the capture conditions, the representativeness of the images, the nature of the phenomenon to detect and the performance required.',
     },
   ],
 };

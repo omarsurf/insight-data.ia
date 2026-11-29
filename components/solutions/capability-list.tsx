@@ -5,15 +5,12 @@
  * (page du domaine 06).
  */
 import type { CapabilityGroup } from '@/content/types';
-import { ConditionNote } from '../blocks';
 
 interface CapabilityListProps {
   group: CapabilityGroup;
-  /** Étiquette de la note conditionnelle. */
-  conditionLabel: string;
 }
 
-export function CapabilityList({ group, conditionLabel }: CapabilityListProps) {
+export function CapabilityList({ group }: CapabilityListProps) {
   // Sans titre de sous-section, l'intitulé de la liste suit directement le titre de la page.
   const ListHeading = group.title ? 'h3' : 'h2';
 
@@ -33,7 +30,6 @@ export function CapabilityList({ group, conditionLabel }: CapabilityListProps) {
         </ol>
       </div>
       {group.notes?.map((paragraph) => <p key={paragraph} className="max-w-[68ch] text-ink-muted">{paragraph}</p>)}
-      {group.condition && <ConditionNote label={conditionLabel} text={group.condition} />}
     </div>
   );
 }

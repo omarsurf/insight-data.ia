@@ -14,8 +14,6 @@
     "contact": "Contact",
     "collaboration": "Collaboration",
     "assessment": "Diagnostic gratuit",
-    "legal": "Mentions légales",
-    "privacy": "Confidentialité",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "language": "Langue",
@@ -38,8 +36,6 @@
     "about": "À propos",
     "assessment": "Diagnostic gratuit",
     "contact": "Contact",
-    "legal": "Mentions légales",
-    "privacy": "Politique de confidentialité",
     "notFound": "Page introuvable",
     "backHome": "Retour à l'accueil",
     "pending": "Le contenu de cette page arrive en phase 2.",
@@ -54,7 +50,6 @@
     "label": "Pied de page",
     "explore": "Découvrir",
     "company": "Société",
-    "legal": "Informations légales",
     "contactPending": "Coordonnées à venir",
     "signature": "Connecter. Visualiser. Comprendre. Prévoir. Automatiser. Innover."
   },
@@ -66,8 +61,6 @@
     "collaboration": "Conseil, projet précis, plateforme intégrée ou accompagnement continu : quatre façons de travailler avec Insight Data & AI.",
     "about": "Insight Data & AI évalue avant de promettre : pas de résultat garanti avant d'avoir vu les données, pas d'IA là où un tableau de bord suffit.",
     "assessment": "Un premier diagnostic gratuit et sans engagement : état des lieux de vos données, opportunités et première appréciation de faisabilité.",
-    "contact": "Décrivez votre situation en quelques lignes : nous reprenons contact avec vous pour convenir de la suite.",
-    "legal": "Mentions légales du site Insight Data & AI.",
-    "privacy": "Politique de confidentialité du site Insight Data & AI."
+    "contact": "Décrivez votre situation en quelques lignes : nous reprenons contact avec vous pour convenir de la suite."
   }
 }

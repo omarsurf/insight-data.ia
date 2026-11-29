@@ -17,8 +17,6 @@ export const staticPaths = [
   '/about',
   '/assessment',
   '/contact',
-  '/legal-notice',
-  '/privacy',
 ] as const;
 
 export type StaticPath = (typeof staticPaths)[number];
@@ -33,7 +31,7 @@ export function hrefFor(route: PageRoute, locale: Locale): AppHref {
   return { pathname: '/solutions/[slug]', params: { slug: solution.slug[locale] } };
 }
 
-/** Toutes les pages du site : les dix pages fixes, puis les six domaines. */
+/** Toutes les pages du site : huit pages fixes, puis les six domaines. */
 export const allRoutes: PageRoute[] = [
   ...staticPaths.map((path) => ({ path })),
   ...solutions.map(({ id }) => ({ solutionId: id })),

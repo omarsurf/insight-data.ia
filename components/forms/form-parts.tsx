@@ -13,12 +13,10 @@ interface ConsentProps {
   label: string;
   error?: string;
   registration: UseFormRegisterReturn;
-  /** Lien vers la politique de confidentialité, rendu côté serveur. */
-  privacyLink: ReactNode;
 }
 
-/** Case de consentement, suivie du lien vers la politique de confidentialité. */
-export function Consent({ id, label, error, registration, privacyLink }: ConsentProps) {
+/** Case de consentement. */
+export function Consent({ id, label, error, registration }: ConsentProps) {
   return (
     <div className="field">
       <label className="check">
@@ -26,7 +24,6 @@ export function Consent({ id, label, error, registration, privacyLink }: Consent
         <span>{label}</span>
       </label>
       <FieldError id={id} message={error} />
-      {privacyLink}
     </div>
   );
 }

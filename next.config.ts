@@ -36,18 +36,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: { agentUpgrade: 'security' },
   // Pas de fichier AGENTS.md généré : la racine ne garde que ses quatre fichiers Markdown.
   agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      '*.css': {
-        loaders: ['@tailwindcss/turbopack'],
-        as: '*.css',
-      },
-    },
-  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },

@@ -10,15 +10,17 @@ interface TitledListProps {
   items: TitledText[];
   /** Niveau du titre de chaque élément, selon sa place dans la page. */
   headingLevel: 2 | 3;
+  /** Présente les secteurs comme des cartes, sans les colonnes des listes classiques. */
+  cards?: boolean;
 }
 
-export function TitledList({ items, headingLevel }: TitledListProps) {
+export function TitledList({ items, headingLevel, cards = false }: TitledListProps) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
-    <ul className="border-t border-rule">
+    <ul className={cards ? '' : 'border-t border-rule'}>
       {items.map((item) => (
-        <li key={item.title} className="reveal grid gap-2 border-b border-rule py-6 md:grid-cols-[2fr_3fr] md:gap-12">
+        <li key={item.title} className={`reveal grid gap-2${cards ? '' : ' border-b border-rule py-6 md:grid-cols-[2fr_3fr] md:gap-12'}`}>
           <Heading className="t-h3">{item.title}</Heading>
           <p className="max-w-[68ch] text-ink-muted">{item.text}</p>
         </li>

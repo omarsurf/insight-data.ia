@@ -101,22 +101,12 @@ async function SolutionPage({ params }: Pick<Props, 'params'>) {
         </SolutionIntro>
 
         {item.capabilityGroups.map((group) => (
-          <CapabilityList key={group.label} group={group} conditionLabel={labels.feasibility} />
+          <CapabilityList key={group.label} group={group} />
         ))}
 
         <ExampleBlock label={labels.example} paragraphs={item.example} />
         <Goal text={item.goal} />
-
-        {item.feasibility && (
-          <div className="grid gap-6">
-            <h2 className="t-h2">{item.feasibility.title}</h2>
-            {item.feasibility.intro.map((paragraph) => <p key={paragraph} className="max-w-[68ch]">{paragraph}</p>)}
-            <ul className="bullets grid gap-1">
-              {item.feasibility.items.map((entry) => <li key={entry}>{entry}</li>)}
-            </ul>
-            <ConditionNote label={labels.feasibility} text={item.feasibility.condition} />
-          </div>
-        )}
+        {item.condition && <ConditionNote label={labels.feasibility} text={item.condition} />}
 
         <SolutionNav current={solution.id} previousLabel={labels.previous} nextLabel={labels.next} />
       </PageBody>

@@ -5,6 +5,7 @@
  */
 import type { FieldErrors, FieldValues, Resolver } from 'react-hook-form';
 import type { z } from 'zod';
+import type { Answers, Topic } from './assessment';
 import { fieldErrors } from './schema';
 
 export interface AssessmentValues {
@@ -12,15 +13,19 @@ export interface AssessmentValues {
   email: string;
   phone: string;
   company: string;
-  role: string;
-  sector: string;
-  sectorOther: string;
-  size: string;
-  tools: string[];
-  domains: string[];
-  challenges: string;
+  answers: Answers;
+  priorities: Topic[];
+  /** Null tant que le visiteur conserve le texte calculé à partir de ses réponses. */
+  message: string | null;
   consent: boolean;
   website: string;
+}
+
+/** Récupère le texte libre des brouillons antérieurs au questionnaire guidé. */
+export function migrateAssessmentDraft(saved: Record<string, unknown>): Record<string, unknown> {
+  const { challenges, ...draft } = saved;
+  if (!('message' in draft) && typeof challenges === 'string' && challenges.trim()) draft.message = challenges;
+  return draft;
 }
 
 export interface ContactValues {
@@ -36,25 +41,17 @@ export const emptyAssessment: AssessmentValues = {
   email: '',
   phone: '',
   company: '',
-  role: '',
-  sector: '',
-  sectorOther: '',
-  size: '',
-  tools: [],
-  domains: [],
-  challenges: '',
+  answers: {},
+  priorities: [],
+  message: null,
   consent: false,
   website: '',
 };
 
 export const emptyContact: ContactValues = { name: '', email: '', message: '', consent: false, website: '' };
 
-/** Champs de chaque étape de saisie du diagnostic, dans l'ordre d'affichage. */
-export const assessmentStepFields: (keyof AssessmentValues)[][] = [
-  ['name', 'email', 'phone', 'company', 'role'],
-  ['sector', 'sectorOther', 'size', 'tools'],
-  ['domains', 'challenges', 'consent'],
-];
+/** Champs de l'écran des coordonnées, dans l'ordre d'affichage. */
+export const assessmentIdentityFields = ['name', 'company', 'email', 'phone'] as const;
 
 /**
  * Branche un schéma sur React Hook Form : chaque champ en erreur reçoit

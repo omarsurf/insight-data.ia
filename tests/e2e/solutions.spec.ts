@@ -25,10 +25,10 @@ test('chaque page de domaine liste dix capacités, un exemple et un objectif', a
   }
 });
 
-test('le domaine 04 porte le bloc de faisabilité et ses six critères', async ({ page }) => {
+test('le domaine 04 indique quoi faire si les données sont insuffisantes', async ({ page }) => {
   await page.goto('/fr/solutions/prevoir-anticiper');
-  await expect(page.getByRole('heading', { name: 'La faisabilité d’abord' })).toBeVisible();
-  await expect(page.locator('ul.bullets > li')).toHaveCount(6);
+  await expect(page.getByText(/^Si les données sont insuffisantes/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'La faisabilité d’abord' })).toHaveCount(0);
 });
 
 test('le domaine 06 porte ses deux sous-sections', async ({ page }) => {

@@ -12,12 +12,15 @@ import type { DefaultValues, FieldValues, UseFormReturn } from 'react-hook-form'
  * @param key Nom de la saisie dans le stockage de session.
  * @returns La fonction qui efface la saisie, à appeler après un envoi réussi.
  */
-export function useDraft<T extends FieldValues>(key: string, form: UseFormReturn<T>, empty: T): () => void {
+export function useDraft<T extends FieldValues>(key: string, form: UseFormReturn<T>, empty: T, migrate?: (saved: Record<string, unknown>) => Record<string, unknown>): () => void {
   useEffect(() => {
     // Le stockage peut être indisponible (navigation privée stricte) : le formulaire fonctionne sans.
     try {
       const saved = sessionStorage.getItem(key);
-      if (saved) form.reset({ ...empty, ...JSON.parse(saved) } as DefaultValues<T>);
+      if (saved) {
+        const values = JSON.parse(saved);
+        form.reset({ ...empty, ...(migrate ? migrate(values) : values), consent: false, website: '' } as DefaultValues<T>);
+      }
     } catch {}
 
     return form.subscribe({
@@ -28,7 +31,7 @@ export function useDraft<T extends FieldValues>(key: string, form: UseFormReturn
         } catch {}
       },
     });
-  }, [key, form, empty]);
+  }, [key, form, empty, migrate]);
 
   return () => {
     try {

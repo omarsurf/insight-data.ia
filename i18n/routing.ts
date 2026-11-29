@@ -26,8 +26,6 @@ export const routing = defineRouting({
     '/about': { fr: '/a-propos', en: '/about' },
     '/assessment': { fr: '/diagnostic', en: '/assessment' },
     '/contact': '/contact',
-    '/legal-notice': { fr: '/mentions-legales', en: '/legal-notice' },
-    '/privacy': { fr: '/confidentialite', en: '/privacy' },
   },
 });
 

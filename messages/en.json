@@ -14,8 +14,6 @@
     "contact": "Contact",
     "collaboration": "Engagement models",
     "assessment": "Free assessment",
-    "legal": "Legal notice",
-    "privacy": "Privacy",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "language": "Language",
@@ -38,8 +36,6 @@
     "about": "About",
     "assessment": "Free assessment",
     "contact": "Contact",
-    "legal": "Legal notice",
-    "privacy": "Privacy policy",
     "notFound": "Page not found",
     "backHome": "Back to home",
     "pending": "The content of this page arrives in phase 2.",
@@ -54,7 +50,6 @@
     "label": "Footer",
     "explore": "Explore",
     "company": "Company",
-    "legal": "Legal information",
     "contactPending": "Contact details coming soon",
     "signature": "Connect. Visualize. Understand. Predict. Automate. Innovate."
   },
@@ -66,8 +61,6 @@
     "collaboration": "Consulting, a specific project, an integrated platform or continuous support: four ways to work with Insight Data & AI.",
     "about": "Insight Data & AI assesses before promising: no guaranteed result before seeing the data, no AI where a dashboard is enough.",
     "assessment": "A first free, no-commitment assessment: a review of your data, opportunities and an initial feasibility assessment.",
-    "contact": "Describe your situation in a few lines: we will get back to you to agree on next steps.",
-    "legal": "Legal notice of the Insight Data & AI website.",
-    "privacy": "Privacy policy of the Insight Data & AI website."
+    "contact": "Describe your situation in a few lines: we will get back to you to agree on next steps."
   }
 }

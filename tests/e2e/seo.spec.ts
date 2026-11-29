@@ -28,7 +28,7 @@ test('chaque URL a un titre et une description qui lui sont propres', async ({ p
   }
 });
 
-test('le plan du site liste les 32 URL avec leurs alternatives de langue', async ({ request }) => {
+test('le plan du site liste les 28 URL avec leurs alternatives de langue', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.match(/<url>/g)).toHaveLength(urls.length);
   for (const url of urls) expect(xml, url).toContain(`${url}</loc>`);

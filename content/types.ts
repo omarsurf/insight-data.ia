@@ -3,7 +3,8 @@
  * Chaque langue fournit un objet de ces types : une traduction incomplète
  * fait échouer la compilation (PRD, section 9.2).
  */
-import type { FormErrorCode, SizeId, ToolId } from '@/lib/forms/schema';
+import type { choices, QuestionId } from '@/lib/forms/assessment';
+import type { FormErrorCode } from '@/lib/forms/schema';
 import type { SolutionId } from '@/lib/solutions';
 
 /** En-tête d'une section : étiquette mono, titre, paragraphes d'introduction. */
@@ -82,8 +83,6 @@ export interface CapabilityGroup {
   items: string[];
   /** Paragraphes qui suivent la liste. */
   notes?: string[];
-  /** Mise en garde de faisabilité, affichée en note conditionnelle. */
-  condition?: string;
 }
 
 /** Contenu de la page d'un domaine de solutions. */
@@ -96,8 +95,8 @@ export interface SolutionContent {
   capabilityGroups: CapabilityGroup[];
   example: string[];
   goal: string;
-  /** Bloc sur l'approche de faisabilité ; page du domaine 04 seulement. */
-  feasibility?: { title: string; intro: string[]; items: string[]; condition: string };
+  /** Note de faisabilité à placer après l’objectif. */
+  condition?: string;
 }
 
 /** Contenu de la page Solutions et des six pages de domaine. */
@@ -308,11 +307,12 @@ export interface AssessmentIntro extends SectionIntro {
 /** Contenu de la page Diagnostic gratuit, hors formulaire. */
 export interface AssessmentContent {
   intro: AssessmentIntro;
+  lead: string;
+  detailsLabel: string;
   receive: { title: string; intro: string; items: string[] };
   process: { title: string; steps: TitledText[] };
   /** Périmètre du diagnostic, affiché en note conditionnelle. */
   scope: { label: string; text: string };
-  closing: string;
 }
 
 /** Contenu de la page Contact, hors coordonnées et formulaire. */
@@ -339,11 +339,9 @@ export interface FormCommonContent {
   /** Mention qui suit le libellé d'un champ facultatif. */
   optional: string;
   /** Première option, vide, d'une liste déroulante. */
-  choose: string;
   /** Suit le nombre de caractères restants d'un texte long. */
   remaining: string;
   consent: string;
-  privacyLink: string;
   sending: string;
   /** Message d'échec d'envoi, suivi de l'adresse de contact. */
   failure: string;
@@ -357,19 +355,27 @@ export interface FormCommonContent {
 export interface AssessmentFormContent {
   /** Nom accessible de l'indicateur de progression. */
   progress: string;
-  /** Noms des trois étapes de saisie. */
-  steps: [string, string, string];
-  fields: Record<
-    'name' | 'email' | 'phone' | 'company' | 'role' | 'sector' | 'sectorOther' | 'size' | 'tools' | 'domains' | 'challenges',
-    FieldText
-  >;
-  /** Option « Autre » de la liste des secteurs. */
-  otherSector: string;
-  sizes: Record<SizeId, string>;
-  tools: Record<ToolId, string>;
+  stages: [string, string, string];
+  fields: Record<'name' | 'email' | 'phone' | 'company' | 'message', FieldText>;
+  questions: {
+    [Id in QuestionId]: {
+      title: string;
+      summary: string;
+      options: Record<Id extends 'sector' ? never : (typeof choices)[Id][number], string>;
+    };
+  };
+  other: FieldText & { option: string };
+  priorities: { title: string; hint: string; skip: string };
+  identity: string;
+  review: string;
+  opening: string;
+  answersLabel: string;
+  chooseSeveral: string;
   back: string;
   next: string;
+  skip: string;
   submit: string;
+  regenerate: string;
   confirmation: { title: string; text: string };
   email: ConfirmationEmail;
 }

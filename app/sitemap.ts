@@ -1,5 +1,5 @@
 /**
- * sitemap.ts — Plan du site : les 32 URL, chacune avec ses alternatives de
+ * sitemap.ts — Plan du site : les 28 URL, chacune avec ses alternatives de
  * langue (PRD, section 9.4).
  */
 import type { MetadataRoute } from 'next';

@@ -5,24 +5,18 @@
  * message par le contenu de la page.
  */
 import { z } from 'zod';
+import {
+  allowsMultiple, assessmentMessageLimit, assessmentSteps, choices, exclusiveChoice, otherChoice,
+  otherLimit, priorityLimit, questionIds, requiresAnswer, topics, type Answer, type QuestionId,
+} from './assessment';
 
 // Zod n'essaie pas de compiler ses schémas à la volée : la CSP du site interdit l'évaluation de code.
 z.config({ jitless: true });
 
 /** Codes d'erreur ; chaque langue fournit un message par code. */
-export type FormErrorCode = 'required' | 'email' | 'phone' | 'tooLong' | 'choose' | 'chooseOne' | 'consent';
+export type FormErrorCode = 'required' | 'email' | 'phone' | 'tooLong' | 'choose' | 'consent';
 
-/** Les six secteurs de la page Secteurs, dans leur ordre, puis « Autre ». */
-export const sectorIds = ['1', '2', '3', '4', '5', '6', 'other'] as const;
-export const sizeIds = ['1-10', '11-50', '51-250', '250+'] as const;
-export const toolIds = ['erp', 'excel', 'databases', 'business', 'bi', 'other'] as const;
-export const domainIds = ['01', '02', '03', '04', '05', '06'] as const;
-
-export type SectorId = (typeof sectorIds)[number];
-export type SizeId = (typeof sizeIds)[number];
-export type ToolId = (typeof toolIds)[number];
-
-/** Longueur maximale du texte long des deux formulaires. */
+/** Longueur maximale du message de contact. */
 export const longTextLimit = 2000;
 
 /** Numéro au format international : « + », indicatif, puis chiffres et séparateurs. */
@@ -35,37 +29,64 @@ const requiredText = (max: number) => z.string().trim().min(1, 'required').max(m
 const email = requiredText(254).pipe(z.email('email'));
 const consent = z.literal(true, 'consent');
 
-/** Étape de saisie 1 : « Vous ». */
-const identitySchema = z.object({
+export const assessmentIdentitySchema = z.object({
   name: requiredText(100),
   email,
   phone: optionalText(20).refine((value) => value === '' || internationalPhone.test(value), 'phone'),
   company: requiredText(120),
-  role: optionalText(100),
 });
 
-/** Étape de saisie 2 : « Votre entreprise ». */
-const companySchema = z.object({
-  sector: z.enum(sectorIds, 'choose'),
-  sectorOther: optionalText(100),
-  size: z.enum(sizeIds, 'choose'),
-  tools: z.array(z.enum(toolIds)),
+/** Une réponse guidée, dont les choix autorisés dépendent de la question. */
+const answerSchema = z.object({
+  selected: z.array(z.string().max(32, 'choose')).max(topics.length + 1, 'choose'),
+  other: optionalText(otherLimit),
 });
 
-/** Étape de saisie 3 : « Vos besoins ». */
-const needsSchema = z.object({
-  domains: z.array(z.enum(domainIds)).min(1, 'chooseOne'),
-  challenges: requiredText(longTextLimit),
+export const prioritiesSchema = z.array(z.enum(topics, 'choose')).max(priorityLimit, 'choose');
+
+/** Vérifie un écran de choix et indique précisément le contrôle à corriger. */
+export function questionError(id: QuestionId, answer?: Answer) {
+  const selected = answer?.selected ?? [];
+  const available: readonly string[] = choices[id];
+  const exclusive = exclusiveChoice(id);
+  if (
+    (requiresAnswer(id) && selected.length === 0) ||
+    (!allowsMultiple(id) && selected.length > 1) ||
+    new Set(selected).size !== selected.length ||
+    selected.some((choice) => choice !== otherChoice && !available.includes(choice)) ||
+    (exclusive && selected.includes(exclusive) && selected.length > 1)
+  ) return { field: 'selected', code: 'choose' } as const;
+
+  if (selected.includes(otherChoice)) {
+    if (!answer?.other.trim()) return { field: 'other', code: 'required' } as const;
+    if (answer.other.trim().length > otherLimit) return { field: 'other', code: 'tooLong' } as const;
+  }
+}
+
+const assessmentMessage = requiredText(assessmentMessageLimit);
+
+/** Champs natifs validés par React Hook Form. Le texte automatique est validé à l'envoi. */
+export const assessmentDraftSchema = assessmentIdentitySchema.extend({
+  message: assessmentMessage.nullable(),
   consent,
 });
 
-/** Les trois étapes de saisie du diagnostic, dans l'ordre. */
-export const assessmentSteps = [identitySchema, companySchema, needsSchema] as const;
+/** Valide les coordonnées, les réponses actives et le texte relu avant tout envoi. */
+export const assessmentSchema = assessmentDraftSchema.extend({
+  answers: z.partialRecord(z.enum(questionIds), answerSchema),
+  priorities: prioritiesSchema,
+  message: assessmentMessage,
+}).superRefine(({ answers, priorities }, context) => {
+  if (
+    new Set(priorities).size !== priorities.length ||
+    priorities.some((topic) => !answers.interests?.selected.includes(topic))
+  ) context.addIssue({ code: 'custom', path: ['priorities'], message: 'choose' });
 
-export const assessmentSchema = z.object({
-  ...identitySchema.shape,
-  ...companySchema.shape,
-  ...needsSchema.shape,
+  for (const step of assessmentSteps(answers, priorities)) {
+    if (step === 'priorities' || step === 'identity' || step === 'review') continue;
+    const error = questionError(step, answers[step]);
+    if (error) context.addIssue({ code: 'custom', path: ['answers', step, error.field], message: error.code });
+  }
 });
 
 export const contactSchema = z.object({
@@ -95,13 +116,4 @@ export function fieldErrors(schema: z.ZodType, values: unknown): Record<string, 
     errors[field] ??= issue.path.length > 1 ? 'choose' : (issue.message as FormErrorCode);
   }
   return errors;
-}
-
-/**
- * Numéro (1 à 3) de la première étape de saisie du diagnostic encore
- * incomplète ; 3 si les deux premières sont valides.
- */
-export function firstIncompleteStep(values: unknown): number {
-  const index = assessmentSteps.findIndex((step) => !step.safeParse(values).success);
-  return index === -1 ? assessmentSteps.length : index + 1;
 }

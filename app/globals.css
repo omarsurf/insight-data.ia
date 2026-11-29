@@ -556,7 +556,7 @@
   .field legend { margin-bottom: 8px; }
   .field .opt, .field-hint { color: var(--color-ink-muted); font-weight: 400; }
   .field-hint { font-size: var(--text-small); }
-  .field input:not([type="checkbox"]), .field select, .field textarea {
+  .field .field-input, .field select, .field textarea {
     width: 100%; min-height: 48px; padding: 0 16px;
     background: var(--color-surface); color: var(--color-ink);
     border: 1px solid var(--color-control); border-radius: var(--radius-base);
@@ -569,10 +569,10 @@
     background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
   }
   /* Focus d'un champ : la bordure passe à 2 px en accent, sans contour */
-  .field input:not([type="checkbox"]):focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  .field .field-input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
     outline: none; border: 2px solid var(--color-accent); padding-inline: 15px;
   }
-  .field [aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--color-error); }
+  .field :is(.field-input, select, textarea)[aria-invalid="true"] { border-color: var(--color-error); }
   .field-error { display: flex; gap: 8px; align-items: flex-start; color: var(--color-error); font-size: var(--text-small); }
   .field-error svg { flex: none; margin-top: 3px; }
 
@@ -587,6 +587,31 @@
   .check input:checked::after {
     content: ""; display: block; width: 5px; height: 10px; margin: 1px 0 0 6px;
     border: solid var(--color-canvas); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+
+  .check input[type="radio"] { border-radius: 50%; }
+  .check input[type="radio"]:checked::after {
+    width: 8px; height: 8px; margin: 5px; border: 0; border-radius: 50%;
+    background: var(--color-canvas); transform: none;
+  }
+  .check:has(:disabled) { color: var(--color-ink-muted); cursor: default; }
+  .check input:disabled { cursor: default; }
+
+  /* Les options guidées s'organisent en lignes cliquables sur fond de panneau. */
+  .assessment-options > .check {
+    align-items: center; padding-inline: 12px;
+    border: 1px solid var(--color-line-strong); border-radius: var(--radius-base);
+  }
+  .assessment-options .check input { margin-block: 0; }
+  .assessment-options > .check:hover:not(:has(:disabled)) { border-color: var(--color-control); }
+  .assessment-options > .check:has(:checked) { border-color: var(--color-accent); background: var(--color-accent-tint); }
+
+  /* Un seul écran entre à la fois, dès qu'il est utilisable. */
+  @keyframes assessment-enter {
+    from { opacity: 0.6; transform: translateY(6px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .assessment-step { animation: assessment-enter var(--duration-base) var(--ease-settle); }
   }
 
   /* Lien de texte dans un formulaire : zone cliquable de 44 px */
@@ -1265,4 +1290,73 @@
 @media (scripting: none) {
   .no-script { display: grid; gap: 8px; }
   .needs-script { display: none; }
+}
+
+/* Secteurs et À propos : rythme propre aux pages, avec les jetons existants. */
+@layer components {
+  .industries-page h1, .about-page h1 { max-width: 18ch; }
+  .industries-page h1::after, .about-page h1::after {
+    content: ""; display: block; width: 48px; height: 2px;
+    margin-top: 24px; background: var(--color-accent);
+  }
+  .industries-page .scene-texture ul {
+    display: grid; gap: 16px; border: 0;
+  }
+  @media (min-width: 768px) {
+    .industries-page .scene-texture ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .industries-page .scene-texture li {
+    position: relative; display: grid; align-content: start; gap: 16px;
+    min-width: 0; padding: 24px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-base); background: var(--color-surface);
+    transition: border-color var(--duration-fast), transform var(--duration-base) var(--ease-settle);
+  }
+  .industries-page .scene-texture li::before {
+    content: ""; display: block; width: 32px; height: 2px; background: var(--color-accent);
+  }
+  .industries-page .scene-texture li h2 { color: var(--color-ink); }
+  @media (hover: hover) {
+    .industries-page .scene-texture li:hover { border-color: var(--color-accent); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .industries-page .scene-texture li:hover { transform: translateY(-4px); }
+  }
+  .about-page > .wrap .t-lead {
+    max-width: 44ch; padding-inline-start: 24px;
+    border-inline-start: 2px solid var(--color-accent);
+  }
+  .about-page section .t-h2 { max-width: 24ch; }
+  .about-page section ol { border-top: 1px solid var(--color-rule); }
+  .about-page section ol li { position: relative; }
+  .about-page section ol li > .label { color: var(--color-accent); }
+  .about-page section ol li::after {
+    content: ""; position: absolute; inset-inline-start: 0; bottom: -1px;
+    width: 32px; height: 2px; background: var(--color-accent);
+    transition: width var(--duration-base) var(--ease-settle);
+  }
+  @media (hover: hover) {
+    .about-page section ol li:hover::after { width: 100%; }
+  }
+  .about-page section .bullets { max-width: 68ch; }
+  .about-page section .bullets li::marker { color: var(--color-accent); }
+
+  /* Contact : un parcours de lecture et de saisie dans la même colonne. */
+  .contact-page h1::after {
+    content: ""; display: block; width: 48px; height: 2px;
+    margin-top: 24px; background: var(--color-accent);
+  }
+  .contact-direct {
+    padding-inline-start: 24px; border-inline-start: 2px solid var(--color-accent);
+  }
+  .contact-direct .form-link {
+    font-size: var(--text-lead); text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .contact-direct .form-link:hover { text-decoration: underline; }
+  .contact-page .form { border: 1px solid var(--color-line-strong); }
+  main:has(> .contact-page) + .site-footer { margin-top: 0; }
+  @media (max-width: 639px) {
+    .contact-page .form .btn-primary { width: 100%; }
+  }
 }

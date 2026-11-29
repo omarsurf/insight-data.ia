@@ -1,12 +1,12 @@
 /**
  * page.tsx — Page « Contact ».
  * Texte de la section 11 du texte source, coordonnées et formulaire court
- * (PRD, sections 6.3 et 8). Les coordonnées attendent le fondateur.
+ * (PRD, sections 6.3 et 8). L'adresse e-mail est affichée avant le formulaire.
  */
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ContactForm } from '@/components/forms/contact-form';
-import { ContactLine, FormPanel, PrivacyLink } from '@/components/forms/form-panel';
+import { ContactLine, FormPanel } from '@/components/forms/form-panel';
 import { PageBody } from '@/components/page-header';
 import { PageShell } from '@/components/page-shell';
 import { getContactContent, getFormsContent } from '@/content';
@@ -29,24 +29,24 @@ export default async function Page() {
 
   return (
     <PageShell route={route}>
-      <PageBody label={content.label} title={content.title}>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="grid content-start gap-6">
+      <div className="contact-page">
+        <PageBody label={content.label} title={content.title} centered>
+          <div className="grid gap-8">
             {content.paragraphs.map((paragraph, index) => (
               <p key={paragraph} className={index === 0 ? 't-lead' : 'text-ink-muted'}>{paragraph}</p>
             ))}
+            <div className="contact-direct"><ContactLine /></div>
           </div>
           <FormPanel title={t('formContact')} noScript={forms.common.noScript}>
             <ContactForm
               locale={locale}
               common={forms.common}
               text={forms.contact}
-              privacyLink={<PrivacyLink label={forms.common.privacyLink} />}
               contactLine={<ContactLine />}
             />
           </FormPanel>
-        </div>
-      </PageBody>
+        </PageBody>
+      </div>
     </PageShell>
   );
 }

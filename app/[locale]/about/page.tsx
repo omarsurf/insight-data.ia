@@ -34,28 +34,29 @@ export default async function Page() {
 
   return (
     <PageShell route={route}>
-      <PageBody label={content.label} title={content.title}>
-        <p className="t-lead max-w-[68ch]">{content.observation}</p>
-      </PageBody>
+      <div className="about-page">
+        <PageBody label={content.label} title={content.title}>
+          <p className="t-lead max-w-[68ch]">{content.observation}</p>
+        </PageBody>
 
-      <Section intro={conviction} id="conviction-title" className="scene-texture">
-        <Refusals items={conviction.refusals} />
-        <p className="max-w-[68ch]">{conviction.closing}</p>
-      </Section>
+        <Section intro={conviction} id="conviction-title" className="scene-texture">
+          <Refusals items={conviction.refusals} />
+          <p className="max-w-[68ch]">{conviction.closing}</p>
+        </Section>
 
-      <Section intro={practice} id="practice-title" className="scene-texture">
-        <div className="grid gap-6">
-          <p className="max-w-[68ch]">{practice.listIntro}</p>
-          <ul className="bullets grid gap-1">
-            {practice.items.map((entry) => <li key={entry}>{entry}</li>)}
-          </ul>
-        </div>
-        <TitledList items={practice.assurances} headingLevel={3} />
-        <ArrowLink href="/methodology">{practice.link}</ArrowLink>
-      </Section>
+        <Section intro={practice} id="practice-title" className="scene-texture">
+          <div className="grid gap-6">
+            <p className="max-w-[68ch]">{practice.listIntro}</p>
+            <ul className="bullets grid gap-1">
+              {practice.items.map((entry) => <li key={entry}>{entry}</li>)}
+            </ul>
+          </div>
+          <TitledList items={practice.assurances} headingLevel={3} />
+          <ArrowLink href="/methodology">{practice.link}</ArrowLink>
+        </Section>
 
-      <Section intro={founder} id="founder-title" className="scene-texture" />
-
+        <Section intro={founder} id="founder-title" className="scene-texture" />
+      </div>
       <CtaBanner {...cta} />
     </PageShell>
   );

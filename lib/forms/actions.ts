@@ -10,19 +10,13 @@ import { getFormsContent } from '@/content';
 import { forms as internalText } from '@/content/fr/forms';
 import { industries } from '@/content/fr/industries';
 import { routing, type Locale } from '@/i18n/routing';
-import messages from '@/messages/fr.json';
+import { otherChoice } from './assessment';
+import { answerText, assessmentAnswerText } from './assessment-text';
 import { deliver } from './delivery';
 import { assessmentSchema, contactSchema, type AssessmentRequest } from './schema';
 
 /** « sent » : demande reçue ; « invalid » : saisie refusée ; « failed » : aucun canal n'a abouti. */
 export type SubmitResult = 'sent' | 'invalid' | 'failed';
-
-/**
- * Version de la politique de confidentialité acceptée, jointe à chaque
- * demande comme preuve du consentement. Provisoire jusqu'à la rédaction de
- * la politique (phase 6).
- */
-const privacyPolicyVersion = 'provisoire';
 
 /** Vrai si le champ piège, invisible pour un visiteur, a été rempli. */
 function isTrapped(input: unknown): boolean {
@@ -34,32 +28,36 @@ function toLocale(input: unknown): Locale {
   return hasLocale(routing.locales, input) ? input : routing.defaultLocale;
 }
 
-/** Lignes communes à toute demande : date, langue et preuve du consentement. */
+/** Lignes communes à toute demande : date, langue et accord de contact. */
 function proofRows(locale: Locale): [string, string][] {
   return [
     ['Date', new Date().toISOString()],
     ['Langue', locale],
-    ['Politique de confidentialité acceptée', privacyPolicyVersion],
+    ['Accord pour répondre à la demande', 'oui'],
   ];
 }
 
 /** Réponses du diagnostic, avec les intitulés français, pour l'équipe. */
 function assessmentRows(data: AssessmentRequest): [string, string][] {
-  const { fields, otherSector, sizes, tools } = internalText.assessment;
-  const sector = data.sector === 'other' ? otherSector : industries.items[Number(data.sector) - 1].title;
+  const text = internalText.assessment;
+  const { fields, questions } = text;
+  const sectors = Object.fromEntries(industries.items.map((item, index) => [String(index + 1), item.title]));
+  const answers = assessmentAnswerText(data.answers, data.priorities, text, sectors);
+  const isOtherSector = data.answers.sector?.selected.includes(otherChoice);
 
+  // Les anciennes colonnes restent en place pour les lignes déjà reçues.
   return [
     [fields.name.label, data.name],
     [fields.email.label, data.email],
     [fields.phone.label, data.phone],
     [fields.company.label, data.company],
-    [fields.role.label, data.role],
-    [fields.sector.label, sector],
-    [fields.sectorOther.label, data.sectorOther],
-    [fields.size.label, sizes[data.size]],
-    [fields.tools.label, data.tools.map((id) => tools[id]).join(', ')],
-    [fields.domains.label, data.domains.map((id) => messages.solutions[id]).join(', ')],
-    [fields.challenges.label, data.challenges],
+    ['', ''],
+    [questions.sector.summary, isOtherSector ? text.other.option : answerText(data.answers.sector, sectors)],
+    [text.other.label, isOtherSector ? (data.answers.sector?.other ?? '') : ''],
+    ['', ''],
+    [questions.tools.summary, answerText(data.answers.tools, questions.tools.options)],
+    [questions.interests.summary, answerText(data.answers.interests, questions.interests.options)],
+    [fields.message.label, `${data.message}\n\n${text.answersLabel}\n${answers}`],
   ];
 }
 

@@ -21,11 +21,10 @@ interface ContactFormProps {
   locale: Locale;
   common: FormCommonContent;
   text: ContactFormContent;
-  privacyLink: ReactNode;
   contactLine: ReactNode;
 }
 
-export function ContactForm({ locale, common, text, privacyLink, contactLine }: ContactFormProps) {
+export function ContactForm({ locale, common, text, contactLine }: ContactFormProps) {
   const form = useForm<ContactValues>({ defaultValues: emptyContact, resolver: codeResolver(contactSchema) });
   const { register, control, formState: { errors, isSubmitting } } = form;
   const clearDraft = useDraft('contact', form, emptyContact);
@@ -82,7 +81,6 @@ export function ContactForm({ locale, common, text, privacyLink, contactLine }: 
         label={common.consent}
         error={errorOf('consent')}
         registration={register('consent')}
-        privacyLink={privacyLink}
       />
       <Trap registration={register('website')} />
       <SubmitRow common={common} label={text.submit} isSubmitting={isSubmitting} hasFailed={outcome !== null} contactLine={contactLine} />

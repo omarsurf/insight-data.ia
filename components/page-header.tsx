@@ -15,7 +15,7 @@ interface PageBodyProps {
   /**
    * Centre le contenu avec une marge symétrique (colonnes 3 à 10) au lieu
    * d'aller jusqu'au bord (colonnes 3 à 12). Écart à S5, réservé aux pages
-   * de détail Solutions (DESIGN_SYSTEM.md §11.1, décision D12).
+   * de détail Solutions et à Contact (DESIGN_SYSTEM.md §11.1, décisions D12 et D15).
    */
   centered?: boolean;
 }

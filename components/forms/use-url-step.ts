@@ -24,13 +24,14 @@ function readStep(): number {
 }
 
 /** Inscrit l'étape dans l'URL, comme une nouvelle entrée de l'historique. */
-function goToStep(step: number): void {
-  window.history.pushState(null, '', `?step=${step}`);
+function goToStep(step: number, replace = false): void {
+  if (replace) window.history.replaceState(null, '', `?step=${step}`);
+  else window.history.pushState(null, '', `?step=${step}`);
   listeners.forEach((listener) => listener());
 }
 
 /** @returns L'étape demandée par l'URL et la fonction qui en change. */
-export function useUrlStep(): [number, (step: number) => void] {
+export function useUrlStep(): [number, (step: number, replace?: boolean) => void] {
   // Au rendu serveur, l'URL est inconnue : première étape.
   return [useSyncExternalStore(subscribe, readStep, () => 1), goToStep];
 }

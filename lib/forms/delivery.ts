@@ -8,6 +8,7 @@
 import { createSign } from 'node:crypto';
 import { Resend } from 'resend';
 import type { ConfirmationEmail } from '@/content/types';
+import { contactEmail } from '@/lib/contact';
 
 /**
  * Mode d'essai : les canaux réussissent sans rien envoyer. Sert aux tests
@@ -110,8 +111,8 @@ export interface Delivery {
  * @returns Vrai si au moins un canal l'a reçue.
  */
 export async function deliver({ subject, rows, visitorEmail, confirmation, useSheet }: Delivery): Promise<boolean> {
-  const to = process.env.FORMS_TO_EMAIL;
-  const text = rows.map(([label, value]) => `${label} : ${value}`).join('\n');
+  const to = contactEmail;
+  const text = rows.filter(([label]) => label !== '').map(([label, value]) => `${label} : ${value}`).join('\n');
   const emailed = await attempt('e-mail interne', () => sendMail({ to, subject, text, replyTo: visitorEmail }));
   let received = emailed;
 

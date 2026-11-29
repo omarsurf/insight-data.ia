@@ -1,11 +1,12 @@
 /**
  * site-footer.tsx — Pied de page.
  * Tracé signature, plan du site complet (dont Collaboration et Contact),
- * liens légaux, sélecteur de langue et les six mots du parcours.
+ * sélecteur de langue et les six mots du parcours.
  */
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from './app-link';
 import type { Locale } from '@/i18n/routing';
+import { contactEmail } from '@/lib/contact';
 import { hrefFor, type PageRoute } from '@/lib/routes';
 import { solutions } from '@/lib/solutions';
 import { Trace } from './glyph';
@@ -31,8 +32,7 @@ export async function SiteFooter({ route }: { route: PageRoute }) {
             <LogoText />
             <span className="sr-only">{t('site.homeSuffix')}</span>
           </Link>
-          {/* Adresse e-mail et téléphone : attendus du fondateur (PRD, section 14) */}
-          <p className="t-small text-ink-muted">{t('footer.contactPending')}</p>
+          <a className={`t-small ${linkClass}`} href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </div>
 
         <nav aria-label={t('nav.solutions')}>
@@ -60,14 +60,7 @@ export async function SiteFooter({ route }: { route: PageRoute }) {
           </ul>
         </nav>
 
-        <nav aria-label={t('footer.legal')}>
-          <h2 className="label mb-2">{t('footer.legal')}</h2>
-          <ul>
-            <li><Link href="/legal-notice" className={`t-small ${linkClass}`}>{t('nav.legal')}</Link></li>
-            <li><Link href="/privacy" className={`t-small ${linkClass}`}>{t('nav.privacy')}</Link></li>
-          </ul>
-          <div className="mt-4"><LanguageSwitch route={route} /></div>
-        </nav>
+        <div><LanguageSwitch route={route} /></div>
       </div>
 
       <div className="wrap border-t border-rule py-6">

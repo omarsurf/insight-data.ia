@@ -2,13 +2,15 @@
  * assessment.ts — Contenu français de la page Diagnostic gratuit.
  * Texte repris tel quel de la section 09 de SOURCE.md (règle E1). Les
  * titres rédigés en anglais dans la source sont les traductions du lot 5.
- * Le formulaire lui-même arrive en phase 4.
+ * L’introduction courte présente le questionnaire.
  */
 import type { AssessmentContent } from '../types';
 import { assessmentIntro } from './common';
 
 export const assessment: AssessmentContent = {
   intro: assessmentIntro,
+  lead: 'Parlez-nous de votre activité pour préparer un premier échange sur vos données, sans engagement.',
+  detailsLabel: 'Que se passe-t-il après ma demande ?',
   receive: {
     title: 'Que recevrez-vous ?',
     intro: 'À l’issue du diagnostic initial, l’entreprise reçoit une synthèse comprenant :',
@@ -44,5 +46,4 @@ export const assessment: AssessmentContent = {
     label: 'Périmètre',
     text: 'Le diagnostic gratuit porte sur un périmètre initial défini conjointement. Les analyses approfondies, les intégrations complexes, les prototypes et les développements font l’objet d’une mission distincte.',
   },
-  closing: 'Commencez par un diagnostic gratuit de maturité Data & AI.',
 };

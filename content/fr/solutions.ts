@@ -153,23 +153,8 @@ export const solutions: SolutionsContent = {
         'Selon le problème, une approche statistique simple peut être suffisante. Dans d’autres situations, un modèle de Machine Learning peut être pertinent.',
       ],
       goal: 'Notre objectif : développer des outils prédictifs qui améliorent la planification et l’anticipation lorsque les données et les conditions opérationnelles le permettent.',
-      feasibility: {
-        title: 'La faisabilité d’abord',
-        intro: [
-          'Nous ne présumons pas que toutes les entreprises disposent déjà des données nécessaires à la modélisation.',
-          'Avant de développer un modèle, nous évaluons notamment :',
-        ],
-        items: [
-          'La disponibilité des données nécessaires.',
-          'Leur qualité et leur représentativité.',
-          'L’existence d’un historique suffisant pour l’analyse envisagée.',
-          'La pertinence des variables disponibles.',
-          'Les performances requises pour l’utilisation prévue.',
-          'Les possibilités de validation sur des données adaptées.',
-        ],
-        condition:
-          'Si les données sont insuffisantes, nous pouvons étudier les moyens de les compléter, d’améliorer leur collecte ou de commencer par une solution analytique plus simple.',
-      },
+      condition:
+        'Si les données sont insuffisantes, nous pouvons étudier les moyens de les compléter, d’améliorer leur collecte ou de commencer par une solution analytique plus simple.',
     },
 
     {
@@ -208,32 +193,11 @@ export const solutions: SolutionsContent = {
     {
       id: '06',
       title: 'L’IA, quand elle répond à un usage précis',
-      hook: 'Vous voulez contrôler des pièces par l’image ou interroger vos documents internes ?',
+      hook: 'Vous voulez interroger vos documents internes ou contrôler des pièces par l’image ?',
       paragraphs: [
-        'Deux usages : la vision par ordinateur, pour compter, inspecter et détecter des défauts ; l’IA générative, pour rechercher et extraire l’information dans vos documents.',
+        'Deux usages : l’IA générative, pour rechercher et extraire l’information dans vos documents ; la vision par ordinateur, pour compter, inspecter et détecter des défauts.',
       ],
       capabilityGroups: [
-        {
-          title: 'Vision par ordinateur industrielle',
-          intro: ['Nous pouvons étudier le développement de systèmes capables d’exploiter des images et des vidéos.'],
-          label: 'Nos compétences couvrent',
-          items: [
-            'Détection d’objets',
-            'Classification d’images',
-            'Segmentation d’instances et segmentation sémantique',
-            'Suivi d’objets',
-            'Estimation de pose',
-            'Détection visuelle d’anomalies',
-            'Traitement d’images',
-            'Analyse vidéo industrielle',
-          ],
-          notes: [
-            'Les applications possibles comprennent le comptage automatique, l’inspection visuelle, la détection de défauts et l’analyse de certaines opérations.',
-            'Lorsque cela est nécessaire, le projet peut inclure la définition du dispositif de capture, la collecte des images, leur annotation, la préparation des datasets, l’entraînement et l’évaluation du modèle.',
-          ],
-          condition:
-            'La faisabilité dépend notamment des conditions de capture, de la représentativité des images, de la nature du phénomène à détecter et des performances requises.',
-        },
         {
           title: 'IA générative et systèmes de connaissance d’entreprise',
           intro: [
@@ -253,6 +217,25 @@ export const solutions: SolutionsContent = {
             'Évaluation et suivi des systèmes d’IA',
           ],
         },
+        {
+          title: 'Vision par ordinateur industrielle',
+          intro: ['Nous pouvons étudier le développement de systèmes capables d’exploiter des images et des vidéos.'],
+          label: 'Nos compétences couvrent',
+          items: [
+            'Détection d’objets',
+            'Classification d’images',
+            'Segmentation d’instances et segmentation sémantique',
+            'Suivi d’objets',
+            'Estimation de pose',
+            'Détection visuelle d’anomalies',
+            'Traitement d’images',
+            'Analyse vidéo industrielle',
+          ],
+          notes: [
+            'Les applications possibles comprennent le comptage automatique, l’inspection visuelle, la détection de défauts et l’analyse de certaines opérations.',
+            'Lorsque cela est nécessaire, le projet peut inclure la définition du dispositif de capture, la collecte des images, leur annotation, la préparation des datasets, l’entraînement et l’évaluation du modèle.',
+          ],
+        },
       ],
       example: [
         'Une entreprise souhaite faciliter la recherche d’informations dans ses procédures internes, ses documents techniques ou ses rapports.',
@@ -260,6 +243,8 @@ export const solutions: SolutionsContent = {
         'La fiabilité des sources, la confidentialité, la gestion des accès et l’évaluation des réponses font partie de la conception.',
       ],
       goal: 'Notre objectif : développer des applications d’intelligence artificielle qui répondent à des usages professionnels précis et dont la pertinence peut être évaluée.',
+      condition:
+        'La faisabilité dépend notamment des conditions de capture, de la représentativité des images, de la nature du phénomène à détecter et des performances requises.',
     },
   ],
 };

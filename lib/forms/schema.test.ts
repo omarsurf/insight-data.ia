@@ -1,22 +1,38 @@
 /**
- * schema.test.ts — Vérifie les schémas des formulaires : cas valides, cas
- * limites et chaque code d'erreur (PRD, section 10).
+ * schema.test.ts — Vérifie les schémas des formulaires et les règles du
+ * questionnaire partagé par le navigateur et le serveur.
  */
 import { describe, expect, it } from 'vitest';
-import { assessmentSchema, contactSchema, fieldErrors, firstIncompleteStep } from './schema';
+import { assessmentSteps, otherLimit, type Answers } from './assessment';
+import { assessmentSchema, contactSchema, fieldErrors, questionError } from './schema';
+
+const commonAnswers = {
+  sector: { selected: ['2'], other: '' },
+  tools: { selected: ['crm', 'sheets'], other: '' },
+  collection: { selected: ['manual'], other: '' },
+  analysis: { selected: ['status', 'variance'], other: '' },
+  decisions: { selected: ['stock'], other: '' },
+  automation: { selected: ['time'], other: '' },
+} satisfies Answers;
+
+const interests = { selected: ['forecast', 'agents', 'vision', 'foundation'], other: '' };
+const agents = { selected: ['other'], other: 'Traiter les demandes de devis' };
+const answers = {
+  ...commonAnswers,
+  interests,
+  forecast: { selected: ['shortage'], other: '' },
+  agents,
+  vision: { selected: ['defects'], other: '' },
+} satisfies Answers;
 
 const validAssessment = {
   name: 'Salma Bennani',
-  email: 'salma@atelier-atlas.ma',
+  email: 'salma@gmail.com',
   phone: '',
   company: 'Atelier Atlas',
-  role: '',
-  sector: '2',
-  sectorOther: '',
-  size: '11-50',
-  tools: [],
-  domains: ['04'],
-  challenges: 'Nos prévisions de ventes restent manuelles.',
+  answers,
+  priorities: ['forecast', 'agents', 'vision'],
+  message: 'Nos prévisions de ventes restent manuelles.',
   consent: true,
 };
 
@@ -26,23 +42,23 @@ const validContact = { name: 'Salma Bennani', email: 'salma@gmail.com', message:
 const assessmentErrors = (changes: object) => fieldErrors(assessmentSchema, { ...validAssessment, ...changes });
 
 describe('schéma du diagnostic', () => {
-  it('accepte une demande où seuls les champs obligatoires sont remplis', () => {
+  it('accepte plusieurs intérêts avec trois sujets approfondis', () => {
     expect(assessmentErrors({})).toEqual({});
   });
 
-  it('accepte une demande complète, avec téléphone international et outils', () => {
-    expect(assessmentErrors({ phone: '+212 6 12 34 56 78', role: 'Directrice', tools: ['erp', 'bi'], sector: 'other', sectorOther: 'Artisanat' })).toEqual({});
+  it('accepte de passer les questions facultatives', () => {
+    expect(assessmentErrors({
+      priorities: [],
+      answers: commonAnswers,
+    })).toEqual({});
   });
 
-  it('retire les espaces autour des textes', () => {
-    expect(assessmentSchema.parse({ ...validAssessment, name: '  Salma  ' }).name).toBe('Salma');
+  it('accepte un téléphone au format international et nettoie les champs', () => {
+    const parsed = assessmentSchema.parse({ ...validAssessment, name: '  Salma  ', phone: '+212 6 12 34 56 78' });
+    expect(parsed.name).toBe('Salma');
   });
 
-  it('accepte une adresse e-mail personnelle', () => {
-    expect(assessmentErrors({ email: 'salma@gmail.com' })).toEqual({});
-  });
-
-  it.each(['name', 'email', 'company', 'challenges'])('signale le champ obligatoire vide : %s', (field) => {
+  it.each(['name', 'email', 'company', 'message'])('signale le champ obligatoire vide : %s', (field) => {
     expect(assessmentErrors({ [field]: '   ' })).toEqual({ [field]: 'required' });
   });
 
@@ -55,21 +71,44 @@ describe('schéma du diagnostic', () => {
   });
 
   it('accepte un texte à la limite et signale le caractère de trop', () => {
-    expect(assessmentErrors({ name: 'a'.repeat(100), challenges: 'a'.repeat(2000) })).toEqual({});
-    expect(assessmentErrors({ name: 'a'.repeat(101), challenges: 'a'.repeat(2001) })).toEqual({ name: 'tooLong', challenges: 'tooLong' });
+    expect(assessmentErrors({ name: 'a'.repeat(100), message: 'a'.repeat(4000) })).toEqual({});
+    expect(assessmentErrors({ name: 'a'.repeat(101), message: 'a'.repeat(4001) })).toEqual({ name: 'tooLong', message: 'tooLong' });
   });
 
-  it('signale une liste sans choix ou avec une valeur inconnue', () => {
-    expect(assessmentErrors({ sector: '', size: '5000' })).toEqual({ sector: 'choose', size: 'choose' });
-    expect(assessmentErrors({ tools: ['fax'] })).toEqual({ tools: 'choose' });
+  it('refuse un quatrième sujet, un sujet dupliqué ou un sujet non coché', () => {
+    for (const priorities of [['forecast', 'agents', 'vision', 'foundation'], ['forecast', 'forecast'], ['analytics']]) {
+      expect(assessmentErrors({ priorities })).toHaveProperty('priorities', 'choose');
+    }
   });
 
-  it('demande au moins un domaine d\'intérêt', () => {
-    expect(assessmentErrors({ domains: [] })).toEqual({ domains: 'chooseOne' });
+  it('refuse une réponse obligatoire manquante et exige une précision pour Autre', () => {
+    const missing = { ...answers, forecast: { selected: [], other: '' }, sector: { selected: ['other'], other: '' } };
+    const result = assessmentSchema.safeParse({ ...validAssessment, answers: missing });
+    expect(result.error?.issues.map((issue) => issue.path.join('.'))).toEqual([
+      'answers.sector.other',
+      'answers.forecast.selected',
+    ]);
+  });
+
+  it('vérifie le nombre de choix et l’incompatibilité des réponses exclusives', () => {
+    expect(questionError('sector', { selected: ['1', '2'], other: '' })?.code).toBe('choose');
+    expect(questionError('tools', { selected: ['unsure', 'crm'], other: '' })?.code).toBe('choose');
+    expect(questionError('tools', { selected: ['fax'], other: '' })?.code).toBe('choose');
+    expect(questionError('tools', { selected: ['other'], other: 'a'.repeat(otherLimit + 1) })?.code).toBe('tooLong');
   });
 
   it('exige le consentement', () => {
     expect(assessmentErrors({ consent: false })).toEqual({ consent: 'consent' });
+  });
+});
+
+describe('écrans du questionnaire', () => {
+  it('inclut uniquement les approfondissements sélectionnés', () => {
+    expect(assessmentSteps(answers, ['forecast', 'agents'])).toEqual([
+      'sector', 'tools', 'collection', 'analysis', 'decisions', 'automation', 'interests',
+      'priorities', 'forecast', 'agents', 'outcome', 'identity', 'review',
+    ]);
+    expect(assessmentSteps({}, [])).not.toContain('priorities');
   });
 });
 
@@ -89,20 +128,5 @@ describe('schéma du contact', () => {
 
   it('signale un message trop long', () => {
     expect(fieldErrors(contactSchema, { ...validContact, message: 'a'.repeat(2001) })).toEqual({ message: 'tooLong' });
-  });
-});
-
-describe('première étape de saisie incomplète', () => {
-  it('vaut 1 pour une saisie vide', () => {
-    expect(firstIncompleteStep({})).toBe(1);
-  });
-
-  it('vaut 2 quand seule l\'étape « Vous » est valide', () => {
-    expect(firstIncompleteStep({ ...validAssessment, sector: '' })).toBe(2);
-  });
-
-  it('vaut 3 quand les deux premières étapes sont valides', () => {
-    expect(firstIncompleteStep({ ...validAssessment, consent: false })).toBe(3);
-    expect(firstIncompleteStep(validAssessment)).toBe(3);
   });
 });

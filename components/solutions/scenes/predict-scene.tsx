@@ -6,7 +6,7 @@
  */
 import type { PredictScene as Labels } from '@/content/types';
 import { Screen } from '../screen';
-import { Panel, at, flow } from '../screen-parts';
+import { Panel, at, flow, traceLength } from '../screen-parts';
 
 /** Série historique, avec un pic isolé en x = 192 (l'anomalie). */
 const history = 'M24 250L48 240L72 262L96 230L120 246L144 214L168 236L192 118L216 226L240 204L264 212L288 186L300 190';
@@ -22,7 +22,7 @@ export function PredictScene({ labels }: { labels: Labels }) {
       <line className="k-line" x1="24" y1="384" x2="566" y2="384" />
 
       {/* Historique, puis anomalie */}
-      <path className="k-muted s-draw" pathLength={1} d={history} style={at(0.5)} />
+      <path className="k-muted s-draw" d={history} style={at(0.5, traceLength(history))} />
       <g className="s-pop" style={at(3)}>
         <circle className="f-err" cx="192" cy="118" r="5.5" />
       </g>
@@ -37,9 +37,9 @@ export function PredictScene({ labels }: { labels: Labels }) {
         <text className="sv-sub" x="300" y="54" textAnchor="middle">{labels.today}</text>
       </g>
       <path className="f-accent s-fade" d={band} style={{ ...at(4.5), fillOpacity: 0.14 }} />
-      <path className="k-accent s-draw" pathLength={1} d="M300 190L430 140L566 84" style={at(5)} />
-      <path className="k-ink-line s-draw" pathLength={1} d={central} style={at(5.4)} />
-      <path className="k-muted s-draw" pathLength={1} d="M300 190L430 186L566 160" style={at(5.8)} />
+      <path className="k-accent s-draw" d="M300 190L430 140L566 84" style={at(5, traceLength('M300 190L430 140L566 84'))} />
+      <path className="k-ink-line s-draw" d={central} style={at(5.4, traceLength(central))} />
+      <path className="k-muted s-draw" d="M300 190L430 186L566 160" style={at(5.8, traceLength('M300 190L430 186L566 160'))} />
       <g className="s-fade" style={at(6.6)}>
         <path className="k-ok" d="M318 86l12-8M330 78l-9 .5M330 78l-.5 9" />
         <text className="sv-sub" x="342" y="86" style={{ fill: 'var(--color-ink)' }}>{labels.trend}</text>

@@ -29,7 +29,8 @@ export function InnovateScene({ labels }: { labels: Labels }) {
             <circle className="k-line" cx={left + 42} cy="183" r="22" />
             {index === 1 && <path className="k-err" d="M190 168l9 14-8 8 10 16" />}
           </g>
-          <rect className={`${index === 1 ? 'k-err' : 'k-accent'} k-thin s-draw`} pathLength={1} x={left - 6} y="122" width="96" height="122" rx="4" style={at(2 + index * 0.6)} />
+          {/* Périmètre d'un rectangle aux coins arrondis : 2 × (largeur + hauteur) − 8 × rayon, plus la circonférence des quatre quarts de cercle des coins (2π × rayon). */}
+          <rect className={`${index === 1 ? 'k-err' : 'k-accent'} k-thin s-draw`} x={left - 6} y="122" width="96" height="122" rx="4" style={at(2 + index * 0.6, 2 * (96 + 122) - 8 * 4 + 2 * Math.PI * 4)} />
           <g className="s-fade" style={at(2.8 + index * 0.6)}>
             <Chip x={left - 6} y={98} w={index === 1 ? 62 : 56} tone={index === 1 ? 'err' : 'accent'}>{index === 1 ? labels.defect : labels.part}</Chip>
           </g>
@@ -48,7 +49,7 @@ export function InnovateScene({ labels }: { labels: Labels }) {
         <rect key={index} className="f-line" x="445" y={112 + index * 26} width={width - 20} height="6" rx="3" />
       ))}
       <rect className="f-accent s-fade" x="439" y="158" width="190" height="46" rx="4" style={{ ...at(2.4), fillOpacity: 0.18 }} />
-      <path className="k-accent k-thin s-draw" pathLength={1} d="M639 181H655" style={at(3.2)} />
+      <path className="k-accent k-thin s-draw" d="M639 181H655" style={at(3.2, 655 - 639)} />
       <g className="s-rise" style={at(3.6)}>
         <rect className="sv-card" x="655" y="140" width="141" height="82" rx="6" style={{ stroke: 'var(--color-accent)' }} />
         <Lines className="sv-text" x={668} y={163} max={17}>{labels.answer}</Lines>

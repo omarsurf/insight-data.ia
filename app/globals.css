@@ -1214,7 +1214,7 @@
 .s-pop { transform-origin: center; }
 .s-grow { transform-origin: left center; }
 .s-growy { transform-origin: center bottom; }
-.s-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.s-draw { stroke-dasharray: var(--length, 1); stroke-dashoffset: 0; }
 .s-fade { animation-name: screen-fade; }
 .s-rise { animation-name: screen-rise; }
 .s-pop { animation-name: screen-pop; }
@@ -1239,7 +1239,7 @@
   97%, 100% { opacity: 0; transform: translateY(8px); }
 }
 @keyframes screen-pop { 0%, 7% { opacity: 0; transform: scale(0); } 11%, 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(0); } }
-@keyframes screen-draw { 0%, 7% { stroke-dashoffset: 1; } 22%, 90% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: 1; } }
+@keyframes screen-draw { 0%, 7% { stroke-dashoffset: var(--length, 1); } 22%, 90% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: var(--length, 1); } }
 @keyframes screen-grow { 0%, 7% { transform: scaleX(0); } 22%, 90% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
 @keyframes screen-growy { 0%, 7% { transform: scaleY(0); } 22%, 90% { transform: scaleY(1); } 97%, 100% { transform: scaleY(0); } }
 @keyframes screen-out { 0%, 4% { opacity: 1; } 5%, 96% { opacity: 0; } 100% { opacity: 1; } }

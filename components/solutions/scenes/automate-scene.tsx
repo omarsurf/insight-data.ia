@@ -53,7 +53,7 @@ export function AutomateScene({ labels }: { labels: Labels }) {
           {index > 0 && <StepState x={left + 18} y={152} delay={stepAt[index - 1]} labels={labels} />}
           {index < 4 && (
             <g>
-              <path className="k-line s-draw" pathLength={1} d={`M${left + 130} 92H${nodeLefts[index + 1]}`} style={at(0.8 + index * 0.4)} />
+              <path className="k-line s-draw" d={`M${left + 130} 92H${nodeLefts[index + 1]}`} style={at(0.8 + index * 0.4, Math.abs(nodeLefts[index + 1] - (left + 130)))} />
               <circle className="f-accent s-flow" cx={left + 130} cy="92" r="3.5" style={flow(index * 0.5, 33, 0)} />
             </g>
           )}
@@ -67,7 +67,7 @@ export function AutomateScene({ labels }: { labels: Labels }) {
         const [x1, y1, x2, y2] = appLinks[index];
         return (
           <g key={index}>
-            <path className="k-line s-draw" pathLength={1} d={`M${x1} ${y1}L${x2} ${y2}`} style={at(1 + index * 0.4)} />
+            <path className="k-line s-draw" d={`M${x1} ${y1}L${x2} ${y2}`} style={at(1 + index * 0.4, Math.hypot(x2 - x1, y2 - y1))} />
             <g className="s-rise" style={at(0.8 + index * 0.35)}>
               <rect className="sv-card" x={box.x} y={box.y} width="170" height="66" rx="6" />
               <text className="sv-text" x={box.x + 85} y={box.y + 38} textAnchor="middle">{labels.apps[index]}</text>

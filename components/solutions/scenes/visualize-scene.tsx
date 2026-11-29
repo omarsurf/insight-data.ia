@@ -5,7 +5,7 @@
  */
 import type { VisualizeScene as Labels } from '@/content/types';
 import { Screen } from '../screen';
-import { Panel, at } from '../screen-parts';
+import { Panel, at, traceLength } from '../screen-parts';
 
 /** Filtres : position et largeur de chaque pastille. */
 const filterBoxes = [{ x: 0, w: 104 }, { x: 116, w: 88 }, { x: 216, w: 112 }];
@@ -50,7 +50,7 @@ export function VisualizeScene({ labels }: { labels: Labels }) {
           <Trend kind={kpiCurves[index].trend} x={left + 164} y={58} />
           <rect className="f-ink" x={left + 14} y="78" width="58" height="12" rx="3" />
           <g transform={`translate(${left + 14} 100)`}>
-            <path className={`${kpiCurves[index].trend.endsWith('err') ? 'k-err' : kpiCurves[index].trend === 'flat' ? 'k-muted' : 'k-ok'} s-draw`} pathLength={1} d={kpiCurves[index].path} style={at(1.4 + index * 0.35)} />
+            <path className={`${kpiCurves[index].trend.endsWith('err') ? 'k-err' : kpiCurves[index].trend === 'flat' ? 'k-muted' : 'k-ok'} s-draw`} d={kpiCurves[index].path} style={at(1.4 + index * 0.35, traceLength(kpiCurves[index].path))} />
           </g>
         </g>
       ))}
@@ -68,7 +68,7 @@ export function VisualizeScene({ labels }: { labels: Labels }) {
         </g>
         <path className="f-tint s-fade" d={`${current}L500 232L20 232Z`} style={at(4)} />
         <path className="k-muted k-dash s-fade" d={previous} style={at(2.4)} />
-        <path className="k-accent s-draw" pathLength={1} d={current} style={at(3)} />
+        <path className="k-accent s-draw" d={current} style={at(3, traceLength(current))} />
         <circle className="f-accent s-pop" cx="500" cy="70" r="5" style={at(5.2)} />
       </g>
 

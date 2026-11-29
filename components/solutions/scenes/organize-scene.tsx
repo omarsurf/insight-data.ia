@@ -61,7 +61,7 @@ export function OrganizeScene({ labels }: { labels: Labels }) {
             <circle className="f-ok s-pulse" cx="180" cy={top + 14} r="3.5" style={at(index * 0.4)} />
           </g>
           {/* Lien vers le pipeline, et le point de donnée qui le parcourt. */}
-          <path className="k-line s-draw" pathLength={1} d={`M196 ${top + 45}L258 95`} style={at(index * 0.35 + 0.6)} />
+          <path className="k-line s-draw" d={`M196 ${top + 45}L258 95`} style={at(index * 0.35 + 0.6, Math.hypot(258 - 196, 95 - (top + 45)))} />
           <circle className="f-accent s-flow" cx="196" cy={top + 45} r="3.5" style={flow(index * 0.7 + 1.5, 62, 50 - top)} />
         </g>
       ))}
@@ -86,7 +86,7 @@ export function OrganizeScene({ labels }: { labels: Labels }) {
           {index < 2 && <path className="k-line" d={`M405 ${top + 74}v${stepTops[index + 1] - top - 74}`} />}
         </g>
       ))}
-      <path className="k-line s-draw" pathLength={1} d="M546 315L614 190" style={at(5)} />
+      <path className="k-line s-draw" d="M546 315L614 190" style={at(5, Math.hypot(614 - 546, 190 - 315))} />
       <circle className="f-accent s-flow" cx="546" cy="315" r="3.5" style={flow(6, 68, -125)} />
       <text className="sv-sub" x="264" y="392">{labels.quality}</text>
       <rect className="f-line" x="264" y="402" width="282" height="8" rx="4" />

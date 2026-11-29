@@ -6,7 +6,13 @@
  */
 import type { AnalyzeScene as Labels } from '@/content/types';
 import { Screen } from '../screen';
-import { Chip, Panel, at } from '../screen-parts';
+import { Chip, Panel, at, traceLength } from '../screen-parts';
+
+/** Les deux courbes de distribution, dans le repère du panneau A/B testing. */
+const curveA = 'M40 165C85 165 105 85 145 85S205 165 250 165';
+const curveB = 'M110 165C155 165 175 70 215 70S275 165 320 165';
+/** Droite de tendance de la régression, dans le repère du panneau du bas. */
+const trendLine = { x1: 72, y1: 396, x2: 784, y2: 306 };
 
 /** Points qui suivent la tendance, dans le repère du panneau de régression. */
 const trendPoints = [
@@ -25,10 +31,10 @@ export function AnalyzeScene({ labels }: { labels: Labels }) {
       <Panel x={0} y={0} w={400} h={225} title={labels.abTitle} sub={labels.abSubtitle} />
       <Chip x={254} y={10} w={132} tone="ok">{labels.abBadge}</Chip>
       <line className="k-line k-thin k-dash" x1="24" y1="165" x2="376" y2="165" />
-      <path className="f-muted s-fade" d="M40 165C85 165 105 85 145 85S205 165 250 165Z" style={{ ...at(1), fillOpacity: 0.18 }} />
-      <path className="k-muted s-draw" pathLength={1} d="M40 165C85 165 105 85 145 85S205 165 250 165" style={at(1)} />
-      <path className="f-accent s-fade" d="M110 165C155 165 175 70 215 70S275 165 320 165Z" style={{ ...at(1.5), fillOpacity: 0.18 }} />
-      <path className="k-accent s-draw" pathLength={1} d="M110 165C155 165 175 70 215 70S275 165 320 165" style={at(1.5)} />
+      <path className="f-muted s-fade" d={`${curveA}Z`} style={{ ...at(1), fillOpacity: 0.18 }} />
+      <path className="k-muted s-draw" d={curveA} style={at(1, traceLength(curveA))} />
+      <path className="f-accent s-fade" d={`${curveB}Z`} style={{ ...at(1.5), fillOpacity: 0.18 }} />
+      <path className="k-accent s-draw" d={curveB} style={at(1.5, traceLength(curveB))} />
       <g className="s-fade" style={at(3)}>
         <line className="k-line k-dash" x1="145" y1="85" x2="145" y2="165" />
         <line className="k-line k-dash" x1="215" y1="70" x2="215" y2="165" />
@@ -64,7 +70,7 @@ export function AnalyzeScene({ labels }: { labels: Labels }) {
         <circle key={x} className="f-accent s-pop" cx={x} cy={y} r="3.5" style={at(0.6 + index * 0.08)} />
       ))}
       <polygon className="f-accent s-fade" points="72,380 784,290 784,322 72,410" style={{ ...at(4.5), fillOpacity: 0.14 }} />
-      <line className="k-accent s-draw" pathLength={1} x1="72" y1="396" x2="784" y2="306" style={at(4)} />
+      <line className="k-accent s-draw" {...trendLine} style={at(4, Math.hypot(trendLine.x2 - trendLine.x1, trendLine.y2 - trendLine.y1))} />
       <g className="s-rise" style={at(5.5)}>
         <rect className="sv-card" x="600" y="340" width="184" height="64" rx="6" />
         <text className="sv-text sv-strong" x="614" y="361">{labels.trendTitle}</text>

@@ -4,6 +4,7 @@
  * Toutes les pages du site sont statiques (PRD, section 9.2).
  */
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Manrope, Martian_Mono } from 'next/font/google';
 import { locale as rootLocale } from 'next/root-params';
 import { JsonLd } from '@/components/json-ld';
@@ -43,6 +44,9 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
         {children}
         <JsonLd data={{ '@type': 'Organization', name: siteName, url: siteUrl, logo: `${siteUrl}/icon.svg` }} />
         <SiteMotion />
+        {/* Mesure d'audience sans cookie (PRD, décision V25). Servie par Vercel
+            sur l'origine du site : la CSP reste inchangée. */}
+        <Analytics />
       </body>
     </html>
   );

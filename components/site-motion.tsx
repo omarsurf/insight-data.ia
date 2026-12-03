@@ -15,6 +15,12 @@ import { usePathname } from 'next/navigation';
  * En JavaScript plutôt qu'en CSS pur (fonctions trigonométriques et unités de conteneur) :
  * ce calcul y est mal pris en charge par certaines versions de Safari/WebKit, qui laissent
  * l'écran invisible. Le scale(0.5) du CSS reste le repli sans script (règle A4).
+ *
+ * Les écrans ne sont pas tous dans le DOM quand ce script s'exécute : les pages de domaine
+ * sont prérendues partiellement, et leur contenu arrive en flux après la coque. Un écran
+ * observé trop tôt, ou jamais observé, garderait le repli scale(0.5) — petit, en haut à
+ * gauche de son cadre — jusqu'au rechargement de la page. On observe donc aussi les ajouts
+ * au document, et non le seul instantané du départ.
  * @returns La fonction qui arrête l'observation.
  */
 function scaleScreens(): () => void {
@@ -24,8 +30,25 @@ function scaleScreens(): () => void {
       if (canvas) canvas.style.transform = `scale(${entry.contentRect.width / 900})`;
     }
   });
-  document.querySelectorAll('.screen-view').forEach((view) => observer.observe(view));
-  return () => observer.disconnect();
+
+  // Chaque écran n'est observé qu'une fois, même si le document change souvent.
+  const observed = new WeakSet<Element>();
+  const observeScreens = () => {
+    for (const view of document.querySelectorAll('.screen-view')) {
+      if (observed.has(view)) continue;
+      observed.add(view);
+      observer.observe(view);
+    }
+  };
+
+  observeScreens();
+  const watcher = new MutationObserver(observeScreens);
+  watcher.observe(document.body, { childList: true, subtree: true });
+
+  return () => {
+    watcher.disconnect();
+    observer.disconnect();
+  };
 }
 
 /**

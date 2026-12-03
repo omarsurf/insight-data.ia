@@ -129,3 +129,30 @@ test('les écrans animés tournent sans mouvement réduit', async ({ page }) => 
   const running = await page.evaluate(() => document.querySelector('.screen')!.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length);
   expect(running).toBeGreaterThan(10);
 });
+
+test('un écran arrivé après le chargement est mis à l\'échelle de son cadre', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/fr/solutions/organiser-connecter-donnees');
+  await expect(page.locator('.screen')).toBeVisible();
+
+  // Le contenu des pages de domaine est prérendu partiellement : l'écran peut entrer
+  // dans le DOM après le script d'échelle. On reproduit cette arrivée tardive en
+  // remplaçant l'écran par une copie dépourvue d'échelle.
+  await page.evaluate(() => {
+    const screen = document.querySelector('.screen')!;
+    const parent = screen.parentElement!;
+    const copy = screen.cloneNode(true) as HTMLElement;
+    copy.querySelector<HTMLElement>('.screen-canvas')!.style.transform = '';
+    screen.remove();
+    parent.append(copy);
+  });
+
+  // Le dessin remplit la largeur de son cadre, et non la moitié (repli scale(0.5)).
+  await expect
+    .poll(async () => {
+      const view = await page.locator('.screen-view').boundingBox();
+      const canvas = await page.locator('.screen-canvas').boundingBox();
+      return Math.abs(view!.width - canvas!.width);
+    })
+    .toBeLessThanOrEqual(2);
+});
